@@ -1,26 +1,157 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "./landing.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--type-text);
+  --font-heading: var(--type-display);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
+/* Brand colors are taken from the dark variants in PCDesign on iOS. */
+:root {
+  color-scheme: dark;
+  --background: #040404;
+  --foreground: #feffff;
+  --primary: #f85451;
+  --primary-foreground: var(--background);
+  --highlight: #f9d458;
+  --surface: #0e0e0e;
+  --surface-variant: #00111b;
+  --glow: #4d0000;
+  --border: #262626;
+  --muted-foreground: #b3b3b3;
+  --card: var(--surface);
+  --card-foreground: var(--foreground);
+  --popover: var(--surface);
+  --popover-foreground: var(--foreground);
+  --secondary: var(--surface-variant);
+  --secondary-foreground: var(--foreground);
+  --muted: var(--surface);
+  --accent: var(--highlight);
+  --accent-foreground: var(--background);
+  --destructive: #ff474c;
+  --input: var(--border);
+  --ring: var(--highlight);
+
+  --glow-drink: color-mix(in srgb, var(--primary) 25%, var(--glow));
+  --glow-warm: color-mix(in srgb, var(--highlight) 15%, var(--surface));
+  --glow-subtle: color-mix(in srgb, var(--glow) 74%, var(--background));
+  --glass-solid: color-mix(in srgb, var(--glow) 22%, var(--surface));
+  --glass: color-mix(in srgb, var(--glass-solid) 85%, transparent);
+  --glass-border: color-mix(in srgb, var(--primary) 27%, var(--border));
+  --glass-blur: 1.2rem;
+  --orbit: color-mix(in srgb, var(--primary) 45%, transparent);
+  --phone-edge: color-mix(in srgb, var(--foreground) 35%, var(--surface));
+  --phone-black: color-mix(in srgb, var(--surface-variant) 45%, var(--background));
+  --photo-shade: color-mix(in srgb, var(--background) 79%, transparent);
+  --footer-pattern: color-mix(in srgb, var(--primary) 12%, var(--background));
+
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-8: 3rem;
+  --space-12: 4.5rem;
+  --page-width: 80rem;
+  --gutter: clamp(1rem, 4vw, 3.75rem);
+  --section-space: clamp(3.75rem, 8vw, 8rem);
+  --measure: 31ch;
+  --radius-pill: 100rem;
+  --radius-panel: 1.5rem;
+  --tap-target: 2.75rem;
+  --nav-height: 3.75rem;
+  --nav-offset: 6.25rem;
+  --hero-top-desktop: clamp(5.5rem, 8vw, 8rem);
+  --mark-inline: clamp(1.7rem, 3vw, 2.6rem);
+  --card-height: clamp(12.5rem, 20vw, 16.5rem);
+  --card-product-max: 18rem;
+  --editorial-height: clamp(19rem, 38vw, 31rem);
+  --story-step-height: clamp(19rem, 50svh, 32rem);
+  --story-sticky-top: max(var(--nav-offset), calc((100svh - var(--phone-stage) * 2.06) / 2));
+  --phone-inline: 12rem;
+  --phone-stage: clamp(12.5rem, 36svh, 16.5rem);
+  --final-mark-width: 34rem;
+  --text-hero: clamp(2.85rem, 6.15vw, 6.65rem);
+  --text-hero-brand: clamp(1.9rem, 5.05vw, 5.2rem);
+  --text-section: clamp(2.05rem, 4.5vw, 4.25rem);
+  --text-card: clamp(1.35rem, 2.2vw, 2.1rem);
+  --text-lead: clamp(1.22rem, 1.8vw, 1.55rem);
+  --text-action: clamp(1rem, 1.45vw, 1.19rem);
+  --text-label: 0.96rem;
+  --text-brand: clamp(0.76rem, 1.6vw, 1.34rem);
+  --text-pattern: clamp(3rem, 8vw, 8rem);
+  --shadow-product: 0 1rem 1rem rgb(0 0 0 / 0.68);
+  --shadow-phone: 0 1rem 2.5rem rgb(0 0 0 / 0.7), 0 0 2rem color-mix(in srgb, var(--primary) 29%, transparent);
+  --shadow-glass: 0 0.75rem 2.5rem rgb(0 0 0 / 0.39), inset 0 1px rgb(255 255 255 / 0.09);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.625rem;
+  --sidebar: var(--surface);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--surface-variant);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+}
+
+@layer base {
+  * { @apply border-border; }
+  html { @apply font-sans; scroll-padding-block-start: var(--nav-offset); }
+  body { @apply bg-background text-foreground antialiased; }
+  h1, h2, h3 { font-family: var(--type-display), sans-serif; font-weight: 400; }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+}
+
+@media (max-width: 39.999rem) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --text-hero: clamp(2.25rem, 10.4vw, 4.25rem);
+    --text-hero-brand: clamp(1.5rem, 7.7vw, 3.25rem);
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
 }

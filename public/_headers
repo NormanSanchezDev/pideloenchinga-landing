@@ -1,0 +1,13 @@
+# Cabeceras para Cloudflare Pages.
+# Se copia tal cual a out/_headers en `pnpm build`.
+# Docs: docs/05-despliegue/cloudflare-pages.md
+
+/*
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# Los assets compilados llevan hash en el nombre: cache inmutable de un año.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable

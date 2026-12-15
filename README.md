@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# pideloenchinga-com
 
-## Getting Started
+Landing de una página para PideloEnChinga. Next.js (App Router) exportado como sitio estático y
+publicado en **Cloudflare Pages**.
 
-First, run the development server:
+## Requisitos
+
+- Node.js LTS (fija `NODE_VERSION` en Cloudflare Pages; local: 26.15.0)
+- pnpm 12+ (`packageManager` en `package.json`)
+
+## Comandos
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+pnpm dev          # http://localhost:3000
+pnpm build        # export estático → out/
+pnpm preview      # sirve out/ como lo verá Cloudflare
+pnpm lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+> [!IMPORTANT] `pnpm start` ya no existe
+> `next start` necesita un servidor y este proyecto usa `output: "export"`. Para revisar el sitio
+> construido usa `pnpm preview` (sirve `out/`).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Stack
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Área | Tecnología |
+| --- | --- |
+| Framework | Next.js 16 (App Router) + TypeScript |
+| Estilos | Tailwind CSS 4 (configuración en CSS) |
+| Componentes | shadcn/ui + React Bits |
+| Animación | Motion · GSAP + ScrollTrigger |
+| Iconos / ilustración | Lucide · SVG |
+| Hosting | Cloudflare Pages (export estático) |
 
-## Learn More
+## Documentación
 
-To learn more about Next.js, take a look at the following resources:
+El vault de documentación técnica vive en [`docs/`](./docs) y se abre como vault de Obsidian.
+Empieza por [`docs/00-inicio/index.md`](./docs/00-inicio/index.md).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Arquitectura y por qué del export estático → `docs/01-arquitectura/`
+- Stack, diseño, animación, rendimiento → `docs/02-frontend/`
+- Despliegue y checklist → `docs/05-despliegue/`
+- Uso de graphify y rtk → `docs/04-herramientas/`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Despliegue
 
-## Deploy on Vercel
+```bash
+pnpm build
+npx wrangler pages deploy out --project-name=<proyecto>
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+En Cloudflare Pages: build command `pnpm build`, output directory `out`, root directory `/`.
+Detalle y problemas típicos en `docs/05-despliegue/cloudflare-pages.md`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Para agentes de IA
+
+- Raíz del proyecto: `../AGENTS.md` (fuente de verdad), más `../CLAUDE.md` o `../CODEX.md`.
+- Antes de leer archivos: `graphify query "…"` (grafo en `../graphify-out/`).
+- Salidas de shell compactas: prefija con `rtk`.

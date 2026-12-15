@@ -15,3 +15,15 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Reglas del proyecto (escritas a mano — no borrar)
+
+Las secciones anteriores son generadas automáticamente por `next dev`. Esta no.
+
+La fuente de verdad de este repositorio es `../AGENTS.md` (raíz de `landing/`): stack, restricciones
+de export estático, uso de `graphify` y `rtk`, y convenciones de documentación.
+
+- Documentación técnica: `docs/00-inicio/index.md` (vault de Obsidian).
+- Hosting: Cloudflare Pages con `output: "export"` → `out/`. Sin servidor en runtime.
+- Ahorro de tokens: prefija comandos pesados con `rtk` (`rtk pnpm build`, `rtk rg`, `rtk read`).
+- Arquitectura e impacto de cambios: `graphify query|path|explain|affected` antes de leer archivos.
