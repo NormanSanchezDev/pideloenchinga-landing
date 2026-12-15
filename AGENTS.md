@@ -27,3 +27,9 @@ de export estático, uso de `graphify` y `rtk`, y convenciones de documentación
 - Hosting: Cloudflare Pages con `output: "export"` → `out/`. Sin servidor en runtime.
 - Ahorro de tokens: prefija comandos pesados con `rtk` (`rtk pnpm build`, `rtk rg`, `rtk read`).
 - Arquitectura e impacto de cambios: `graphify query|path|explain|affected` antes de leer archivos.
+
+## Pruebas de la landing
+
+- Las pruebas unitarias de la aplicación deben mantener al menos 80 % de cobertura en líneas, ramas, funciones y sentencias.
+- Cada flujo de usuario activo debe figurar en el inventario de Maestro y pasar su flujo web.
+- Al terminar una feature, pregunta si se agrega o amplía una prueba de Maestro. Indica si una prueba existente ya cubre el cambio.
