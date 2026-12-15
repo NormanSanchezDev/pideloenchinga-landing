@@ -1,0 +1,36 @@
+url: ${BASE_URL}
+name: Bilingual deep links
+---
+- launchApp
+- openLink: "${BASE_URL}/#categories"
+- assertVisible: "Más que comida"
+- openLink: "${BASE_URL}/en/#categories"
+- assertVisible: "More than food"
+- openLink: "${BASE_URL}/en/#how-it-works"
+- assertVisible:
+    id: experience-title
+- scrollUntilVisible:
+    element:
+      text: "Place your order."
+    direction: DOWN
+- scrollUntilVisible:
+    element:
+      text: "Track your delivery."
+    direction: DOWN
+- scrollUntilVisible:
+    element:
+      text: "Get it delivered."
+    direction: DOWN
+- openLink: "${BASE_URL}/en/#join"
+- assertVisible: "Shops and couriers"
+- openLink: "${BASE_URL}/#join"
+- assertVisible: "Comercios y repartidores"
+- scrollUntilVisible:
+    element:
+      text: "English"
+    direction: DOWN
+- tapOn:
+    text: "English"
+    waitToSettleTimeoutMs: 400
+    retryTapIfNoChange: false
+- assertVisible: "Shops and couriers"

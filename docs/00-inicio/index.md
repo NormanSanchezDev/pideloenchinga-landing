@@ -88,6 +88,7 @@ graph TD
 ### 04 · Herramientas
 - [[graphify]] — el grafo del código (`graphify-out/`).
 - [[rtk]] — proxy de CLI que recorta la salida de comandos.
+- [[pruebas-y-auditoria]] — Vitest, Maestro y validación del export.
 - [[agentes]] — cómo se relacionan AGENTS.md, CLAUDE.md y CODEX.md.
 
 ### 05 · Despliegue

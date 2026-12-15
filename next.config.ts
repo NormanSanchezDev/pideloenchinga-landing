@@ -8,6 +8,7 @@ import type { NextConfig } from "next";
  */
 const nextConfig: NextConfig = {
   output: "export",
+  trailingSlash: true,
 
   // Obligatorio con `output: "export"`: el optimizador de imágenes por
   // defecto requiere un servidor Node.

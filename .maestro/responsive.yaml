@@ -1,0 +1,60 @@
+url: ${BASE_URL}
+name: Navigation and language
+---
+- launchApp
+- assertVisible: "Descubre más"
+- tapOn:
+    id: mobile-menu-toggle
+    waitToSettleTimeoutMs: 400
+    retryTapIfNoChange: false
+- assertVisible: "Qué puedes pedir"
+- tapOn:
+    text: "Qué puedes pedir"
+    waitToSettleTimeoutMs: 400
+    retryTapIfNoChange: false
+- assertVisible: "Más que comida"
+- assertNotVisible:
+    id: mobile-menu-toggle
+- tapOn:
+    id: site-home
+    waitToSettleTimeoutMs: 400
+    retryTapIfNoChange: false
+- assertVisible:
+    id: mobile-menu-toggle
+- tapOn:
+    id: mobile-menu-toggle
+    waitToSettleTimeoutMs: 400
+    retryTapIfNoChange: false
+- tapOn:
+    text: "English"
+    waitToSettleTimeoutMs: 400
+    retryTapIfNoChange: false
+- assertVisible: "Discover more"
+- tapOn:
+    text: "Discover more"
+    waitToSettleTimeoutMs: 400
+    retryTapIfNoChange: false
+- assertVisible: "More than food"
+- tapOn:
+    id: site-home
+    waitToSettleTimeoutMs: 400
+    retryTapIfNoChange: false
+- tapOn:
+    id: header-order
+    waitToSettleTimeoutMs: 400
+    retryTapIfNoChange: false
+- assertVisible:
+    id: experience-title
+- tapOn:
+    id: site-home
+    waitToSettleTimeoutMs: 400
+    retryTapIfNoChange: false
+- tapOn:
+    id: mobile-menu-toggle
+    waitToSettleTimeoutMs: 400
+    retryTapIfNoChange: false
+- tapOn:
+    text: "Español"
+    waitToSettleTimeoutMs: 400
+    retryTapIfNoChange: false
+- assertVisible: "Descubre más"

@@ -45,6 +45,8 @@ Motion actualiza la órbita en una isla cliente mientras el mouse está cerca de
 durante el regreso a las posiciones de reposo. La escala y el orden de capas indican si cada
 producto pasa por delante o por detrás. Con movimiento reducido, el hero aparece completo y fijo.
 
+El topbar usa Motion para interpolar el ancho visual del cristal y la posición de los controles al compactarse. El estado inicial se aplica sin animación y con movimiento reducido los cambios son inmediatos.
+
 ## Motion — `motion/react`
 
 Para entrada al montar, `AnimatePresence`, layout y gestos.

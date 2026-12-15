@@ -1,0 +1,56 @@
+url: ${BASE_URL}
+name: Landing desktop
+---
+- launchApp
+- assertVisible: "STREET COMMERCE"
+- assertVisible: "Descubre más"
+- tapOn:
+    text: "Descubre más"
+    waitToSettleTimeoutMs: 400
+    retryTapIfNoChange: false
+- assertVisible: "Más que comida"
+- assertNotVisible: "Qué puedes pedir"
+- assertVisible: "Quiero pedir"
+- tapOn:
+    id: site-home
+    waitToSettleTimeoutMs: 400
+    retryTapIfNoChange: false
+- assertVisible: "Descubre más"
+- tapOn:
+    text: "Street Commerce"
+    waitToSettleTimeoutMs: 400
+    retryTapIfNoChange: false
+- assertVisible: "Nosotros te lo acercamos."
+- tapOn:
+    id: site-home
+    waitToSettleTimeoutMs: 400
+    retryTapIfNoChange: false
+- tapOn:
+    id: header-order
+    waitToSettleTimeoutMs: 400
+    retryTapIfNoChange: false
+- assertVisible:
+    id: experience-title
+- tapOn:
+    id: site-home
+    waitToSettleTimeoutMs: 400
+    retryTapIfNoChange: false
+- tapOn:
+    text: "Súmate"
+    waitToSettleTimeoutMs: 400
+    retryTapIfNoChange: false
+- assertVisible: "Comercios y repartidores"
+- openLink: "${BASE_URL}/#order"
+- scrollUntilVisible:
+    element:
+      text: "Más PídeloEnChinga."
+    direction: DOWN
+- scrollUntilVisible:
+    element:
+      id: footer-top
+    direction: DOWN
+- tapOn:
+    id: footer-top
+    waitToSettleTimeoutMs: 400
+    retryTapIfNoChange: false
+- assertVisible: "Descubre más"

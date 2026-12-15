@@ -20,7 +20,16 @@ export function ScrollController({ scene, scope }: {
       media.add("(min-width: 64rem) and (min-height: 40rem) and (prefers-reduced-motion: no-preference)", () => {
         const panels = root.querySelectorAll<HTMLElement>("[data-experience-panel]");
         const [, ...steps] = root.querySelectorAll<HTMLElement>("[data-experience-step]");
-        root.dataset.storyReady = "";
+        const updateStoryLayout = (ready: boolean) => {
+          const previousBottom = root.getBoundingClientRect().bottom;
+          root.toggleAttribute("data-story-ready", ready);
+          // Lazy initialization must not displace a section the visitor has already reached.
+          if (previousBottom <= 0) {
+            const displacement = root.getBoundingClientRect().bottom - previousBottom;
+            if (displacement) window.scrollBy(0, displacement);
+          }
+        };
+        updateStoryLayout(true);
         const transitions = steps.map((step) => ScrollTrigger.create({
           trigger: step, start: "top 73%", end: "top 52%",
         }));
@@ -58,7 +67,7 @@ export function ScrollController({ scene, scope }: {
         });
         render(story.scroll());
         return () => {
-          delete root.dataset.storyReady;
+          updateStoryLayout(false);
           for (const panel of panels) {
             panel.removeAttribute("data-active");
             panel.style.removeProperty("opacity");

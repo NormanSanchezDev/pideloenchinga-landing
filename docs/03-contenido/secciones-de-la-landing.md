@@ -30,7 +30,7 @@ flowchart TD
 | Cómo funciona | Cuatro pasos en HTML. En escritorio, ScrollTrigger cambia el contenido dentro de un solo teléfono fijo mientras avanza el relato. En móvil y con movimiento reducido, cada pantalla acompaña a su paso. |
 | Participación y cierre | Invitaciones a comercios y repartidores, seguidas por el isotipo oficial con el chasquido. |
 
-La ruta `app/page.tsx` compone las secciones. Los componentes de `components/landing/` concentran las piezas visuales, el menú y las mejoras de movimiento. Las fotos editoriales y las escenas de categorías son ilustrativas. Las pantallas están inspiradas en el sistema de diseño de iOS y se identifican como «Vista ilustrativa».
+Las rutas `/` y `/en/` comparten `components/landing/page-content.tsx`. Los catálogos tipados de `lib/localizable/` contienen el copy, los metadatos y las etiquetas accesibles de ambas versiones. Las anclas son comunes a los dos idiomas. Los componentes de `components/landing/` concentran las piezas visuales, el menú y las mejoras de movimiento. Las fotos editoriales y las escenas de categorías son ilustrativas. Las pantallas están inspiradas en el sistema de diseño de iOS y se identifican como «Vista ilustrativa».
 
 ## Destinos oficiales
 
