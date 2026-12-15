@@ -81,6 +81,10 @@
   --glass: color-mix(in srgb, var(--glass-solid) 85%, transparent);
   --glass-border: color-mix(in srgb, var(--primary) 27%, var(--border));
   --glass-blur: 1.2rem;
+  --nav-glass-tint: color-mix(in srgb, var(--surface) 66%, transparent);
+  --nav-glass-highlight: color-mix(in srgb, var(--foreground) 12%, transparent);
+  --nav-glass-rim: color-mix(in srgb, var(--foreground) 23%, transparent);
+  --landing-ambient: color-mix(in srgb, var(--glow) 39%, var(--background));
   --orbit: color-mix(in srgb, var(--primary) 45%, transparent);
   --phone-edge: color-mix(in srgb, var(--foreground) 35%, var(--surface));
   --phone-black: color-mix(in srgb, var(--surface-variant) 45%, var(--background));
@@ -96,7 +100,10 @@
   --space-12: 4.5rem;
   --page-width: 80rem;
   --gutter: clamp(1rem, 4vw, 3.75rem);
-  --section-space: clamp(3.75rem, 8vw, 8rem);
+  --content-gutter: clamp(1.375rem, 5.75vw, 6rem);
+  --content-width: 74rem;
+  --content-gap: clamp(1.5rem, 3.5vw, 4.5rem);
+  --section-space: clamp(4.75rem, 9.25vw, 9rem);
   --measure: 31ch;
   --radius-pill: 100rem;
   --radius-panel: 1.5rem;
@@ -105,7 +112,7 @@
   --nav-offset: 6.25rem;
   --hero-top-desktop: clamp(5.5rem, 8vw, 8rem);
   --mark-inline: clamp(1.7rem, 3vw, 2.6rem);
-  --card-height: clamp(12.5rem, 20vw, 16.5rem);
+  --card-height: clamp(14.75rem, 22vw, 18rem);
   --card-product-max: 18rem;
   --editorial-height: clamp(19rem, 38vw, 31rem);
   --story-step-height: clamp(19rem, 50svh, 32rem);
@@ -114,7 +121,7 @@
   --phone-stage: clamp(12.5rem, 36svh, 16.5rem);
   --final-mark-width: 34rem;
   --text-hero: clamp(2.85rem, 6.15vw, 6.65rem);
-  --text-hero-brand: clamp(1.9rem, 5.05vw, 5.2rem);
+  --text-hero-brand: clamp(1.9rem, 4.15vw, 4.7rem);
   --text-section: clamp(2.05rem, 4.5vw, 4.25rem);
   --text-card: clamp(1.35rem, 2.2vw, 2.1rem);
   --text-lead: clamp(1.22rem, 1.8vw, 1.55rem);

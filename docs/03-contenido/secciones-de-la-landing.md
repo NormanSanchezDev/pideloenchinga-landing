@@ -27,7 +27,7 @@ flowchart TD
 | --- | --- |
 | Hero y categorías | Productos WebP transparentes y tarjetas con capas de luz, fotografía y texto. |
 | Street Commerce | Escena editorial de un comercio de barrio. |
-| Cómo funciona | Cuatro pasos en HTML. El teléfono en escritorio se mantiene a la vista con CSS sticky y cambia de pantalla con ScrollTrigger. En móvil y con movimiento reducido, cada pantalla acompaña a su paso. |
+| Cómo funciona | Cuatro pasos en HTML. En escritorio, ScrollTrigger cambia el contenido dentro de un solo teléfono fijo mientras avanza el relato. En móvil y con movimiento reducido, cada pantalla acompaña a su paso. |
 | Participación y cierre | Invitaciones a comercios y repartidores, seguidas por el isotipo oficial con el chasquido. |
 
 La ruta `app/page.tsx` compone las secciones. Los componentes de `components/landing/` concentran las piezas visuales, el menú y las mejoras de movimiento. Las fotos editoriales y las escenas de categorías son ilustrativas. Las pantallas están inspiradas en el sistema de diseño de iOS y se identifican como «Vista ilustrativa».
@@ -35,6 +35,8 @@ La ruta `app/page.tsx` compone las secciones. Los componentes de `components/lan
 ## Destinos oficiales
 
 `lib/landing-content.ts` contiene el destino compartido del CTA y los enlaces de participación y del pie de página. Mientras el destino de pedidos esté pendiente, «Quiero pedir» enlaza a «Cómo funciona». El pie muestra los enlaces oficiales conforme se agreguen.
+
+La landing es un solo documento. Las secciones usan las anclas `#home`, `#categories`, `#street-commerce`, `#how-it-works`, `#join` y `#order`. Al bajar, el encabezado se compacta y el enlace «Descubre más» se oculta hasta volver al inicio.
 
 > [!todo] Recursos por incorporar
 > - Sustituir las vistas ilustrativas y el patrón del pie cuando estén disponibles los mockups oficiales y la Splash Screen.

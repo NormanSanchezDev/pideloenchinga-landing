@@ -15,13 +15,23 @@ export const destinations: SiteDestinations = {
   social: [],
 };
 
-export const orderHref = destinations.order ?? "#como-funciona";
+export const sections = {
+  home: "home",
+  content: "content",
+  categories: "categories",
+  streetCommerce: "street-commerce",
+  howItWorks: "how-it-works",
+  join: "join",
+  order: "order",
+} as const;
+
+export const orderHref = destinations.order ?? `#${sections.howItWorks}`;
 
 export const navigation: SiteLink[] = [
-  { label: "Qué puedes pedir", href: "#categorias" },
-  { label: "Street Commerce", href: "#street-commerce" },
-  { label: "Cómo funciona", href: "#como-funciona" },
-  { label: "Súmate", href: "#sumate" },
+  { label: "Qué puedes pedir", href: `#${sections.categories}` },
+  { label: "Street Commerce", href: `#${sections.streetCommerce}` },
+  { label: "Cómo funciona", href: `#${sections.howItWorks}` },
+  { label: "Súmate", href: `#${sections.join}` },
 ];
 
 export const categories = [

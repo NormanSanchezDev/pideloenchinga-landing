@@ -9,7 +9,7 @@ const ScrollController = dynamic(
 );
 
 export function ScrollEffects({ scene, children }: {
-  scene: "hero" | "categories" | "experience";
+  scene: "categories" | "experience";
   children: ReactNode;
 }) {
   const scope = useRef<HTMLDivElement>(null);

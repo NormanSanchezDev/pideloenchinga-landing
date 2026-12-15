@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { preload } from "react-dom";
 import Image from "next/image";
 import {
-  ArrowUpRight, Check, Home, MapPin, PackageCheck, Search, ShoppingBag, Store, Truck,
+  Check, Home, MapPin, PackageCheck, Search, ShoppingBag, Store, Truck,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { steps } from "@/lib/landing-content";
@@ -28,7 +28,6 @@ export function Action({ href, children, secondary = false, compact = false }: {
       href={href}
     >
       {children}
-      {secondary ? <span aria-hidden="true">↓</span> : <ArrowUpRight className="size-4" aria-hidden="true" />}
     </a>
   );
 }
@@ -60,7 +59,7 @@ export function Product({ name, eager = false }: { name: string; eager?: boolean
 
 type Screen = (typeof steps)[number]["id"];
 
-function PhoneScreen({ screen }: { screen: Screen }) {
+export function PhoneScreen({ screen }: { screen: Screen }) {
   switch (screen) {
     case "explora":
       return (
@@ -113,11 +112,11 @@ function PhoneScreen({ screen }: { screen: Screen }) {
   }
 }
 
-export function Phone({ screen = "explora" }: { screen?: Screen }) {
+export function Phone({ screen = "explora", children }: { screen?: Screen; children?: ReactNode }) {
   return (
     <div className="phone" role="img" aria-label="Vista ilustrativa de PídeloEnChinga">
       <div className="phone-top"><span>PídeloEnChinga.</span><span className="phone-camera" /></div>
-      <div className="phone-screen"><PhoneScreen screen={screen} /></div>
+      <div className="phone-screen">{children ?? <PhoneScreen screen={screen} />}</div>
       <div className="phone-bottom">
         <Home size={14} /><Search size={14} /><Store size={14} /><ShoppingBag size={14} />
       </div>
