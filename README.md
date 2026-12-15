@@ -11,7 +11,7 @@ comida, abarrotes, herramientas y otros productos aptos para transportarse de fo
 Esta landing presenta la marca y explica cómo funcionará el servicio. Los flujos de compra, pago
 y seguimiento pertenecen al producto. Las pantallas de la landing son ilustrativas.
 
-[Ver la landing publicada](https://pideloenchinga-com.pideloenchinga-com.workers.dev/)
+[Ver la landing publicada](https://pideloenchinga.com/)
 
 ## Especificaciones técnicas
 
@@ -93,15 +93,16 @@ URL que reporta Wrangler. Para recuperar una versión, consulta
 
 ## Dominio y HTTPS
 
-El dominio canónico previsto es `https://pideloenchinga.com`. La página publicada usa actualmente
-`workers.dev`. Cuando esté disponible la zona activa, asocia el dominio raíz y `www` en
-`wrangler.jsonc` mediante rutas `custom_domain: true`, y despliega para que Cloudflare emita los
-certificados.
+El dominio canónico es `https://pideloenchinga.com`. El Worker y la zona activa están en la cuenta
+de Cloudflare asociada a la compra de iCloud. La ruta `pideloenchinga.com/*` sirve la landing
+sobre el registro web proxied existente. `www.pideloenchinga.com` tiene su propio Custom Domain
+para recibir tráfico y emitir su certificado.
 
-Configura una Single Redirect con código 301. El filtro debe limitarse a `www.pideloenchinga.com`
-y a solicitudes HTTP de `pideloenchinga.com`. Usa como destino
-`concat("https://pideloenchinga.com", http.request.uri.path)` y conserva la query. Antes y después
-del cambio, compara los registros MX, SPF, DKIM y la verificación de iCloud Mail.
+La zona aplica una Single Redirect 301 a `www` y al HTTP del dominio raíz. El destino es
+`https://pideloenchinga.com` y conserva ruta y query. Las rutas y la redirección se administran en
+Cloudflare. Los deploys de GitHub Actions actualizan el Worker desde `release`. Para cambios de
+dominio, compara los registros MX, SPF, DKIM y la verificación de iCloud Mail antes y después.
+[Rutas de Workers](https://developers.cloudflare.com/workers/configuration/routing/routes/) ·
 [Custom Domains](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/) ·
 [Single Redirects](https://developers.cloudflare.com/rules/url-forwarding/single-redirects/)
 

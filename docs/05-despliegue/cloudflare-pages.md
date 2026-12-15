@@ -30,7 +30,8 @@ flowchart LR
 
 Las reglas de cada recurso estático viven en `public/_headers`. Las redirecciones por host o
 protocolo se gestionan con Single Redirects en la zona y se limitan a los dos nombres web de la
-landing.
+landing. La ruta de Workers del dominio raíz conserva el registro web proxied del registrador.
+`www` usa un Custom Domain. La cuenta que administra la zona activa mantiene ambos destinos.
 
 ## Recuperación
 
