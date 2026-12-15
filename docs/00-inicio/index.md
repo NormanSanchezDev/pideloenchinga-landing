@@ -21,7 +21,7 @@ related: ["[[convenciones]]", "[[vision-general]]", "[[stack]]", "[[cloudflare-p
 | Framework | Next.js 16.5.1 (App Router) |
 | Lenguaje | TypeScript 5 (`strict: true`) |
 | Estilos | Tailwind CSS 4.3.3 (CSS-first) |
-| Hosting | Cloudflare Pages — **exportación estática** |
+| Hosting | Cloudflare Workers Static Assets — **exportación estática** |
 | Salida del build | `out/` |
 | Gestor de paquetes | pnpm 12.29 |
 
@@ -53,7 +53,7 @@ graph TD
   A4 --> R["rtk"]
   A4 --> AG["Agentes de IA"]
 
-  A5 --> CP["Cloudflare Pages"]
+  A5 --> CP["Cloudflare Workers Static Assets"]
   A5 --> CK["Checklist pre-despliegue"]
 
   style IDX fill:#0f172a,color:#fff

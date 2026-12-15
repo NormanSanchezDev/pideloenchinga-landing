@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 /**
- * Hosting: Cloudflare Pages (exportación estática).
+ * Hosting: Cloudflare Workers Static Assets.
  *
  * `output: "export"` genera HTML/CSS/JS en `out/` en cada `next build`.
  * Ver docs/05-despliegue/cloudflare-pages.md para el runbook completo.
@@ -10,7 +10,7 @@ const nextConfig: NextConfig = {
   output: "export",
 
   // Obligatorio con `output: "export"`: el optimizador de imágenes por
-  // defecto requiere un servidor Node que en Pages no existe.
+  // defecto requiere un servidor Node.
   images: {
     unoptimized: true,
   },

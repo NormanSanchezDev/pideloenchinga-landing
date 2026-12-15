@@ -11,7 +11,7 @@ related: ["[[index]]", "[[sistema-de-diseno]]", "[[animaciones]]", "[[cloudflare
 
 > [!abstract] Resumen
 > Next.js + TypeScript + Tailwind 4, componentes copiados (shadcn/ui, React Bits), animación con
-> Motion y GSAP, iconos Lucide, publicados como sitio estático en Cloudflare Pages.
+> Motion y GSAP, iconos Lucide, publicados como sitio estático en Cloudflare Workers Static Assets.
 
 ## Capas
 
@@ -40,7 +40,7 @@ graph TB
   subgraph "Entrega"
     EX["output: export"]
     OUT["out/"]
-    CF["Cloudflare Pages"]
+    CF["Cloudflare Workers Static Assets"]
   end
 
   NX --> TW
@@ -101,7 +101,7 @@ cd pideloenchinga-com
 
 pnpm dev                 # servidor de desarrollo (Turbopack)
 pnpm build               # export estático → out/
-npx serve out            # previsualizar el artifact como lo verá Cloudflare
+pnpm preview            # generar y servir el artifact con Wrangler
 pnpm lint                # ESLint
 
 # Añadir un primitivo de shadcn

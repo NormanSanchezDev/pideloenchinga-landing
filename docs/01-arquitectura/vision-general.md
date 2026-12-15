@@ -12,7 +12,7 @@ related: ["[[index]]", "[[estructura-del-repositorio]]", "[[flujo-de-render]]", 
 > [!abstract] Resumen
 > Una landing de una sola página construida con Next.js (App Router) y exportada como sitio
 > estático. No hay backend propio, ni base de datos, ni API routes: el contenido se compila y
-> Cloudflare Pages sirve archivos. La única interactividad es de navegador.
+> Cloudflare Workers Static Assets sirve archivos. La única interactividad es de navegador.
 
 ## Contexto del sistema
 
@@ -22,7 +22,7 @@ graph LR
   DEV -->|"pnpm build"| OUT["out/<br/>HTML + CSS + JS"]
 
   OUT -->|"git push"| REPO["Repositorio Git"]
-  REPO -->|"CI build"| CF["Cloudflare Pages"]
+  REPO -->|"CI build"| CF["Cloudflare Workers Static Assets"]
   CF -->|"CDN global"| USER["Visitante"]
 
   USER -->|"hidrata"| UI["UI estática + islas<br/>interactivas"]
@@ -37,7 +37,7 @@ graph LR
 | Capa | Qué hace | Dónde vive |
 | --- | --- | --- |
 | **Build** | Compila TS/TSX, resuelve Tailwind y genera HTML por ruta | `next build` → `out/` |
-| **Entrega** | CDN de Cloudflare sirve los archivos y cachea | Cloudflare Pages |
+| **Entrega** | CDN de Cloudflare sirve los archivos y cachea | Cloudflare Workers Static Assets |
 | **Runtime** | Hidratación de client components + animaciones | Navegador del visitante |
 
 > [!warning] Lo que no existe
@@ -65,7 +65,7 @@ sequenceDiagram
   participant GF as graphify
   participant RTK as rtk
   participant Next as Next dev
-  participant CF as Cloudflare Pages
+  participant CF as Cloudflare Workers Static Assets
 
   Dev->>GF: graphify query "¿quién usa X?"
   GF-->>Dev: nodos + ruta de llamadas

@@ -18,11 +18,11 @@ related: ["[[cloudflare-pages]]", "[[rendimiento]]", "[[ADR-0001-exportacion-est
 - [ ] `pnpm build` termina sin errores.
 - [ ] Se generó `out/index.html` y `out/404.html`.
 - [ ] El log no menciona features dinámicas ni `cacheComponents`.
-- [ ] `npx serve out` sirve el sitio y la home renderiza igual que en `pnpm dev`.
+- [ ] `pnpm preview` sirve el sitio y la home renderiza igual que en `pnpm dev`.
 
 ```bash
 cd pideloenchinga-com
-rtk pnpm build && ls out/index.html && npx serve out
+rtk pnpm build && ls out/index.html && pnpm preview
 ```
 
 ## 2. Código

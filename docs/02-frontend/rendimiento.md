@@ -96,7 +96,7 @@ archivos y sus licencias están en `app/fonts/`.
 
 ```bash
 pnpm build                # export estático
-npx serve out             # sirve el artifact
+pnpm preview             # sirve el artifact
 # Lighthouse en el navegador sobre http://localhost:3000 (o el puerto de serve)
 ```
 

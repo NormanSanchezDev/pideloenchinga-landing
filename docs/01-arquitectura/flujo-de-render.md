@@ -24,7 +24,7 @@ flowchart TD
   C -->|Sí| E["HTML + chunk JS<br/>se hidrata en el navegador"]
   D --> F["out/index.html"]
   E --> F
-  F --> G["Cloudflare Pages CDN"]
+  F --> G["Cloudflare Workers Static Assets CDN"]
   G --> H["Navegador: parsea → pinta → hidrata"]
   H --> I["Motion / GSAP toman el control"]
 

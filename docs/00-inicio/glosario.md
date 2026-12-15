@@ -27,7 +27,7 @@ Modo en el que Next.js genera HTML/CSS/JS sin servidor. Todo lo que necesita pet
 runtime queda fuera. → [[ADR-0001-exportacion-estatica]]
 
 **Artifact**
-El directorio `out/` una vez construido. Es lo único que Cloudflare Pages publica.
+El directorio `out/` una vez construido. Es lo único que Cloudflare Workers Static Assets publica.
 
 **Server Component**
 Componente que se ejecuta en tiempo de build y no envía JS al navegador. Es el estado por defecto.

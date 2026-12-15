@@ -1,60 +1,118 @@
-# pideloenchinga-com
+![Banner de PídeloEnChinga con productos de barrio y el isotipo de la marca](./docs/assets/readme-banner.webp)
 
-Landing de una página para PideloEnChinga. Next.js (App Router) exportado como sitio estático y
-publicado en **Cloudflare Pages**.
+# PídeloEnChinga · Landing
 
-## Requisitos
+**PídeloEnChinga** busca facilitar el acceso al comercio digital en comunidades con cobertura
+limitada. Su modelo de *Street Commerce* conecta a vecinos que necesitan comprar, comercios
+locales que quieren llegar a más clientes y repartidores de última milla. La propuesta abarca
+comida, abarrotes, herramientas y otros productos aptos para transportarse de forma segura.
+**Tlalmanalco, Estado de México**, es el territorio previsto para validar el modelo.
 
-- Node.js LTS (fija `NODE_VERSION` en Cloudflare Pages; local: 26.15.0)
-- pnpm 12+ (`packageManager` en `package.json`)
+Esta landing presenta la marca y explica cómo funcionará el servicio. Los flujos de compra, pago
+y seguimiento pertenecen al producto. Las pantallas de la landing son ilustrativas.
 
-## Comandos
+[Ver la landing publicada](https://pideloenchinga-com.pideloenchinga-com.workers.dev/)
 
-```bash
-pnpm install
-pnpm dev          # http://localhost:3000
-pnpm build        # export estático → out/
-pnpm preview      # sirve out/ como lo verá Cloudflare
-pnpm lint
-```
+## Especificaciones técnicas
 
-> [!IMPORTANT] `pnpm start` ya no existe
-> `next start` necesita un servidor y este proyecto usa `output: "export"`. Para revisar el sitio
-> construido usa `pnpm preview` (sirve `out/`).
-
-## Stack
-
-| Área | Tecnología |
+| Capa | Implementación |
 | --- | --- |
-| Framework | Next.js 16 (App Router) + TypeScript |
-| Estilos | Tailwind CSS 4 (configuración en CSS) |
-| Componentes | shadcn/ui + React Bits |
-| Animación | Motion · GSAP + ScrollTrigger |
-| Iconos / ilustración | Lucide · SVG |
-| Hosting | Cloudflare Pages (export estático) |
+| Framework | Next.js 16.5.1, App Router, React 19.3.1 y TypeScript. |
+| Diseño | Tailwind CSS 4.3.3 con tokens semánticos, fuentes locales Slackey y Sofia Sans Condensed, iconos Lucide y fotografía WebP. |
+| Interacción | Motion para el menú y GSAP con ScrollTrigger para la secuencia de la app. Carga diferida y alternativa para movimiento reducido. |
+| Export | `next build` genera `out/` con HTML, CSS, JavaScript y recursos. La entrega HTTP es estática. |
+| Hosting | Cloudflare Workers Static Assets. Wrangler 4.173.1 sirve el export y aplica `public/_headers`. |
+| Publicación | GitHub Actions valida los PR y despliega después de fusionar uno en `release`. |
 
-## Documentación
+`app/` contiene la ruta y los estilos. `components/landing/` reúne la interfaz y las animaciones.
+`lib/landing-content.ts` centraliza las categorías, los pasos y los destinos oficiales.
+`public/` contiene los recursos de la landing. `wrangler.jsonc` define el Worker y el export servido.
 
-El vault de documentación técnica vive en [`docs/`](./docs) y se abre como vault de Obsidian.
-Empieza por [`docs/00-inicio/index.md`](./docs/00-inicio/index.md).
+## Correrlo localmente
 
-- Arquitectura y por qué del export estático → `docs/01-arquitectura/`
-- Stack, diseño, animación, rendimiento → `docs/02-frontend/`
-- Despliegue y checklist → `docs/05-despliegue/`
-- Uso de graphify y rtk → `docs/04-herramientas/`
-
-## Despliegue
+Usa **Node.js 26.15.0** y **pnpm 12.29.0**.
 
 ```bash
-pnpm build
-npx wrangler pages deploy out --project-name=<proyecto>
+git clone git@github.com:NormanSanchezDev/pideloenchinga-landing.git
+cd pideloenchinga-landing
+git switch develop
+pnpm install --frozen-lockfile
+pnpm dev
 ```
 
-En Cloudflare Pages: build command `pnpm build`, output directory `out`, root directory `/`.
-Detalle y problemas típicos en `docs/05-despliegue/cloudflare-pages.md`.
+Abre `http://localhost:3000` para desarrollo con recarga. Para probar exactamente el export que
+sirve Cloudflare:
 
-## Para agentes de IA
+```bash
+pnpm lint
+pnpm build
+pnpm exec wrangler deploy --dry-run
+pnpm preview
+```
 
-- Raíz del proyecto: `../AGENTS.md` (fuente de verdad), más `../CLAUDE.md` o `../CODEX.md`.
-- Antes de leer archivos: `graphify query "…"` (grafo en `../graphify-out/`).
-- Salidas de shell compactas: prefija con `rtk`.
+`pnpm preview` vuelve a construir y abre Wrangler local en `http://127.0.0.1:8787`. Comprueba
+la portada, la navegación con teclado, el movimiento reducido y que una ruta inexistente devuelve 404.
+
+## Ramas y despliegue automático
+
+| Rama | Uso |
+| --- | --- |
+| `main` | Rama principal del repositorio. |
+| `develop` | Integración de cambios mediante pull requests. |
+| `release` | Producción. Un PR fusionado en esta rama ejecuta el despliegue. |
+
+Abre las ramas de trabajo desde `develop`. Para publicar, abre un PR de `develop` hacia `release`
+y fusiónalo cuando pasen las comprobaciones. El [workflow de Cloudflare](./.github/workflows/cloudflare.yml)
+ejecuta lint, compila el export, valida Wrangler y publica el Worker `pideloenchinga-com`.
+También admite reejecutar el despliegue manualmente desde **Actions → Cloudflare → Run workflow**
+seleccionando `release`.
+
+En **Settings → Secrets and variables → Actions**, configura `CLOUDFLARE_ACCOUNT_ID` y
+`CLOUDFLARE_API_TOKEN`. Usa un token de despliegue para la cuenta del Worker con permiso
+**Workers Scripts: Edit** y el alcance más limitado que permita la cuenta. Si Wrangler también
+administra dominios personalizados, incluye los permisos de rutas para esa zona.
+[Configuración oficial de GitHub Actions para Cloudflare](https://developers.cloudflare.com/workers/ci-cd/external-cicd/github-actions/)
+
+## Despliegue manual
+
+Desde la rama `release`, inicia sesión en Wrangler con la cuenta de Cloudflare del proyecto.
+
+```bash
+git switch release
+git pull --ff-only
+pnpm install --frozen-lockfile
+pnpm exec wrangler login --use-keyring --scopes account:read user:read workers:write workers_scripts:write workers_routes:write zone:read ssl_certs:write
+pnpm exec wrangler whoami
+pnpm deploy
+```
+
+`pnpm deploy` reconstruye y publica el export con Wrangler. Si hay varias cuentas, define
+`CLOUDFLARE_ACCOUNT_ID` en el entorno de la terminal. Comprueba el HTTP 200 y los recursos en la
+URL que reporta Wrangler. Para recuperar una versión, consulta
+`pnpm exec wrangler deployments list` y ejecuta `pnpm exec wrangler rollback <VERSION_ID>`.
+
+## Dominio y HTTPS
+
+El dominio canónico previsto es `https://pideloenchinga.com`. La página publicada usa actualmente
+`workers.dev`. Cuando esté disponible la zona activa, asocia el dominio raíz y `www` en
+`wrangler.jsonc` mediante rutas `custom_domain: true`, y despliega para que Cloudflare emita los
+certificados.
+
+Configura una Single Redirect con código 301. El filtro debe limitarse a `www.pideloenchinga.com`
+y a solicitudes HTTP de `pideloenchinga.com`. Usa como destino
+`concat("https://pideloenchinga.com", http.request.uri.path)` y conserva la query. Antes y después
+del cambio, compara los registros MX, SPF, DKIM y la verificación de iCloud Mail.
+[Custom Domains](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/) ·
+[Single Redirects](https://developers.cloudflare.com/rules/url-forwarding/single-redirects/)
+
+```bash
+curl -fsSI https://pideloenchinga.com/
+curl -sSI 'https://www.pideloenchinga.com/?utm_source=check'
+curl -sSI 'http://pideloenchinga.com/?utm_source=check'
+dig +short MX pideloenchinga.com
+dig +short TXT pideloenchinga.com
+dig +short CNAME sig1._domainkey.pideloenchinga.com
+```
+
+Consulta el [vault técnico](./docs/00-inicio/index.md) y el
+[runbook de despliegue](./docs/05-despliegue/cloudflare-pages.md) para ampliar estas instrucciones.
