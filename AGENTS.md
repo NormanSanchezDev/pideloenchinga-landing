@@ -23,7 +23,7 @@ Las secciones anteriores son generadas automáticamente por `next dev`. Esta no.
 La fuente de verdad de este repositorio es `../AGENTS.md` (raíz de `landing/`): stack, restricciones
 de export estático, uso de `graphify` y `rtk`, y convenciones de documentación.
 
-- Documentación técnica: `docs/00-inicio/index.md` (vault de Obsidian).
+- Documentación técnica: `Boards/Web/00-inicio/index-web.md` dentro del vault indicado en `../AGENTS.md`.
 - Hosting: Cloudflare Pages con `output: "export"` → `out/`. Sin servidor en runtime.
 - Ahorro de tokens: prefija comandos pesados con `rtk` (`rtk pnpm build`, `rtk rg`, `rtk read`).
 - Arquitectura e impacto de cambios: `graphify query|path|explain|affected` antes de leer archivos.
