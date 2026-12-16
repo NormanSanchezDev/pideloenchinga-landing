@@ -33,3 +33,13 @@ de export estático, uso de `graphify` y `rtk`, y convenciones de documentación
 - Las pruebas unitarias de la aplicación deben mantener al menos 80 % de cobertura en líneas, ramas, funciones y sentencias.
 - Cada flujo de usuario activo debe figurar en el inventario de Maestro y pasar su flujo web.
 - Al terminar una feature, pregunta si se agrega o amplía una prueba de Maestro. Indica si una prueba existente ya cubre el cambio.
+
+## Arquitectura Fluid Responsive
+
+- Mobile first e Intrinsic Web Design: deja que el contenido y el ancho del componente definan el layout.
+- Usa tokens Utopia-inspired con `clamp()` para tipografía, espacios, gutters, contenedores y umbrales estructurales; documenta por qué si agregas escala.
+- Prioriza Grid/Flexbox, `min()`, `max()`, `minmax(0, 1fr)` y `aspect-ratio`; reserva media queries para cambios de estructura global y preferencias.
+- Adapta componentes reutilizables con Container Queries. Mantén el contenido estático legible como mejora progresiva.
+- Ancla escenas absolutas a un contenedor propio. `HeroScene` usa coordenadas relativas a su escena; no uses medidas del viewport para posicionar productos u órbitas.
+- No ocultes overflow para encubrir layout roto. Revisa dimensiones angostas, panorámicas y el ancho máximo de 3840 px.
+- Ejecuta `pnpm test:responsive` tras cambios de layout. Prueba 20 tamaños, es-MX/en-US, teclado, `prefers-reduced-motion` y órbita activa; capturas quedan en `output/playwright/responsive/`.

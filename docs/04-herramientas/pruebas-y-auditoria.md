@@ -9,7 +9,7 @@ related: ["[[secciones-de-la-landing]]", "[[rendimiento]]", "[[checklist-pre-des
 
 # Pruebas y auditoría de la landing
 
-Desde la raíz de la app, ejecuta `pnpm test:unit` y luego `pnpm build && pnpm test:ui`. La suite web usa Maestro CLI 2.8.0 y el export estático servido por Wrangler. Define `BASE_URL` para usar un preview que ya esté en ejecución. Los resultados se guardan en `test-results/maestro/`; los reportes de cobertura, en `coverage/`.
+Desde la raíz de la app, ejecuta `pnpm test:unit`, `pnpm build && pnpm test:ui` y `pnpm build && pnpm test:responsive`. Las pruebas web usan Maestro CLI 2.8.0 y Playwright sobre el export estático servido por Wrangler. Define `BASE_URL` para reutilizar un preview. Los resultados de Maestro se guardan en `test-results/maestro/`, las capturas responsive en `output/playwright/responsive/` y la cobertura en `coverage/`.
 
 Vitest exige un mínimo de 80 % en sentencias, ramas, funciones y líneas en las rutas, la lógica y los componentes que usa la landing. El código de componentes copiados que la landing aún no usa queda fuera del umbral.
 
@@ -22,6 +22,12 @@ Vitest exige un mínimo de 80 % en sentencias, ramas, funciones y líneas en las
 | Abrir anclas directas de ambos idiomas y regresar desde el pie | `desktop.yaml`, `deep-links.yaml` |
 
 Para animaciones, verificar también en navegador con teclado y con la preferencia de movimiento reducido. En cada feature, confirmar con el usuario si se agrega o amplía una prueba de Maestro. Registrar el flujo existente que ya cubre el cambio o dejar la feature pendiente cuando el flujo nuevo queda sin cobertura.
+
+## Matriz responsive de Playwright
+
+`pnpm test:responsive` comprueba 20 viewports de 320 a 3840 px, orientaciones vertical/horizontal y relaciones de aspecto móviles, panorámicas y 4:3. Comprueba ancho de documento, contención del Hero, separación entre texto/escena, proporción del teléfono, controles del topbar, foco de teclado, movimiento reducido y órbita con `no-preference`. También valida español e inglés en 320 y 3840 px.
+
+Genera capturas del viewport para cada tamaño y capturas de página completa a 320, 768 y 1440 px. Antes de guardar las completas carga las imágenes lazy para que representen la página real. Revisa esas capturas al terminar cada cambio de composición; el test no reemplaza la inspección visual.
 
 Para rendimiento, comparar el mismo perfil móvil de Lighthouse antes y después sobre el export. Los resultados de PageSpeed Insights de producción describen la versión publicada. Los datos de CrUX corresponden a usuarios reales y tienen un alcance distinto al de Lighthouse.
 

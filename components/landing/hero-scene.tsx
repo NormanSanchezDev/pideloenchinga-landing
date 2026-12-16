@@ -11,7 +11,7 @@ const phoneLayer = 100;
 const fullTurn = 2 * Math.PI;
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 
-export function HeroOrbit({ children }: { children: ReactNode }) {
+export function HeroScene({ children }: { children: ReactNode }) {
   const scope = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -25,20 +25,27 @@ export function HeroOrbit({ children }: { children: ReactNode }) {
     );
 
     const measure = () => {
-      const { left, width, height } = art.getBoundingClientRect();
+      const { width, height } = art.getBoundingClientRect();
       const centerX = phone.offsetLeft + phone.offsetWidth / 2;
       const centerY = phone.offsetTop + phone.offsetHeight / 2;
       const orbitY = centerY - height * 0.04;
-      const sideRoom = Math.min(
-        centerX - Math.max(0, -left),
-        Math.min(width, document.documentElement.clientWidth - left) - centerX,
-      );
-      const widestProduct = Math.max(...products.map((element) => element.offsetWidth / 2));
-      // Fit the near and far directions with the same radius for the whole ring.
-      const clearance = Math.max(0, sideRoom * (2 - cameraDepthRange / 2) - widestProduct);
-      const depthAllowance = sideRoom * cameraDepthRange / 2;
-      const radiusX = Math.min(width * 0.55, Math.sqrt(Math.max(0, clearance ** 2 - depthAllowance ** 2)));
-      const radiusY = height * 0.21;
+      const productInsets = products.map((element) => {
+        const image = element.querySelector("picture");
+        const transform = image ? getComputedStyle(image).transform : "none";
+        const values = transform === "none" ? [1, 0, 0, 1] : transform.slice(transform.indexOf("(") + 1, -1).split(",").map(Number);
+        const [a = 1, b = 0, c = 0, d = 1] = values;
+        return {
+          halfWidth: (Math.abs(a) * element.offsetWidth + Math.abs(c) * element.offsetHeight) / 2,
+          halfHeight: (Math.abs(b) * element.offsetWidth + Math.abs(d) * element.offsetHeight) / 2,
+        };
+      });
+      const widestProduct = Math.max(...productInsets.map(({ halfWidth }) => halfWidth));
+      const tallestProduct = Math.max(...productInsets.map(({ halfHeight }) => halfHeight));
+      const safety = Math.max(4, Math.min(width, height) * 0.035);
+      const horizontalRoom = Math.min(centerX, width - centerX) - safety;
+      const verticalRoom = Math.min(orbitY, height - orbitY) - safety;
+      const radiusX = Math.max(1, Math.min(width * 0.55, Math.max(0, horizontalRoom / nearScale - widestProduct)));
+      const radiusY = Math.max(1, Math.min(height * 0.21, Math.max(0, verticalRoom / nearScale - tallestProduct)));
 
       const anchors = products.map((element) => {
         const x = element.offsetLeft + element.offsetWidth / 2;
@@ -159,5 +166,5 @@ export function HeroOrbit({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  return <div ref={scope} className="hero-art">{children}</div>;
+  return <div ref={scope} className="hero-scene">{children}</div>;
 }
