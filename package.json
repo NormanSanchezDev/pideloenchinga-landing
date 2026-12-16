@@ -9,7 +9,8 @@
     "deploy": "pnpm run build && wrangler deploy",
     "lint": "eslint",
     "test:unit": "vitest run --coverage",
-    "test:ui": "node scripts/test-ui.mjs"
+    "test:ui": "node scripts/test-ui.mjs",
+    "test:responsive": "node scripts/responsive-audit.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
@@ -35,6 +36,7 @@
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
     "jsdom": "^31.3.0",
+    "playwright": "^1.66.0",
     "tailwindcss": "4.3.3",
     "typescript": "^5",
     "vitest": "^5.1.2",

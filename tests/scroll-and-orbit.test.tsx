@@ -1,6 +1,6 @@
 import { act, cleanup, fireEvent, render } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { HeroOrbit } from "@/components/landing/hero-orbit";
+import { HeroScene } from "@/components/landing/hero-scene";
 import { LandingScrollState } from "@/components/landing/landing-scroll-state";
 import { ScrollController } from "@/components/landing/scroll-controller";
 import { ScrollEffects } from "@/components/landing/scroll-effects";
@@ -114,11 +114,11 @@ it("runs the orbit only near the phone and clears frame styles on exit", () => {
   vi.spyOn(Element.prototype, "getBoundingClientRect").mockReturnValue(new DOMRect(0, 0, 400, 400));
   vi.spyOn(HTMLElement.prototype, "offsetWidth", "get").mockReturnValue(100);
   vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockReturnValue(100);
-  const { container } = render(<HeroOrbit>
+  const { container } = render(<HeroScene>
     <div data-orbit-target />
     <div data-orbit-product />
     <div data-orbit-product />
-  </HeroOrbit>);
+  </HeroScene>);
   const phone = container.querySelector("[data-orbit-target]")!;
   const product = container.querySelector<HTMLElement>("[data-orbit-product]")!;
   const approach = (pointerType: string) => {
@@ -138,7 +138,7 @@ it("runs the orbit only near the phone and clears frame styles on exit", () => {
   expect(product.style.transform).toBe("");
   approach("mouse");
   observers[0](false);
-  expect(container.querySelector(".hero-art")?.hasAttribute("data-orbit-offscreen")).toBe(true);
+  expect(container.querySelector(".hero-scene")?.hasAttribute("data-orbit-offscreen")).toBe(true);
   expect(mock.tick).toBeUndefined();
   observers[0](true);
   approach("mouse");

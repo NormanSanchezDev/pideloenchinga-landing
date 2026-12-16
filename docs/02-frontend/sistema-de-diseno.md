@@ -69,6 +69,24 @@ Los colores base se tomaron de las variantes oscuras de `PCDesign` en iOS. La we
 acciones y titulares, el amarillo para acentos y el negro para el texto de los botones coral.
 El vidrio se deriva del rojo oscuro y de la superficie neutra.
 
+## Fluid responsive
+
+La landing parte de 320 px y escala hasta el ancho de contenido máximo. Los tokens tipográficos y de
+espacio son escalas inspiradas en Utopia: `clamp(min, fluido, max)` define un suelo legible y un techo
+que evita que el contenido crezca sin límite. Gutters y secciones consumen esos tokens.
+
+- Grid/Flexbox y `repeat(auto-fit, minmax(min(100%, ...), 1fr))` manejan la mayoría de composiciones.
+- `aspect-ratio` conserva escenas e imágenes editoriales.
+- Container Queries adaptan Hero, Bento, tarjetas, oportunidades y relato según el ancho real del
+  componente. Media queries quedan para cambios estructurales globales o preferencias del sistema.
+- `HeroScene` posiciona productos y teléfono en porcentajes de su propio cuadrado. Ninguna órbita usa
+  dimensiones del viewport.
+- La base CSS es visible sin JavaScript; `prefers-reduced-motion` conserva el estado estático.
+- `pnpm test:responsive` captura anchos de 320 a 3840 px, ambos idiomas y vistas en varios aspectos.
+  Revisa `output/playwright/responsive/` después de cambios visuales.
+
+Ver también: [[pruebas-y-auditoria]] para los comandos y el inventario de viewports.
+
 ## Componentes
 
 ### shadcn/ui — primitivos instalados

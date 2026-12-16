@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { ArrowUp, MapPin } from "lucide-react";
-import { HeroOrbit } from "@/components/landing/hero-orbit";
+import { HeroScene } from "@/components/landing/hero-scene";
 import { LandingScrollState } from "@/components/landing/landing-scroll-state";
 import { LocaleLink } from "@/components/landing/locale-link";
 import { MobileMenu } from "@/components/landing/mobile-menu";
@@ -45,31 +45,33 @@ function SiteHeader({ copy, locale }: LocaleProps) {
 function Hero({ copy }: CopyProps) {
   return (
     <section id={sections.home} className="hero" aria-labelledby="hero-title">
-      <div className="page-shell hero-grid">
-        <div className="hero-copy">
-          <p className="eyebrow">{copy.hero.eyebrow}</p>
-          <h1 id="hero-title">{copy.hero.headingStart}<br className="hero-break" /> {copy.hero.headingEnd}<span>{copy.brand}.</span></h1>
-          <p className="hero-description">{copy.hero.description}</p>
-          <div className="hero-actions">
-            <Action href={orderHref}>{copy.labels.order}</Action>
-            <Action href={`#${sections.howItWorks}`} secondary>{copy.hero.how}</Action>
-          </div>
-        </div>
-        <div className="hero-stage">
-          <HeroOrbit>
-            <div className="hero-phone" data-orbit-target>
-              <div className="hero-phone-entry"><Phone copy={copy} /></div>
+      <div className="page-shell hero-layout">
+        <div className="hero-grid">
+          <div className="hero-copy">
+            <p className="eyebrow">{copy.hero.eyebrow}</p>
+            <h1 id="hero-title">{copy.hero.headingStart}<br className="hero-break" /> {copy.hero.headingEnd}<span>{copy.brand}.</span></h1>
+            <p className="hero-description">{copy.hero.description}</p>
+            <div className="hero-actions">
+              <Action href={orderHref}>{copy.labels.order}</Action>
+              <Action href={`#${sections.howItWorks}`} secondary>{copy.hero.how}</Action>
             </div>
-            {heroProducts.map(({ name, position }) => (
-              <div key={name} className={`hero-product hero-product-${position}`} data-orbit-product aria-hidden="true">
-                <div className="hero-product-entry">
-                  <div className="hero-product-float"><Product name={name} eager priority={position === "burger"} /></div>
-                </div>
+          </div>
+          <div className="hero-stage">
+            <HeroScene>
+              <div className="hero-phone" data-orbit-target>
+                <div className="hero-phone-entry"><Phone copy={copy} /></div>
               </div>
-            ))}
-          </HeroOrbit>
+              {heroProducts.map(({ name, position }) => (
+                <div key={name} className={`hero-product hero-product-${position}`} data-orbit-product aria-hidden="true">
+                  <div className="hero-product-entry">
+                    <div className="hero-product-float"><Product name={name} eager priority={position === "burger"} /></div>
+                  </div>
+                </div>
+              ))}
+            </HeroScene>
+          </div>
+          <a href={`#${sections.categories}`} className="hero-next">{copy.hero.discover}</a>
         </div>
-        <a href={`#${sections.categories}`} className="hero-next">{copy.hero.discover}</a>
       </div>
     </section>
   );
@@ -102,8 +104,10 @@ function Categories({ copy }: CopyProps) {
         <p className="section-intro">{copy.categories.intro}</p>
       </div>
       <ScrollEffects scene="categories">
-        <div className="bento">
-          {categories.map((category) => <BreakoutCard key={category.id} category={category} copy={copy} />)}
+        <div className="bento-container">
+          <div className="bento">
+            {categories.map((category) => <BreakoutCard key={category.id} category={category} copy={copy} />)}
+          </div>
         </div>
       </ScrollEffects>
     </section>
@@ -131,7 +135,7 @@ function StreetCommerce({ copy }: CopyProps) {
 function Experience({ copy }: CopyProps) {
   return (
     <section id={sections.howItWorks} className="experience section-space" aria-labelledby="experience-title">
-      <div className="page-shell">
+      <div className="page-shell story-container">
         <div className="section-heading">
           <p className="eyebrow">{copy.nav.howItWorks}</p>
           <h2 id="experience-title">{copy.experience.heading} <span>{copy.experience.accent}</span></h2>

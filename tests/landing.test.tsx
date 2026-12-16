@@ -19,8 +19,8 @@ vi.mock("next/image", () => ({
     <img alt={alt} src={src} loading={loading} />
   ),
 }));
-vi.mock("@/components/landing/hero-orbit", () => ({
-  HeroOrbit: ({ children }: { children: React.ReactNode }) => children,
+vi.mock("@/components/landing/hero-scene", () => ({
+  HeroScene: ({ children }: { children: React.ReactNode }) => children,
 }));
 vi.mock("@/components/landing/landing-scroll-state", () => ({ LandingScrollState: () => null }));
 vi.mock("@/components/landing/scroll-effects", () => ({
