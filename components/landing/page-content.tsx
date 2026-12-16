@@ -1,11 +1,12 @@
 import Image from "next/image";
 import { ArrowUp, MapPin } from "lucide-react";
+import { Action, DiscoverLink } from "@/components/landing/actions";
 import { HeroScene } from "@/components/landing/hero-scene";
 import { LandingScrollState } from "@/components/landing/landing-scroll-state";
-import { LocaleLink } from "@/components/landing/locale-link";
+import { BrowserLocaleRedirect, LocaleLink } from "@/components/landing/locale-link";
 import { MobileMenu } from "@/components/landing/mobile-menu";
 import { ScrollEffects } from "@/components/landing/scroll-effects";
-import { Action, Brand, Phone, PhoneScreen, Product } from "@/components/landing/visuals";
+import { Brand, Phone, PhoneScreen, Product } from "@/components/landing/visuals";
 import { categories, destinations, getNavigation, orderHref, sections, steps } from "@/lib/landing-content";
 
 import { locales, type LandingMessages, type Locale } from "@/lib/localizable";
@@ -21,21 +22,21 @@ const heroProducts = [
   { name: "herramientas", position: "drill" },
 ];
 
-function SiteHeader({ copy, locale }: LocaleProps) {
+function SiteHeader({ copy }: CopyProps) {
   const navigation = getNavigation(copy.nav);
-  const language = <LocaleLink locale={locale} label={copy.labels.otherLanguage} title={copy.labels.language} />;
   return (
     <header className="site-header">
       <div className="site-nav">
-        <div className="site-nav-glass" aria-hidden="true" />
-        <a href={`#${sections.home}`} id="site-home" className="site-home" aria-label={copy.labels.home}><Brand name={copy.brand} /></a>
+        <a href={`#${sections.home}`} id="site-home" className="site-home" aria-label={copy.labels.home}>
+          <Brand name="" />
+          <Image className="site-home-compact-logo" src="/brand/logotype-no-accent.svg" alt="" width={960} height={337} />
+        </a>
         <nav className="desktop-nav" aria-label={copy.labels.mainNav}>
           {navigation.map(({ href, label }) => <a key={href} href={href}>{label}</a>)}
-          {language}
         </nav>
         <div className="site-nav-actions">
           <Action id="header-order" href={orderHref} compact>{copy.labels.order}</Action>
-          <MobileMenu links={navigation} menuLabel={copy.labels.menu} navLabel={copy.labels.mobileNav}>{language}</MobileMenu>
+          <MobileMenu links={navigation} menuLabel={copy.labels.menu} navLabel={copy.labels.mobileNav} />
         </div>
       </div>
     </header>
@@ -70,7 +71,7 @@ function Hero({ copy }: CopyProps) {
               ))}
             </HeroScene>
           </div>
-          <a href={`#${sections.categories}`} className="hero-next">{copy.hero.discover}</a>
+          <DiscoverLink href={`#${sections.categories}`}>{copy.hero.discover}</DiscoverLink>
         </div>
       </div>
     </section>
@@ -208,7 +209,7 @@ function FinalCall({ copy }: CopyProps) {
           <h2 id="final-title">{copy.final.heading}<span>{copy.final.accent}</span></h2>
           <Action href={orderHref}>{copy.labels.order}</Action>
         </div>
-        <Image className="final-mark" src="/brand/isotipo.webp" width={760} height={530} alt={copy.final.alt} />
+        <Image className="final-mark" src="/brand/pet.svg" width={1007} height={810} alt={copy.final.alt} />
       </div>
     </section>
   );
@@ -224,7 +225,10 @@ function SiteFooter({ copy, locale }: LocaleProps) {
       </div>
       <div className="page-shell footer-inner">
         <div className="footer-main">
-          <Brand name={copy.brand} />
+          <div className="footer-brand">
+            <Image className="footer-pet" src="/brand/pet.svg" width={1007} height={810} alt="" />
+            <Brand name={copy.brand} />
+          </div>
           <a id="footer-top" className="back-to-top" href={`#${sections.home}`} aria-label={copy.labels.back}><ArrowUp className="size-5" aria-hidden="true" /></a>
         </div>
         <nav className="footer-nav" aria-label={copy.labels.footerNav}>
@@ -243,7 +247,8 @@ export function LandingPage({ locale }: { locale: Locale }) {
     <>
       <a className="skip-link" href={`#${sections.content}`}>{copy.labels.skip}</a>
       <LandingScrollState />
-      <SiteHeader copy={copy} locale={locale} />
+      {locale === "es-MX" && <BrowserLocaleRedirect />}
+      <SiteHeader copy={copy} />
       <main id={sections.content} className="landing-main" tabIndex={-1}>
         <Hero copy={copy} />
         <Categories copy={copy} />

@@ -80,12 +80,11 @@
   --glass-solid: color-mix(in srgb, var(--glow) 22%, var(--surface));
   --glass: color-mix(in srgb, var(--glass-solid) 85%, transparent);
   --glass-border: color-mix(in srgb, var(--primary) 27%, var(--border));
-  --glass-blur: 1.2rem;
-  --nav-glass-tint: color-mix(in srgb, var(--surface) 66%, transparent);
-  --nav-glass-highlight: color-mix(in srgb, var(--foreground) 12%, transparent);
-  --nav-glass-rim: color-mix(in srgb, var(--foreground) 23%, transparent);
   --landing-ambient: color-mix(in srgb, var(--glow) 39%, var(--background));
   --orbit: color-mix(in srgb, var(--primary) 45%, transparent);
+  --orbit-blur: 3px;
+  --button-flash: color-mix(in srgb, var(--foreground) 78%, var(--highlight));
+  --button-perspective: 14rem;
   --phone-edge: color-mix(in srgb, var(--foreground) 35%, var(--surface));
   --phone-black: color-mix(in srgb, var(--surface-variant) 45%, var(--background));
   --photo-shade: color-mix(in srgb, var(--background) 79%, transparent);
@@ -124,6 +123,7 @@
   --radius-panel: 1.5rem;
   --tap-target: 2.75rem;
   --nav-height: 3.75rem;
+  --nav-compact-logo-width: clamp(4.75rem, 8vw, 5.5rem);
   --nav-offset: 6.25rem;
   --hero-top-space: clamp(5.5rem, 8vw, 8rem);
   --mark-inline: clamp(1.7rem, 3vw, 2.6rem);
@@ -148,7 +148,6 @@
   --text-lead: clamp(1.125rem, 1rem + 0.625vw, 1.5rem);
   --text-action: var(--text-s);
   --text-label: var(--text-xs);
-  --text-brand: clamp(0.8rem, 0.7rem + 0.5vw, 1.2rem);
   --text-pattern: clamp(3rem, 8vw, 8rem);
   --shadow-product: 0 1rem 1rem rgb(0 0 0 / 0.68);
   --shadow-phone: 0 1rem 2.5rem rgb(0 0 0 / 0.7), 0 0 2rem color-mix(in srgb, var(--primary) 29%, transparent);

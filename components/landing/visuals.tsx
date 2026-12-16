@@ -10,28 +10,7 @@ import { steps } from "@/lib/landing-content";
 
 export function Brand({ name, className }: { name: string; className?: string }) {
   return (
-    <span className={cn("brand", className)}>
-      <Image src="/brand/isotipo-sm.webp" alt="" width={112} height={78} />
-      <span>{name}<span className="text-primary">.</span></span>
-    </span>
-  );
-}
-
-export function Action({ href, children, secondary = false, compact = false, id }: {
-  href: string;
-  id?: string;
-  children: ReactNode;
-  secondary?: boolean;
-  compact?: boolean;
-}) {
-  return (
-    <a
-      className={cn("landing-action", secondary && "landing-action-secondary", compact && "landing-action-compact")}
-      href={href}
-      id={id}
-    >
-      {children}
-    </a>
+    <Image className={cn("brand", className)} src="/brand/logotype.svg" alt={name} width={965} height={522} />
   );
 }
 

@@ -16,81 +16,81 @@ export const esMX = {
     "back": "Volver al inicio",
     "language": "Cambiar idioma",
     "otherLanguage": "English",
-    "order": "Quiero pedir"
+    "order": "Pedir",
   },
   "nav": {
-    "categories": "Qué puedes pedir",
-    "streetCommerce": "Street Commerce",
-    "howItWorks": "Cómo funciona",
-    "join": "Súmate"
+    "categories": "¿Qué podemos llevarte?",
+    "streetCommerce": "De la calle a tu casa",
+    "howItWorks": "Te explicamos cómo funciona",
+    "join": "¿Quieres trabajar con nosotros?"
   },
   "hero": {
-    "eyebrow": "STREET COMMERCE",
-    "headingStart": "¿Se te",
-    "headingEnd": "antojó?",
-    "description": "Comida, herramientas y eso que te faltó. Pídelo a los comercios de tu barrio y recíbelo en tu puerta.",
-    "how": "Conoce cómo funciona",
+    "eyebrow": "Comercio de barrio",
+    "headingStart": "¿Ocupas",
+    "headingEnd": "algo?",
+    "description": "Te lo llevamos hasta la puerta de tu casa. Siempre y cuando el repartidor lo pueda cargar.",
+    "how": "¿TE GUSTA EL CHISME?",
     "discover": "Descubre más"
   },
   "categories": {
-    "eyebrow": "Más que comida",
-    "heading": "Lo que necesites.",
-    "accent": "Cuando lo necesites.",
-    "intro": "Del antojo al pendiente. Pide lo que se pueda transportar de forma segura en la caja de un repartidor.",
+    "eyebrow": "Convertimos tu urgencia en un alivio",
+    "heading": "¿Te urge tanto, pero...",
+    "accent": "que hueva salir de tu casa?",
+    "intro": "Si se te olvidó la cartulina, la leche o la llave de tu casa, no te preocupes. Con PídeloEnChinga, te lleva lo que necesites, cuando lo necesites en donde lo necesites.",
     "items": {
       "comida": {
         "title": "Comida",
-        "description": "De la cocina del barrio a tu mesa."
+        "description": "De doña Mary a tu mesa."
       },
       "bebidas": {
         "title": "Bebidas",
-        "description": "Algo frío para el camino."
+        "description": "Del Otso a tu vaso."
       },
       "abarrotes": {
         "title": "Abarrotes",
-        "description": "Lo que faltó en la despensa."
+        "description": "Del Gualmar a tu alacena."
       },
       "herramientas": {
         "title": "Herramientas",
-        "description": "Para arreglar eso de una vez."
+        "description": "De la tlapalería a resolver tu bronca."
       },
       "mascotas": {
         "title": "Mascotas",
-        "description": "También hay para tu compañero."
+        "description": "No te olvides de tu lomito, gatito o periquito."
       },
       "cotidiano": {
         "title": "Uso cotidiano",
-        "description": "Esos básicos que siempre hacen falta."
+        "description": "Y pa' dejar la casa bonita, también."
       }
     }
   },
   "street": {
-    "headingStart": "Tu barrio tiene",
-    "headingEnd": "de todo.",
-    "accent": "Nosotros te lo acercamos.",
-    "description": "La tiendita, el restaurante y la ferretería de la esquina tienen mucho que ofrecer. Con PídeloEnChinga, los comercios de tu comunidad acercan sus productos a sus vecinos con ayuda de repartidores locales.",
+    "headingStart": "El barrio tiene mucho",
+    "headingEnd": "que ofrecer.",
+    "accent": "Imagina, pide, espera y soluciona como onvre",
+    "description": "¿Porqué salir de casa, cuando nos tienes a nosotros?",
     "closing": "Así, cada pedido mueve al barrio.",
     "alt": "Vitrina iluminada de una tienda de barrio al anochecer"
   },
   "experience": {
-    "heading": "Del antojo",
-    "accent": "a tu puerta.",
+    "heading": "¿Mucha hambre? ¿Y no he hombre?",
+    "accent": "Nosotros tenemos la solución.",
     "steps": {
       "explora": {
-        "title": "Encuentra lo que necesitas.",
-        "description": "Explora los productos de comercios cercanos. Desde algo de comer hasta lo que te falta para terminar un arreglo."
+        "title": "Hoy quiero comer... como niño de hospicio...",
+        "description": "Entonces, abres tu app, buscas: comida para entretener el hambre."
       },
       "pedido": {
-        "title": "Realiza tu pedido.",
-        "description": "Agrega lo que necesitas, revisa tu pedido y confirma dónde quieres recibirlo."
+        "title": "¿Me da dos para llevar y uno para ir comiendo?",
+        "description": "Le dices a Jaime, que te lo lleve..."
       },
       "recorrido": {
-        "title": "Sigue su recorrido.",
-        "description": "Consulta el estado del pedido y sigue el trayecto del repartidor hacia tu dirección."
+        "title": "Lo vigilas como novia en celo.",
+        "description": "Si no, lo vigilas, no llega. Y si no llega, no hay comida."
       },
       "entrega": {
-        "title": "Recíbelo.",
-        "description": "Recibe tu pedido en la puerta, directo de un comercio de tu comunidad."
+        "title": "Dátelo.",
+        "description": "Disfruta..."
       }
     }
   },
@@ -114,9 +114,9 @@ export const esMX = {
     }
   },
   "final": {
-    "heading": "Menos vueltas.",
-    "accent": "Más PídeloEnChinga.",
-    "alt": "Isotipo de PídeloEnChinga con una mano haciendo un chasquido"
+    "heading": "Esto es en breve es...",
+    "accent": "EnChinga",
+    "alt": "Mascota de PídeloEnChinga"
   },
   "footer": {
     "note": "PídeloEnChinga · Entregas locales en México"

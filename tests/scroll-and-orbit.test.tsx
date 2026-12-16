@@ -81,15 +81,15 @@ afterEach(() => {
 it("compacts, restores and transfers focus before hiding navigation", () => {
   const { getByText, unmount } = render(<>
     <header className="site-header">
-      <div className="site-nav-glass" />
-      <a className="site-home" href="#home">Home</a>
-      <nav className="desktop-nav"><a href="#categories">Categories</a></nav>
-      <details open className="mobile-menu"><summary>Menu</summary></details>
-      <div className="site-nav-actions"><a className="landing-action" href="#order">Order</a></div>
+      <div className="site-nav">
+        <a className="site-home" href="#home">Home</a>
+        <nav className="desktop-nav"><a href="#categories">Categories</a></nav>
+        <details open className="mobile-menu"><summary>Menu</summary></details>
+        <div className="site-nav-actions"><a className="landing-action" href="#order">Order</a></div>
+      </div>
     </header>
     <LandingScrollState />
   </>);
-  vi.spyOn(Element.prototype, "getBoundingClientRect").mockReturnValue(new DOMRect(20, 0, 160, 50));
   getByText("Categories").focus();
   vi.spyOn(window, "scrollY", "get").mockReturnValue(90);
   fireEvent.scroll(window);

@@ -2,25 +2,36 @@ url: ${BASE_URL}
 name: Landing desktop
 ---
 - launchApp
-- assertVisible: "STREET COMMERCE"
-- assertVisible: "Descubre más"
+- openLink: "${BASE_URL}/en/#order"
+- scrollUntilVisible:
+    element:
+      text: "Español"
+    direction: DOWN
+- tapOn: "Español"
+- openLink: "${BASE_URL}/#home"
+- assertVisible: "Comercio de barrio"
+- assertVisible:
+    id: hero-title
 - tapOn:
-    text: "Descubre más"
+    text: "¿Qué podemos llevarte?"
     waitToSettleTimeoutMs: 400
     retryTapIfNoChange: false
-- assertVisible: "Más que comida"
-- assertNotVisible: "Qué puedes pedir"
-- assertVisible: "Quiero pedir"
+- assertVisible: "Convertimos tu urgencia en un alivio"
+- assertNotVisible: "¿Qué podemos llevarte?"
+- assertVisible:
+    id: header-order
 - tapOn:
     id: site-home
     waitToSettleTimeoutMs: 400
     retryTapIfNoChange: false
-- assertVisible: "Descubre más"
+- assertVisible:
+    id: hero-title
 - tapOn:
-    text: "Street Commerce"
+    text: "De la calle a tu casa"
     waitToSettleTimeoutMs: 400
     retryTapIfNoChange: false
-- assertVisible: "Nosotros te lo acercamos."
+- assertVisible:
+    id: street-title
 - tapOn:
     id: site-home
     waitToSettleTimeoutMs: 400
@@ -36,14 +47,14 @@ name: Landing desktop
     waitToSettleTimeoutMs: 400
     retryTapIfNoChange: false
 - tapOn:
-    text: "Súmate"
+    text: "¿Quieres trabajar con nosotros?"
     waitToSettleTimeoutMs: 400
     retryTapIfNoChange: false
 - assertVisible: "Comercios y repartidores"
 - openLink: "${BASE_URL}/#order"
 - scrollUntilVisible:
     element:
-      text: "Más PídeloEnChinga."
+      id: final-title
     direction: DOWN
 - scrollUntilVisible:
     element:
@@ -53,4 +64,5 @@ name: Landing desktop
     id: footer-top
     waitToSettleTimeoutMs: 400
     retryTapIfNoChange: false
-- assertVisible: "Descubre más"
+- assertVisible:
+    id: hero-title

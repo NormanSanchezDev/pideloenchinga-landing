@@ -36,7 +36,7 @@ try {
   await mkdir(output, { recursive: true });
   await waitForPreview();
   browser = await chromium.launch({ headless: true });
-  const page = await browser.newPage({ reducedMotion: "reduce", deviceScaleFactor: 1 });
+  const page = await browser.newPage({ locale: "es-MX", reducedMotion: "reduce", deviceScaleFactor: 1 });
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("console", (message) => {
     if (message.type() === "error") errors.push(message.text());
@@ -135,7 +135,27 @@ try {
     errors.push("Keyboard: first focus target has no visible skip link outline.");
   }
 
-  const motionContext = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "no-preference" });
+  const localeContext = await browser.newContext({ locale: "en-GB", reducedMotion: "reduce" });
+  const localePage = await localeContext.newPage();
+  await localePage.goto(`${baseUrl}/?source=audit#join`);
+  await localePage.waitForURL(`${baseUrl}/en/?source=audit#join`);
+  const languageLink = localePage.locator("footer .locale-link");
+  if (await localePage.locator("header .locale-link").count()) {
+    errors.push("Language switcher is present in the header.");
+  }
+  if (await localePage.locator("a").evaluateAll((links) => links.some((link) => getComputedStyle(link).textDecorationLine.includes("underline")))) {
+    errors.push("A landing link is underlined.");
+  }
+  await languageLink.focus();
+  await localePage.keyboard.press("Enter");
+  await localePage.waitForURL(`${baseUrl}/#join`);
+  await localePage.reload({ waitUntil: "networkidle" });
+  if (new URL(localePage.url()).pathname !== "/" || await localePage.locator("html").getAttribute("lang") !== "es-MX") {
+    errors.push("The language selected in the footer was not kept after reloading.");
+  }
+  await localeContext.close();
+
+  const motionContext = await browser.newContext({ locale: "es-MX", viewport: { width: 1440, height: 900 }, reducedMotion: "no-preference" });
   const motionPage = await motionContext.newPage();
   motionPage.on("pageerror", (error) => errors.push(error.message));
   motionPage.on("console", (message) => {
@@ -168,7 +188,7 @@ try {
   await motionContext.close();
 
   if (errors.length) throw Error(`Responsive audit failed:\n- ${errors.join("\n- ")}`);
-  console.log(`Responsive audit passed: ${viewports.length} Spanish viewports + English 320/3840px, keyboard focus and both motion modes. Screenshots: ${output}/`);
+  console.log(`Responsive audit passed: ${viewports.length} Spanish viewports + English 320/3840px, browser language, keyboard focus and both motion modes. Screenshots: ${output}/`);
 } finally {
   await browser?.close();
   preview?.kill();
