@@ -25,13 +25,13 @@ export function Action({ href, children, secondary = false, compact = false, id 
         if (!wave.current || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
         animation.current?.cancel();
         animation.current = animate(wave.current, {
-          opacity: [0, 0.85, 0],
+          opacity: [0, 0.45, 0],
           transform: [
             "rotateX(42deg) scale(0.08, 0.35)",
             "rotateX(27deg) scale(0.52, 0.85)",
             "rotateX(12deg) scale(1.45, 1.16)",
           ],
-        }, { duration: 0.32, times: [0, 0.23, 1], ease: "easeOut" });
+        }, { duration: 0.6, times: [0, 0.3, 1], ease: "easeOut" });
       }}
     >
       <span className="landing-action-effect" aria-hidden="true"><span ref={wave} /></span>

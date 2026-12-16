@@ -77,7 +77,7 @@ export function PhoneScreen({ screen, copy }: PhoneCopy & { screen: Screen }) {
           <div className="mock-map">
             <svg viewBox="0 0 180 120" aria-hidden="true">
               <path className="mock-streets" d="M5 19H175M5 47H175M5 77H175M5 105H175M27 0V120M67 0V120M111 0V120M153 0V120" />
-              <path className="mock-route" d="M27 105V77H67V47H111V19H153" />
+              <path className="mock-route" pathLength={1} d="M27 105V77H67V47H111V19H153" />
               <circle cx="153" cy="19" r="6" />
             </svg>
           </div>

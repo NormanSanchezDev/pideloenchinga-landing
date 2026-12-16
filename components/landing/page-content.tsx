@@ -1,10 +1,12 @@
 import Image from "next/image";
-import { ArrowUp, MapPin } from "lucide-react";
+import { MapPin } from "lucide-react";
 import { Action, DiscoverLink } from "@/components/landing/actions";
 import { HeroScene } from "@/components/landing/hero-scene";
+import { HeroTitle } from "@/components/landing/hero-title";
 import { LandingScrollState } from "@/components/landing/landing-scroll-state";
 import { BrowserLocaleRedirect, LocaleLink } from "@/components/landing/locale-link";
 import { MobileMenu } from "@/components/landing/mobile-menu";
+import { RouteLine } from "@/components/landing/route-line";
 import { ScrollEffects } from "@/components/landing/scroll-effects";
 import { Brand, Phone, PhoneScreen, Product } from "@/components/landing/visuals";
 import { categories, destinations, getNavigation, orderHref, sections, steps } from "@/lib/landing-content";
@@ -45,21 +47,22 @@ function SiteHeader({ copy }: CopyProps) {
 
 function Hero({ copy }: CopyProps) {
   return (
-    <section id={sections.home} className="hero" aria-labelledby="hero-title">
+    <section id={sections.home} className="hero" aria-labelledby="hero-title" data-ambient>
       <div className="page-shell hero-layout">
         <div className="hero-grid">
           <div className="hero-copy">
             <p className="eyebrow">{copy.hero.eyebrow}</p>
-            <h1 id="hero-title">{copy.hero.headingStart}<br className="hero-break" /> {copy.hero.headingEnd}<span>{copy.brand}.</span></h1>
+            <HeroTitle start={copy.hero.headingStart} end={copy.hero.headingEnd} brand={copy.brand} />
             <p className="hero-description">{copy.hero.description}</p>
             <div className="hero-actions">
               <Action href={orderHref}>{copy.labels.order}</Action>
               <Action href={`#${sections.howItWorks}`} secondary>{copy.hero.how}</Action>
             </div>
+            <DiscoverLink href={`#${sections.categories}`}>{copy.hero.discover}</DiscoverLink>
           </div>
           <div className="hero-stage">
             <HeroScene>
-              <div className="hero-phone" data-orbit-target>
+              <div className="hero-phone" data-orbit-target data-route-origin>
                 <div className="hero-phone-entry"><Phone copy={copy} /></div>
               </div>
               {heroProducts.map(({ name, position }) => (
@@ -71,7 +74,6 @@ function Hero({ copy }: CopyProps) {
               ))}
             </HeroScene>
           </div>
-          <DiscoverLink href={`#${sections.categories}`}>{copy.hero.discover}</DiscoverLink>
         </div>
       </div>
     </section>
@@ -96,7 +98,7 @@ function BreakoutCard({ category, copy }: CopyProps & { category: (typeof catego
 
 function Categories({ copy }: CopyProps) {
   return (
-    <section id={sections.categories} className="page-shell section-space" aria-labelledby="categories-title">
+    <section id={sections.categories} className="page-shell section-space" aria-labelledby="categories-title" data-route-stop="left">
       <div className="section-heading category-heading">
         <div>
           <p className="eyebrow">{copy.categories.eyebrow}</p>
@@ -117,25 +119,27 @@ function Categories({ copy }: CopyProps) {
 
 function StreetCommerce({ copy }: CopyProps) {
   return (
-    <section id={sections.streetCommerce} className="section-space" aria-labelledby="street-title">
-      <div className="page-shell street-grid">
-        <div className="street-copy">
-          <p className="eyebrow"><MapPin className="size-4" aria-hidden="true" /> {copy.nav.streetCommerce}</p>
-          <h2 id="street-title">{copy.street.headingStart}<br /> {copy.street.headingEnd}<span>{copy.street.accent}</span></h2>
-          <p>{copy.street.description}</p>
-          <p>{copy.street.closing}</p>
+    <section id={sections.streetCommerce} className="street section-space" aria-labelledby="street-title" data-route-stop="right" data-ambient>
+      <ScrollEffects scene="reveal">
+        <div className="page-shell street-grid">
+          <div className="street-copy" data-reveal>
+            <p className="eyebrow"><MapPin className="size-4" aria-hidden="true" /> {copy.nav.streetCommerce}</p>
+            <h2 id="street-title">{copy.street.headingStart}<br /> {copy.street.headingEnd}<span>{copy.street.accent}</span></h2>
+            <p>{copy.street.description}</p>
+            <p>{copy.street.closing}</p>
+          </div>
+          <div className="street-image editorial-image" data-parallax>
+            <Image src="/landing/barrio.webp" alt={copy.street.alt} fill sizes="(min-width: 1024px) 54vw, 92vw" />
+          </div>
         </div>
-        <div className="street-image editorial-image">
-          <Image src="/landing/barrio.webp" alt={copy.street.alt} fill sizes="(min-width: 1024px) 54vw, 92vw" />
-        </div>
-      </div>
+      </ScrollEffects>
     </section>
   );
 }
 
 function Experience({ copy }: CopyProps) {
   return (
-    <section id={sections.howItWorks} className="experience section-space" aria-labelledby="experience-title">
+    <section id={sections.howItWorks} className="experience section-space" aria-labelledby="experience-title" data-route-stop="left">
       <div className="page-shell story-container">
         <div className="section-heading">
           <p className="eyebrow">{copy.nav.howItWorks}</p>
@@ -176,27 +180,29 @@ const opportunities = [
 
 function Opportunities({ copy }: CopyProps) {
   return (
-    <section id={sections.join} className="page-shell section-space" aria-labelledby="opportunities-title">
+    <section id={sections.join} className="page-shell section-space" aria-labelledby="opportunities-title" data-route-stop="right">
       <div className="section-heading">
         <p className="eyebrow">{copy.join.eyebrow}</p>
         <h2 id="opportunities-title">{copy.join.heading}<br /> <span>{copy.join.accent}</span></h2>
       </div>
-      <div className="opportunities">
-        {opportunities.map(({ id, image }) => {
-          const { title, description, alt, action } = copy.join.opportunities[id];
-          const href = destinations[id];
-          return (
-            <article className="opportunity editorial-image" key={title}>
-              <Image src={`/landing/${image}.webp`} alt={alt} fill sizes="(min-width: 768px) 46vw, 92vw" />
-              <div className="opportunity-copy">
-                <h3>{title}</h3>
-                <p>{description}</p>
-                {href && <Action href={href}>{action}</Action>}
-              </div>
-            </article>
-          );
-        })}
-      </div>
+      <ScrollEffects scene="reveal">
+        <div className="opportunities">
+          {opportunities.map(({ id, image }) => {
+            const { title, description, alt, action } = copy.join.opportunities[id];
+            const href = destinations[id];
+            return (
+              <article className="opportunity editorial-image" key={title} data-reveal={id === "merchant" ? "left" : "right"} data-parallax>
+                <Image src={`/landing/${image}.webp`} alt={alt} fill sizes="(min-width: 768px) 46vw, 92vw" />
+                <div className="opportunity-copy">
+                  <h3>{title}</h3>
+                  <p>{description}</p>
+                  {href && <Action href={href}>{action}</Action>}
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </ScrollEffects>
     </section>
   );
 }
@@ -204,13 +210,17 @@ function Opportunities({ copy }: CopyProps) {
 function FinalCall({ copy }: CopyProps) {
   return (
     <section id={sections.order} className="final-call" aria-labelledby="final-title">
-      <div className="page-shell final-grid">
-        <div className="final-copy">
-          <h2 id="final-title">{copy.final.heading}<span>{copy.final.accent}</span></h2>
-          <Action href={orderHref}>{copy.labels.order}</Action>
+      <ScrollEffects scene="reveal">
+        <div className="page-shell final-grid">
+          <div className="final-copy" data-reveal>
+            <h2 id="final-title">{copy.final.heading}<span>{copy.final.accent}</span></h2>
+            <Action href={orderHref}>{copy.labels.order}</Action>
+          </div>
+          <div className="final-arrival" data-route-end>
+            <Image className="final-mark" src="/brand/pet.svg" width={1007} height={810} alt={copy.final.alt} />
+          </div>
         </div>
-        <Image className="final-mark" src="/brand/pet.svg" width={1007} height={810} alt={copy.final.alt} />
-      </div>
+      </ScrollEffects>
     </section>
   );
 }
@@ -221,7 +231,7 @@ function SiteFooter({ copy, locale }: LocaleProps) {
   return (
     <footer className="site-footer">
       <div className="footer-pattern" aria-hidden="true">
-        {[0, 1, 2, 3].map((row) => <span key={row}>{(`${copy.brand}. `).repeat(3)}</span>)}
+        {Array.from({ length: 12 }, (_, row) => <span key={row}>{(`${copy.brand}. `).repeat(10)}</span>)}
       </div>
       <div className="page-shell footer-inner">
         <div className="footer-main">
@@ -229,7 +239,6 @@ function SiteFooter({ copy, locale }: LocaleProps) {
             <Image className="footer-pet" src="/brand/pet.svg" width={1007} height={810} alt="" />
             <Brand name={copy.brand} />
           </div>
-          <a id="footer-top" className="back-to-top" href={`#${sections.home}`} aria-label={copy.labels.back}><ArrowUp className="size-5" aria-hidden="true" /></a>
         </div>
         <nav className="footer-nav" aria-label={copy.labels.footerNav}>
           {navigation.map(({ href, label }) => <a key={href} href={href}>{label}</a>)}
@@ -250,6 +259,7 @@ export function LandingPage({ locale }: { locale: Locale }) {
       {locale === "es-MX" && <BrowserLocaleRedirect />}
       <SiteHeader copy={copy} />
       <main id={sections.content} className="landing-main" tabIndex={-1}>
+        <RouteLine />
         <Hero copy={copy} />
         <Categories copy={copy} />
         <StreetCommerce copy={copy} />

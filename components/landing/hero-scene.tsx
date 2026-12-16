@@ -3,12 +3,15 @@
 import { cancelFrame, frame, type FrameData } from "motion/react";
 import { useEffect, useRef, type ReactNode } from "react";
 
-const revolutionMs = 8000;
-const transitionMs = 320;
-const farScale = 0.64;
-const nearScale = 1.22;
+const transitionSeconds = 1.2;
+const orbitSpeed = (2 * Math.PI) / 18;
+const orbitRamp = 1.6;
+const returnSpring = 12;
+const returnDamping = 7;
+const maxReturnSpeed = 1.6;
+const farScale = 0.72;
+const nearScale = 1.14;
 const phoneLayer = 100;
-const fullTurn = 2 * Math.PI;
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 const smooth = (value: number) => value * value * (3 - 2 * value);
 
@@ -39,8 +42,6 @@ export function HeroScene({ children }: { children: ReactNode }) {
       const cos = Math.cos(tilt);
       const sin = Math.sin(tilt);
       const safety = Math.max(4, Math.min(width, height) * 0.035);
-      const radiusX = width * 0.36;
-      const radiusY = height * 0.19;
       const phoneHalfWidth = phone.offsetWidth / 2;
 
       const anchors = products.map((element) => {
@@ -51,18 +52,18 @@ export function HeroScene({ children }: { children: ReactNode }) {
         const phoneAxisHalfWidth = halfExtents(element.offsetWidth, element.offsetHeight, rotation - tilt).x;
         const dx = x - centerX;
         const dy = y - centerY;
-        const phase = Math.atan2((-dx * sin + dy * cos) / radiusY, (dx * cos + dy * sin) / radiusX);
+        const localX = dx * cos + dy * sin;
+        const localY = -dx * sin + dy * cos;
+        const radiusX = width * 0.345 + Math.abs(localX) * 0.08;
+        const radiusY = Math.min(height * 0.17 + Math.abs(localY) * 0.14, height * 0.33 - bounds.y * 0.75);
+        const trackOffset = localY * 0.12 - Math.max(0, bounds.y - height * 0.16) * 0.72;
+        const phase = Math.atan2((localY - trackOffset) / radiusY, localX / radiusX);
 
-        return { element, x, y, phase, bounds, phoneAxisHalfWidth };
+        return { element, x, y, phase, bounds, phoneAxisHalfWidth, radiusX, radiusY, trackOffset };
       });
-      anchors.sort((a, b) => a.phase - b.phase);
-      const separation = fullTurn / anchors.length;
-      // Keep the resting order and spread the products evenly once in orbit.
-      const phaseOffset = anchors.reduce((sum, item, index) => sum + item.phase - index * separation, 0) / anchors.length;
 
       return {
-        width, height, centerX, centerY, radiusX, radiusY, cos, sin, safety, phoneHalfWidth,
-        products: anchors.map((item, index) => ({ ...item, orbitPhase: phaseOffset + index * separation })),
+        width, height, centerX, centerY, cos, sin, safety, phoneHalfWidth, products: anchors,
       };
     };
 
@@ -72,13 +73,14 @@ export function HeroScene({ children }: { children: ReactNode }) {
     let running = false;
     let progress = 0;
     let angle = 0;
-    let inOrbit = false;
+    let angularVelocity = 0;
 
     const restorePositions = () => {
       for (const product of products) {
         product.style.removeProperty("transform");
         product.style.removeProperty("z-index");
         product.style.removeProperty("--orbit-recession");
+        product.style.removeProperty("--orbit-blend");
       }
     };
 
@@ -86,57 +88,62 @@ export function HeroScene({ children }: { children: ReactNode }) {
       running = false;
       progress = 0;
       angle = 0;
-      inOrbit = false;
+      angularVelocity = 0;
       cancelFrame(tick);
       restorePositions();
-      for (const product of products) {
-        product.style.removeProperty("--orbit-visibility");
-      }
       art.removeAttribute("data-orbit-active");
     };
 
     const tick = ({ delta }: FrameData) => {
       if (!running) return;
 
-      progress = clamp(progress + (nearPhone ? delta : -delta) / transitionMs, 0, 1);
+      const seconds = Math.min(delta / 1000, 0.04);
+      if (nearPhone) {
+        angularVelocity += (orbitSpeed - angularVelocity) * (1 - Math.exp(-seconds * orbitRamp));
+      } else {
+        const acceleration = -angle * returnSpring - angularVelocity * returnDamping;
+        angularVelocity = clamp(angularVelocity + acceleration * seconds, -maxReturnSpeed, maxReturnSpeed);
+      }
+      angle += angularVelocity * seconds;
+      angle = Math.atan2(Math.sin(angle), Math.cos(angle));
+
+      const aligned = Math.abs(angle) < 0.12 && Math.abs(angularVelocity) < 0.7;
+      if (nearPhone || aligned) {
+        progress = clamp(progress + (nearPhone ? seconds : -seconds) / transitionSeconds, 0, 1);
+      }
       if (progress === 0) {
         reset();
         return;
       }
 
-      const fade = smooth(Math.abs(2 * progress - 1));
-      // Switch between the resting composition and the ellipse at zero opacity.
-      const nextInOrbit = progress >= 0.5;
-      if (nextInOrbit !== inOrbit) {
-        inOrbit = nextInOrbit;
-        art.toggleAttribute("data-orbit-active", inOrbit);
-        if (!inOrbit) restorePositions();
-      }
-      for (const product of products) product.style.setProperty("--orbit-visibility", fade.toFixed(3));
-      if (!inOrbit) return;
-
-      angle = (angle + delta / revolutionMs * fullTurn) % fullTurn;
-      const { width, height, centerX, centerY, radiusX, radiusY, cos, sin, safety, phoneHalfWidth, products: orbitProducts } = geometry;
-      for (const product of orbitProducts) {
-        const phase = product.orbitPhase + angle;
+      const { width, height, centerX, centerY, cos, sin, safety, phoneHalfWidth, products: orbitProducts } = geometry;
+      for (const [index, product] of orbitProducts.entries()) {
+        const delay = index * 0.025;
+        const blend = smooth(clamp((progress - delay) / (1 - delay), 0, 1));
+        const phase = product.phase + angle;
         const depth = Math.sin(phase);
-        const localX = Math.cos(phase) * radiusX;
-        const localY = depth * radiusY;
+        const localX = Math.cos(phase) * product.radiusX;
+        const localY = depth * product.radiusY + product.trackOffset;
         const x = centerX + localX * cos - localY * sin;
         const y = centerY + localX * sin + localY * cos;
         const perspective = farScale + (nearScale - farScale) * (depth + 1) / 2;
-        const fitX = (Math.min(x, width - x) - safety) / product.bounds.x;
-        const fitY = (Math.min(y, height - y) - safety) / product.bounds.y;
-        // At either layer crossing, the full image must clear the phone in its own local axes.
         const sideFit = Math.max(0, (Math.abs(localX) - phoneHalfWidth - safety) / product.phoneAxisHalfWidth);
-        const sideBlend = smooth(clamp((Math.abs(depth) - 0.15) / 0.38, 0, 1));
+        const sideBlend = smooth(clamp((Math.abs(depth) - 0.18) / 0.35, 0, 1));
         const sideScale = Math.min(sideFit, perspective);
-        const scale = Math.max(0, Math.min(fitX, fitY, sideScale + (perspective - sideScale) * sideBlend));
+        const trackScale = sideScale + (perspective - sideScale) * sideBlend;
         const layer = depth < 0 ? phoneLayer - 1 + Math.floor(depth * 98) : phoneLayer + 1 + Math.floor(depth * 98);
 
-        product.element.style.transform = `translate(${x - product.x}px, ${y - product.y}px) scale(${scale})`;
+        const dx = (x - product.x) * blend;
+        const dy = (y - product.y) * blend;
+        const currentX = product.x + dx;
+        const currentY = product.y + dy;
+        const fitX = (Math.min(currentX, width - currentX) - safety * blend) / product.bounds.x;
+        const fitY = (Math.min(currentY, height - currentY) - safety * blend) / product.bounds.y;
+        const scale = Math.max(0, Math.min(fitX, fitY, 1 + (trackScale - 1) * blend));
+        product.element.style.transform = `translate(${dx}px, ${dy}px) scale(${scale})`;
         product.element.style.zIndex = String(layer);
-        product.element.style.setProperty("--orbit-recession", Math.max(0, -depth).toFixed(3));
+        product.element.style.setProperty("--orbit-recession", (Math.max(0, -depth) * blend).toFixed(3));
+        product.element.style.setProperty("--orbit-blend", blend.toFixed(3));
       }
     };
 
@@ -148,6 +155,7 @@ export function HeroScene({ children }: { children: ReactNode }) {
 
       geometry = measure();
       running = true;
+      art.setAttribute("data-orbit-active", "");
       frame.update(tick, true);
     };
 

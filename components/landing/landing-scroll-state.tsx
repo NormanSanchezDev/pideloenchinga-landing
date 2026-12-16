@@ -2,8 +2,9 @@
 
 import { animate } from "motion/mini";
 import { useLayoutEffect } from "react";
+import { ease } from "@/lib/motion";
 
-const transition = { duration: 0.24, ease: [0.22, 1, 0.36, 1] as const };
+const transition = { duration: 0.45, ease: ease.arrive };
 
 export function LandingScrollState() {
   useLayoutEffect(() => {

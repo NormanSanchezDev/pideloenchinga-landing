@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import type { Scene } from "./scroll-controller";
 
 const ScrollController = dynamic(
   () => import("./scroll-controller").then((module) => module.ScrollController),
@@ -9,7 +10,7 @@ const ScrollController = dynamic(
 );
 
 export function ScrollEffects({ scene, children }: {
-  scene: "categories" | "experience";
+  scene: Scene;
   children: ReactNode;
 }) {
   const scope = useRef<HTMLDivElement>(null);

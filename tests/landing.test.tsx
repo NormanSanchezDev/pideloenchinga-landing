@@ -1,9 +1,10 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { LandingPage } from "@/components/landing/page-content";
 import { LocaleLink } from "@/components/landing/locale-link";
 import { MobileMenu } from "@/components/landing/mobile-menu";
 import { Action, DiscoverLink } from "@/components/landing/actions";
+import { HeroTitle } from "@/components/landing/hero-title";
 import { Brand, PhoneScreen, Product } from "@/components/landing/visuals";
 import { landingMetadata } from "@/app/document";
 import SpanishLayout from "@/app/(es)/layout";
@@ -13,8 +14,9 @@ import EnglishPage from "@/app/(en)/en/page";
 import { alternateLocale, localeHref, locales } from "@/lib/localizable";
 import { destinations, getNavigation, steps } from "@/lib/landing-content";
 
-const animation = vi.hoisted(() => ({ start: vi.fn(), cancel: vi.fn() }));
+const animation = vi.hoisted(() => ({ start: vi.fn(), cancel: vi.fn(), burst: vi.fn() }));
 vi.mock("motion/mini", () => ({ animate: animation.start }));
+vi.mock("@/components/landing/hero-burst", () => ({ playHeroBurst: animation.burst }));
 vi.mock("next/font/local", () => ({ default: () => ({ variable: "test-font" }) }));
 vi.mock("next/image", () => ({
   default: ({ alt, src, loading, className }: { alt: string; src: string; loading?: "eager" | "lazy"; className?: string }) => (
@@ -29,6 +31,10 @@ vi.mock("@/components/landing/landing-scroll-state", () => ({ LandingScrollState
 vi.mock("@/components/landing/scroll-effects", () => ({
   ScrollEffects: ({ children }: { children: React.ReactNode }) => children,
 }));
+
+beforeEach(() => {
+  vi.stubGlobal("matchMedia", () => Object.assign(new EventTarget(), { matches: true }));
+});
 
 afterEach(() => {
   cleanup();
@@ -98,6 +104,27 @@ describe("localized landing", () => {
 });
 
 describe("landing components", () => {
+  it("overlaps the three-part wordmark with the question and then releases the burst", async () => {
+    vi.stubGlobal("matchMedia", () => Object.assign(new EventTarget(), { matches: false }));
+    animation.start.mockClear().mockReturnValue({ cancel: animation.cancel });
+    const stop = vi.fn();
+    animation.burst.mockClear().mockReturnValue(stop);
+    const { unmount } = render(<HeroTitle start="¿Ocupas" end="algo?" brand="PídeloEnChinga" />);
+    const heading = screen.getByRole("heading", { level: 1 });
+    const wordmark = heading.querySelector<HTMLElement>(".hero-wordmark-text");
+
+    expect(wordmark?.textContent).toBe("PídeloEnChinga");
+    expect(wordmark?.querySelector(".hero-wordmark-accent")?.textContent).toBe("En");
+    expect(wordmark?.style.opacity).toBe("0");
+    expect(animation.burst).not.toHaveBeenCalled();
+    expect(animation.start).toHaveBeenCalledTimes(2);
+    await act(async () => {
+      await vi.waitFor(() => expect(animation.burst).toHaveBeenCalledWith(heading.querySelector("canvas")), { timeout: 2000 });
+    });
+    unmount();
+    expect(stop).toHaveBeenCalledOnce();
+  });
+
   it("plays the wave on the activated action and restarts it on another click", () => {
     const media = { matches: false };
     vi.stubGlobal("matchMedia", () => media);

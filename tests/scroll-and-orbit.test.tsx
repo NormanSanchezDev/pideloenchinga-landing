@@ -1,6 +1,7 @@
 import { act, cleanup, fireEvent, render } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { HeroScene } from "@/components/landing/hero-scene";
+import { playHeroBurst } from "@/components/landing/hero-burst";
 import { LandingScrollState } from "@/components/landing/landing-scroll-state";
 import { ScrollController } from "@/components/landing/scroll-controller";
 import { ScrollEffects } from "@/components/landing/scroll-effects";
@@ -13,6 +14,20 @@ const mock = vi.hoisted(() => ({
   triggers: 0,
   animate: vi.fn(() => ({ cancel: vi.fn() })),
   drift: vi.fn(),
+  renderBurst: vi.fn(),
+  disposeBurst: vi.fn(),
+}));
+
+vi.mock("three", async (load) => ({
+  ...(await load<typeof import("three")>()),
+  WebGLRenderer: class {
+    setClearColor() {}
+    setPixelRatio() {}
+    setSize() {}
+    clear() {}
+    render = mock.renderBurst;
+    dispose = mock.disposeBurst;
+  },
 }));
 vi.mock("motion/mini", () => ({ animate: mock.animate }));
 vi.mock("motion/react", async (load) => ({
@@ -130,11 +145,15 @@ it("runs the orbit only near the phone and clears frame styles on exit", () => {
   expect(mock.tick).toBeUndefined();
   approach("mouse");
   approach("mouse");
-  mock.tick?.({ delta: 540 });
+  mock.tick?.({ delta: 16 });
+  expect(Number(product.style.getPropertyValue("--orbit-blend"))).toBeLessThan(0.01);
+  expect(product.style.getPropertyValue("--orbit-visibility")).toBe("");
+  for (let i = 0; i < 100; i++) mock.tick?.({ delta: 16 });
   expect(product.style.transform).toContain("scale");
+  expect(product.style.getPropertyValue("--orbit-blend")).toBe("1.000");
   resize();
   fireEvent(phone, new Event("pointerleave"));
-  mock.tick?.({ delta: 540 });
+  for (let i = 0; i < 500; i++) mock.tick?.({ delta: 16 });
   expect(product.style.transform).toBe("");
   approach("mouse");
   observers[0](false);
@@ -144,6 +163,32 @@ it("runs the orbit only near the phone and clears frame styles on exit", () => {
   approach("mouse");
   fireEvent(document, new Event("visibilitychange"));
   expect(mock.tick).toBeUndefined();
+});
+
+it("renders and releases the 3D burst and skips it without WebGL", () => {
+  mock.renderBurst.mockClear();
+  mock.disposeBurst.mockClear();
+  const canvas = document.createElement("canvas");
+  const context = vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(null);
+  expect(playHeroBurst(canvas)).toBeUndefined();
+
+  const gradient = { addColorStop: vi.fn() };
+  context.mockImplementation((type) => type === "webgl2"
+    ? {} as WebGL2RenderingContext
+    : { createRadialGradient: () => gradient, fillRect: vi.fn() } as unknown as CanvasRenderingContext2D);
+  canvas.style.setProperty("--foreground", "white");
+  canvas.style.setProperty("--primary", "red");
+  canvas.style.setProperty("--highlight", "yellow");
+  const stop = playHeroBurst(canvas);
+  expect(canvas.hasAttribute("data-hero-burst-active")).toBe(true);
+  resize();
+  mock.tick?.({ delta: 16 });
+  expect(mock.renderBurst).toHaveBeenCalledOnce();
+  mock.tick?.({ delta: 3000 });
+  expect(canvas.hasAttribute("data-hero-burst-active")).toBe(false);
+  expect(mock.tick).toBeUndefined();
+  stop?.();
+  expect(mock.disposeBurst).toHaveBeenCalledOnce();
 });
 
 it("uses one story display when crossing each boundary in both directions", () => {
