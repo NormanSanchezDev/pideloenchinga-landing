@@ -1,0 +1,21 @@
+url: ${BASE_URL}
+name: Closing section with fox
+---
+- launchApp
+- openLink: "${BASE_URL}/#order"
+- scrollUntilVisible:
+    element:
+      id: final-title
+    direction: DOWN
+- scrollUntilVisible:
+    element:
+      id: final-fox
+    direction: DOWN
+- assertVisible:
+    id: final-fox
+- scrollUntilVisible:
+    element:
+      text: "Quiero pedir|I want to order"
+      below:
+        id: final-title
+    direction: DOWN

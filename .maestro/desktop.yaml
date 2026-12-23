@@ -9,15 +9,14 @@ name: Landing desktop
     direction: DOWN
 - tapOn: "Español"
 - openLink: "${BASE_URL}/#home"
-- assertVisible: "Comercio de barrio"
+- assertVisible: "Street Commerce"
 - assertVisible:
     id: hero-title
 - tapOn:
-    text: "¿Qué podemos llevarte?"
+    text: "Qué puedes pedir"
     waitToSettleTimeoutMs: 400
     retryTapIfNoChange: false
-- assertVisible: "Convertimos tu urgencia en un alivio"
-- assertNotVisible: "¿Qué podemos llevarte?"
+- assertVisible: "Lo que necesites.*"
 - assertVisible:
     id: header-order
 - tapOn:
@@ -27,7 +26,7 @@ name: Landing desktop
 - assertVisible:
     id: hero-title
 - tapOn:
-    text: "De la calle a tu casa"
+    text: "Street Commerce"
     waitToSettleTimeoutMs: 400
     retryTapIfNoChange: false
 - assertVisible:
@@ -47,7 +46,7 @@ name: Landing desktop
     waitToSettleTimeoutMs: 400
     retryTapIfNoChange: false
 - tapOn:
-    text: "¿Quieres trabajar con nosotros?"
+    text: "Súmate"
     waitToSettleTimeoutMs: 400
     retryTapIfNoChange: false
 - assertVisible: "Comercios y repartidores"
@@ -56,13 +55,3 @@ name: Landing desktop
     element:
       id: final-title
     direction: DOWN
-- scrollUntilVisible:
-    element:
-      id: footer-top
-    direction: DOWN
-- tapOn:
-    id: footer-top
-    waitToSettleTimeoutMs: 400
-    retryTapIfNoChange: false
-- assertVisible:
-    id: hero-title
