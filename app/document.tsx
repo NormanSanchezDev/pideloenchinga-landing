@@ -1,23 +1,13 @@
 import type { ReactNode } from "react";
 import type { Metadata } from "next";
-import localFont from "next/font/local";
+import { Sofia_Sans, Sofia_Sans_Condensed, Staatliches } from "next/font/google";
 import { siteUrl } from "@/lib/landing-content";
 import { alternateLocale, locales, type Locale } from "@/lib/localizable";
 import "./globals.css";
 
-const slackey = localFont({
-  src: "./fonts/Slackey-Regular.woff2",
-  variable: "--type-display",
-  weight: "400",
-  display: "swap",
-});
-
-const sofia = localFont({
-  src: "./fonts/SofiaSansCondensed-Latin.woff2",
-  variable: "--type-text",
-  weight: "400 600",
-  display: "swap",
-});
+const display = Staatliches({ subsets: ["latin"], weight: "400", variable: "--type-display" });
+const text = Sofia_Sans({ subsets: ["latin"], variable: "--type-text" });
+const numeral = Sofia_Sans_Condensed({ subsets: ["latin"], weight: "700", variable: "--type-numeral" });
 
 export function landingMetadata(locale: Locale): Metadata {
   const current = locales[locale];
@@ -47,7 +37,7 @@ export function landingMetadata(locale: Locale): Metadata {
 
 export function LandingDocument({ children, locale }: { children: ReactNode; locale: Locale }) {
   return (
-    <html lang={locale} className={`${slackey.variable} ${sofia.variable}`}>
+    <html lang={locale} className={`${display.variable} ${text.variable} ${numeral.variable}`}>
       <body>{children}</body>
     </html>
   );

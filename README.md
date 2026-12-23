@@ -115,5 +115,4 @@ dig +short TXT pideloenchinga.com
 dig +short CNAME sig1._domainkey.pideloenchinga.com
 ```
 
-Consulta el [vault técnico](./docs/00-inicio/index.md) y el
-[runbook de despliegue](./docs/05-despliegue/cloudflare-pages.md) para ampliar estas instrucciones.
+El [índice de documentación](./docs/README.md) indica dónde consultar la arquitectura y el runbook de despliegue en el vault compartido.

@@ -13,7 +13,7 @@ export function MobileMenu({ links, menuLabel, navLabel, children }: {
   links: Array<{ href: string; label: string }>;
   menuLabel: string;
   navLabel: string;
-  children: ReactNode;
+  children?: ReactNode;
 }) {
   const details = useRef<HTMLDetailsElement>(null);
   const trigger = useRef<HTMLElement>(null);
@@ -39,15 +39,15 @@ export function MobileMenu({ links, menuLabel, navLabel, children }: {
       <summary id="mobile-menu-toggle" ref={trigger} aria-label={menuLabel}>
         {open ? <MenuOpenIcon /> : <Menu className="size-5" aria-hidden="true" />}
       </summary>
-      <nav className="mobile-menu-panel" aria-label={navLabel}>
+      <nav
+        className="mobile-menu-panel"
+        aria-label={navLabel}
+        onClick={(event) => {
+          if (details.current && (event.target as Element).closest("a")) details.current.open = false;
+        }}
+      >
         {links.map(({ href, label }) => (
-          <a
-            key={href}
-            href={href}
-            onClick={() => {
-              if (details.current) details.current.open = false;
-            }}
-          >
+          <a key={href} href={href}>
             {label}
           </a>
         ))}

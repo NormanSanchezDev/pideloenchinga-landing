@@ -39,9 +39,9 @@ async function runFlow(profile, viewport, ...flows) {
 try {
   await mkdir(results, { recursive: true });
   await waitForPreview();
-  await runFlow("mobile", "375x812", "responsive");
-  await runFlow("tablet", "768x1024", "responsive");
-  await runFlow("desktop", "1440x900", "desktop", "deep-links");
+  await runFlow("mobile", "375x812", "responsive", "closing");
+  await runFlow("tablet", "768x1024", "responsive", "closing");
+  await runFlow("desktop", "1440x900", "desktop", "deep-links", "closing");
 } finally {
   preview?.kill();
 }

@@ -1,9 +1,10 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { LandingPage } from "@/components/landing/page-content";
 import { LocaleLink } from "@/components/landing/locale-link";
 import { MobileMenu } from "@/components/landing/mobile-menu";
-import { Action, Brand, PhoneScreen, Product } from "@/components/landing/visuals";
+import { Action } from "@/components/landing/actions";
+import { PhoneScreen, Product } from "@/components/landing/visuals";
 import { landingMetadata } from "@/app/document";
 import SpanishLayout from "@/app/(es)/layout";
 import SpanishPage from "@/app/(es)/page";
@@ -12,23 +13,30 @@ import EnglishPage from "@/app/(en)/en/page";
 import { alternateLocale, localeHref, locales } from "@/lib/localizable";
 import { destinations, getNavigation, steps } from "@/lib/landing-content";
 
-vi.mock("next/font/local", () => ({ default: () => ({ variable: "test-font" }) }));
+vi.mock("next/font/google", () => {
+  const font = () => ({ variable: "test-font" });
+  return { Sofia_Sans: font, Sofia_Sans_Condensed: font, Staatliches: font };
+});
 vi.mock("next/image", () => ({
-  default: ({ alt, src, loading }: { alt: string; src: string; loading?: "eager" | "lazy" }) => (
+  default: ({ alt, src, loading, className }: { alt: string; src: string; loading?: "eager" | "lazy"; className?: string }) => (
     // eslint-disable-next-line @next/next/no-img-element
-    <img alt={alt} src={src} loading={loading} />
+    <img alt={alt} src={src} loading={loading} className={className} />
   ),
 }));
-vi.mock("@/components/landing/hero-scene", () => ({
-  HeroScene: ({ children }: { children: React.ReactNode }) => children,
+vi.mock("@/components/landing/reveal", () => ({
+  Reveal: ({ children }: { children: React.ReactNode }) => children,
 }));
-vi.mock("@/components/landing/landing-scroll-state", () => ({ LandingScrollState: () => null }));
-vi.mock("@/components/landing/scroll-effects", () => ({
-  ScrollEffects: ({ children }: { children: React.ReactNode }) => children,
-}));
+vi.mock("@/components/landing/scene-canvas", () => ({ SceneCanvas: () => null }));
+
+beforeEach(() => {
+  vi.stubGlobal("matchMedia", () => Object.assign(new EventTarget(), { matches: true }));
+});
 
 afterEach(() => {
   cleanup();
+  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
+  window.localStorage.clear();
   window.history.replaceState(null, "", "/");
   delete destinations.merchant;
   delete destinations.courier;
@@ -36,13 +44,21 @@ afterEach(() => {
 
 describe("localized landing", () => {
   it.each(["es-MX", "en-US"] as const)("renders catalog content and metadata in %s", (locale) => {
+    vi.spyOn(window.navigator, "languages", "get").mockReturnValue(["es-MX"]);
     const { messages, path } = locales[locale];
     const { container } = render(<LandingPage locale={locale} />);
-    expect(screen.getByRole("heading", { level: 1 }).textContent).toContain(messages.hero.headingStart);
-    expect(screen.getByText(messages.hero.discover).getAttribute("href")).toBe("#categories");
-    expect(screen.getAllByRole("link", { name: messages.labels.order })).toHaveLength(3);
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toContain(messages.hero.accent);
+    expect(screen.getByRole("link", { name: messages.hero.how }).getAttribute("href")).toBe("#how-it-works");
+    expect(screen.getAllByRole("link", { name: messages.labels.order })).toHaveLength(4);
     expect(screen.getByAltText(messages.street.alt)).toBeTruthy();
+    const home = screen.getByRole("link", { name: messages.labels.home });
+    expect(home.querySelector("img")?.getAttribute("src")).toBe("/brand/logo-horizontal.svg");
+    expect(screen.getByAltText(messages.final.alt).getAttribute("src")).toBe("/brand/fox.svg");
+    for (const area of ["header", "footer"]) {
+      expect(container.querySelector(`${area} .locale-link`)?.getAttribute("hreflang")).toBe(alternateLocale(locale));
+    }
     expect(container.querySelectorAll("main section")).toHaveLength(6);
+    expect(container.querySelectorAll(".story-step .phone")).toHaveLength(steps.length);
     expect(landingMetadata(locale).alternates).toMatchObject({
       canonical: path,
       languages: { "es-MX": "/", "en-US": "/en/", "x-default": "/" },
@@ -70,6 +86,9 @@ describe("localized landing", () => {
     fireEvent(window, new Event("hashchange"));
     expect(link.getAttribute("href")).toBe("/en/#how-it-works");
     expect(link.getAttribute("lang")).toBe("en-US");
+    link.addEventListener("click", (event) => event.preventDefault(), { once: true });
+    fireEvent.click(link);
+    expect(window.localStorage.getItem("pideloenchinga.locale")).toBe("en-US");
   });
 
   it("renders configured opportunity actions in the current language", () => {
@@ -82,7 +101,7 @@ describe("localized landing", () => {
 describe("landing components", () => {
   it("handles Escape, menu navigation and focus leaving", () => {
     const copy = locales["es-MX"].messages;
-    render(<MobileMenu links={getNavigation(copy.nav)} menuLabel={copy.labels.menu} navLabel={copy.labels.mobileNav}>English</MobileMenu>);
+    render(<MobileMenu links={getNavigation(copy.nav)} menuLabel={copy.labels.menu} navLabel={copy.labels.mobileNav} />);
     const summary = screen.getByLabelText(copy.labels.menu);
     const details = summary.closest("details")!;
     fireEvent.keyDown(summary, { key: "Escape" });
@@ -105,16 +124,14 @@ describe("landing components", () => {
   it("preserves visual variants and alternate image sources", () => {
     const copy = locales["en-US"].messages;
     const { container } = render(<>
-      <Brand name={copy.brand} className="custom" />
-      <Action href="#order" secondary compact>{copy.labels.order}</Action>
+      <Action href="#order" secondary>{copy.labels.order}</Action>
       <Product name="pizza" eager />
       <Product name="bebida" priority />
       <Product name="pizza" />
       {steps.map((step) => <PhoneScreen key={step} copy={copy} screen={step} />)}
     </>);
     expect(screen.getByRole("link").className).toContain("landing-action-secondary");
-    expect(container.querySelector(".brand")?.className).toContain("custom");
-    expect(container.querySelector('source')?.getAttribute("srcset")).toBe("/landing/pizza-sm.webp");
+    expect(container.querySelector("source")?.getAttribute("srcset")).toBe("/landing/pizza-sm.webp");
     expect(container.querySelector('img[loading="eager"]')).toBeTruthy();
     expect(screen.getByText(copy.phone.delivered.description)).toBeTruthy();
   });

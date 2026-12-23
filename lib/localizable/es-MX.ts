@@ -2,7 +2,7 @@ export const esMX = {
   "brand": "PídeloEnChinga",
   "meta": {
     "title": "PídeloEnChinga | Entregas locales de tu barrio",
-    "description": "Pide comida, abarrotes, herramientas y más. PídeloEnChinga conecta comercios locales, repartidores y vecinos en México.",
+    "description": "Comida, abarrotes, herramientas y más. Pídelo a los comercios de tu barrio y recíbelo en tu puerta.",
     "image": "PídeloEnChinga. Entregas locales de tu barrio."
   },
   "labels": {
@@ -12,11 +12,9 @@ export const esMX = {
     "menu": "Menú de navegación",
     "mobileNav": "Navegación móvil",
     "footerNav": "Navegación del pie de página",
-    "officialNav": "Información y redes",
-    "back": "Volver al inicio",
     "language": "Cambiar idioma",
     "otherLanguage": "English",
-    "order": "Quiero pedir"
+    "order": "Quiero pedir",
   },
   "nav": {
     "categories": "Qué puedes pedir",
@@ -25,12 +23,11 @@ export const esMX = {
     "join": "Súmate"
   },
   "hero": {
-    "eyebrow": "STREET COMMERCE",
-    "headingStart": "¿Se te",
-    "headingEnd": "antojó?",
+    "eyebrow": "Street Commerce",
+    "heading": "¿Se te antojó?",
+    "accent": "PídeloEnChinga.",
     "description": "Comida, herramientas y eso que te faltó. Pídelo a los comercios de tu barrio y recíbelo en tu puerta.",
-    "how": "Conoce cómo funciona",
-    "discover": "Descubre más"
+    "how": "Conoce cómo funciona"
   },
   "categories": {
     "eyebrow": "Más que comida",
@@ -65,8 +62,7 @@ export const esMX = {
     }
   },
   "street": {
-    "headingStart": "Tu barrio tiene",
-    "headingEnd": "de todo.",
+    "heading": "Tu barrio tiene de todo.",
     "accent": "Nosotros te lo acercamos.",
     "description": "La tiendita, el restaurante y la ferretería de la esquina tienen mucho que ofrecer. Con PídeloEnChinga, los comercios de tu comunidad acercan sus productos a sus vecinos con ayuda de repartidores locales.",
     "closing": "Así, cada pedido mueve al barrio.",
@@ -116,7 +112,7 @@ export const esMX = {
   "final": {
     "heading": "Menos vueltas.",
     "accent": "Más PídeloEnChinga.",
-    "alt": "Isotipo de PídeloEnChinga con una mano haciendo un chasquido"
+    "alt": "Cacomixtle, mascota de PídeloEnChinga"
   },
   "footer": {
     "note": "PídeloEnChinga · Entregas locales en México"
@@ -126,12 +122,10 @@ export const esMX = {
     "caption": "Vista ilustrativa",
     "browse": {
       "location": "Entregas cerca de ti",
-      "headingStart": "¿Qué se te",
-      "headingEnd": "antoja hoy?",
+      "heading": "¿Qué se te antoja hoy?",
       "search": "Busca un producto",
       "more": "Más",
-      "featureStart": "Del barrio",
-      "featureEnd": "a tu puerta."
+      "feature": "Del barrio a tu puerta."
     },
     "order": {
       "location": "Tu pedido",

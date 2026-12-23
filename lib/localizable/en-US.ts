@@ -4,7 +4,7 @@ export const enUS = {
   "brand": "PídeloEnChinga",
   "meta": {
     "title": "PídeloEnChinga | Delivery from your neighborhood",
-    "description": "Order food, groceries, tools, and more. PídeloEnChinga connects local shops, couriers, and neighbors in Mexico.",
+    "description": "Food, groceries, tools, and more. Order from the shops in your neighborhood and get it at your door.",
     "image": "PídeloEnChinga. Delivery from your neighborhood."
   },
   "labels": {
@@ -14,11 +14,9 @@ export const enUS = {
     "menu": "Navigation menu",
     "mobileNav": "Mobile navigation",
     "footerNav": "Footer navigation",
-    "officialNav": "Information and social media",
-    "back": "Back to top",
     "language": "Change language",
     "otherLanguage": "Español",
-    "order": "Order now"
+    "order": "I want to order"
   },
   "nav": {
     "categories": "What you can order",
@@ -27,22 +25,21 @@ export const enUS = {
     "join": "Join us"
   },
   "hero": {
-    "eyebrow": "STREET COMMERCE",
-    "headingStart": "Craving",
-    "headingEnd": "something?",
-    "description": "Food, tools, and whatever you forgot. Order from neighborhood shops and get it delivered to your door.",
-    "how": "See how it works",
-    "discover": "Discover more"
+    "eyebrow": "Street Commerce",
+    "heading": "Craving it?",
+    "accent": "PídeloEnChinga.",
+    "description": "Food, tools, and that thing you forgot. Order from the shops in your neighborhood and get it at your door.",
+    "how": "See how it works"
   },
   "categories": {
     "eyebrow": "More than food",
-    "heading": "What you need.",
-    "accent": "When you need it.",
-    "intro": "From cravings to errands. Order anything a courier can safely carry in a delivery box.",
+    "heading": "Whatever you need.",
+    "accent": "Whenever you need it.",
+    "intro": "From cravings to errands. Order anything that can travel safely in a courier’s box.",
     "items": {
       "comida": {
         "title": "Food",
-        "description": "From neighborhood kitchens to your table."
+        "description": "From the neighborhood kitchen to your table."
       },
       "bebidas": {
         "title": "Drinks",
@@ -50,15 +47,15 @@ export const enUS = {
       },
       "abarrotes": {
         "title": "Groceries",
-        "description": "Whatever’s missing from the pantry."
+        "description": "Whatever the pantry was missing."
       },
       "herramientas": {
         "title": "Tools",
-        "description": "Get that repair done today."
+        "description": "To fix that thing once and for all."
       },
       "mascotas": {
         "title": "Pet supplies",
-        "description": "Something for your companion, too."
+        "description": "There’s something for your buddy too."
       },
       "cotidiano": {
         "title": "Everyday essentials",
@@ -67,10 +64,9 @@ export const enUS = {
     }
   },
   "street": {
-    "headingStart": "Your neighborhood",
-    "headingEnd": "has it all.",
-    "accent": "We bring it to you.",
-    "description": "The corner store, the restaurant, and the hardware shop have plenty to offer. PídeloEnChinga helps neighborhood shops reach nearby customers with local couriers.",
+    "heading": "Your neighborhood has it all.",
+    "accent": "We bring it closer.",
+    "description": "The corner shop, the restaurant, and the hardware store have a lot to offer. With PídeloEnChinga, shops in your community get their products to their neighbors with help from local couriers.",
     "closing": "Every order keeps the neighborhood moving.",
     "alt": "A neighborhood shop’s lit storefront at dusk"
   },
@@ -80,19 +76,19 @@ export const enUS = {
     "steps": {
       "explora": {
         "title": "Find what you need.",
-        "description": "Browse nearby shops for a bite to eat or the part you need to finish a repair."
+        "description": "Browse products from nearby shops. From something to eat to the part you need to finish a repair."
       },
       "pedido": {
         "title": "Place your order.",
-        "description": "Add what you need, review your order, and confirm where you want it delivered."
+        "description": "Add what you need, review your order, and confirm where you want it."
       },
       "recorrido": {
-        "title": "Track your delivery.",
+        "title": "Follow the trip.",
         "description": "Check your order status and follow your courier on the way to your address."
       },
       "entrega": {
-        "title": "Get it delivered.",
-        "description": "Receive your order at your door, straight from a local shop."
+        "title": "Receive it.",
+        "description": "Get your order at your door, straight from a shop in your community."
       }
     }
   },
@@ -116,9 +112,9 @@ export const enUS = {
     }
   },
   "final": {
-    "heading": "Fewer errands.",
+    "heading": "Less running around.",
     "accent": "More PídeloEnChinga.",
-    "alt": "PídeloEnChinga’s snapping-hand logo"
+    "alt": "Cacomistle, the PídeloEnChinga mascot"
   },
   "footer": {
     "note": "PídeloEnChinga · Local delivery in Mexico"
@@ -128,12 +124,10 @@ export const enUS = {
     "caption": "Illustrative view",
     "browse": {
       "location": "Delivery near you",
-      "headingStart": "Craving",
-      "headingEnd": "something?",
+      "heading": "What are you craving today?",
       "search": "Search for a product",
       "more": "More",
-      "featureStart": "From the block",
-      "featureEnd": "to your door."
+      "feature": "From the block to your door."
     },
     "order": {
       "location": "Your order",

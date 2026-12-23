@@ -36,7 +36,7 @@ try {
   await mkdir(output, { recursive: true });
   await waitForPreview();
   browser = await chromium.launch({ headless: true });
-  const page = await browser.newPage({ reducedMotion: "reduce", deviceScaleFactor: 1 });
+  const page = await browser.newPage({ locale: "es-MX", reducedMotion: "reduce", deviceScaleFactor: 1 });
   page.on("pageerror", (error) => errors.push(error.message));
   page.on("console", (message) => {
     if (message.type() === "error") errors.push(message.text());
@@ -48,7 +48,7 @@ try {
     image.loading = "eager";
     return image.decode().catch(() => undefined);
   })));
-  if (await page.locator(".hero-phone-entry").evaluate((element) => getComputedStyle(element).animationName) !== "none") {
+  if (await page.locator(".hero-phone").evaluate((element) => getComputedStyle(element).animationName) !== "none") {
     errors.push("Reduced motion: hero entrance animation is active.");
   }
 
@@ -74,11 +74,11 @@ try {
         document: document.documentElement.scrollWidth,
         hero: rect(".hero"),
         copy: rect(".hero-copy"),
-        stage: rect(".hero-stage"),
-        scene: rect(".hero-scene"),
+        stage: rect(".hero-art"),
+        scene: rect(".hero-phone"),
         columns,
         phoneRatio: phone ? phone.offsetWidth / phone.offsetHeight : null,
-        navOverlap: Boolean(brand && order && menu && (brand.right > order.x || order.right > menu.x)),
+        navOverlap: Boolean(brand && order && menu && (order.width ? brand.right > order.x || order.right > menu.x : brand.right > menu.x)),
         overflowing: [...document.body.querySelectorAll("*")].flatMap((element) => {
           const { right, width: elementWidth } = element.getBoundingClientRect();
           return right > innerWidth + 1 ? [`${element.tagName.toLowerCase()}.${element.className?.toString().replaceAll(" ", ".")}:${Math.round(right)}px/${Math.round(elementWidth)}px`] : [];
@@ -90,14 +90,14 @@ try {
     if (metrics.document > width) errors.push(`${label}: horizontal overflow (${metrics.document}px).`);
     if (metrics.document > width) console.log(`${label} overflowing nodes: ${metrics.overflowing.join(", ")}`);
     if (!metrics.scene || !metrics.stage || metrics.scene.x < metrics.stage.x - 1 || metrics.scene.right > metrics.stage.right + 1) {
-      errors.push(`${label}: hero scene escaped its stage.`);
+      errors.push(`${label}: hero phone escaped its panel.`);
     }
     if (metrics.columns > 1 && metrics.copy && metrics.stage) {
       const overlap = metrics.copy.x < metrics.stage.right && metrics.copy.right > metrics.stage.x &&
         metrics.copy.y < metrics.stage.bottom && metrics.copy.bottom > metrics.stage.y;
-      if (overlap) errors.push(`${label}: hero text overlaps scene.`);
+      if (overlap) errors.push(`${label}: hero text overlaps art.`);
     }
-    if (!metrics.phoneRatio || metrics.phoneRatio < 0.42 || metrics.phoneRatio > 0.53) {
+    if (!metrics.phoneRatio || metrics.phoneRatio < 0.4 || metrics.phoneRatio > 0.75) {
       errors.push(`${label}: phone proportion drift (${metrics.phoneRatio}).`);
     }
 
@@ -135,40 +135,44 @@ try {
     errors.push("Keyboard: first focus target has no visible skip link outline.");
   }
 
-  const motionContext = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "no-preference" });
+  const localeContext = await browser.newContext({ locale: "en-GB", reducedMotion: "reduce" });
+  const localePage = await localeContext.newPage();
+  await localePage.goto(`${baseUrl}/?source=audit#join`);
+  await localePage.waitForURL(`${baseUrl}/en/?source=audit#join`);
+  const languageLink = localePage.locator("footer .locale-link");
+  if (await localePage.locator("a").evaluateAll((links) => links.some((link) => getComputedStyle(link).textDecorationLine.includes("underline")))) {
+    errors.push("A landing link is underlined.");
+  }
+  await languageLink.focus();
+  await localePage.keyboard.press("Enter");
+  await localePage.waitForURL(`${baseUrl}/#join`);
+  await localePage.reload({ waitUntil: "networkidle" });
+  if (new URL(localePage.url()).pathname !== "/" || await localePage.locator("html").getAttribute("lang") !== "es-MX") {
+    errors.push("The language selected in the footer was not kept after reloading.");
+  }
+  await localeContext.close();
+
+  const motionContext = await browser.newContext({ locale: "es-MX", viewport: { width: 1440, height: 900 }, reducedMotion: "no-preference" });
   const motionPage = await motionContext.newPage();
   motionPage.on("pageerror", (error) => errors.push(error.message));
   motionPage.on("console", (message) => {
     if (message.type() === "error") errors.push(message.text());
   });
   await motionPage.goto(baseUrl, { waitUntil: "networkidle" });
-  const entryAnimation = await motionPage.locator(".hero-phone-entry").evaluate((element) => getComputedStyle(element).animationName);
+  const entryAnimation = await motionPage.locator(".hero-phone").evaluate((element) => getComputedStyle(element).animationName);
   if (entryAnimation === "none") errors.push("Motion preference: hero entrance animation is missing.");
-  const phoneBounds = await motionPage.locator("[data-orbit-target]").boundingBox();
-  if (phoneBounds) {
-    await motionPage.mouse.move(phoneBounds.x + phoneBounds.width / 2, phoneBounds.y + phoneBounds.height / 2);
-    await motionPage.waitForTimeout(650);
-  }
-  await motionPage.screenshot({ path: `${output}/es-1440x900-orbit.png` });
-  const orbitState = await motionPage.evaluate(() => ({
-    active: [...document.querySelectorAll("[data-orbit-product]")].some((product) => product.style.transform.includes("translate")),
-    document: document.documentElement.scrollWidth,
-    containsProducts: (() => {
-      const scene = document.querySelector(".hero-scene")?.getBoundingClientRect();
-      return Boolean(scene && [...document.querySelectorAll("[data-orbit-product] picture")].every((image) => {
-        const bounds = image.getBoundingClientRect();
-        return bounds.left >= scene.left - 2 && bounds.right <= scene.right + 2 &&
-          bounds.top >= scene.top - 2 && bounds.bottom <= scene.bottom + 2;
-      }));
-    })(),
-  }));
-  if (!orbitState.active) errors.push("Motion preference: products did not enter orbit on phone hover.");
-  if (orbitState.document > 1440) errors.push(`Motion preference: orbit causes horizontal overflow (${orbitState.document}px).`);
-  if (!orbitState.containsProducts) errors.push("Motion preference: orbit moved a product outside HeroScene.");
+  await motionPage.locator("#order").scrollIntoViewIfNeeded();
+  await motionPage.waitForTimeout(3000);
+  await motionPage.screenshot({ path: `${output}/es-1440x900-fox.png` });
+  await motionPage.locator("#home").scrollIntoViewIfNeeded();
+  await motionPage.waitForTimeout(1500);
+  await motionPage.screenshot({ path: `${output}/es-1440x900-hero.png` });
+  const motionWidth = await motionPage.evaluate(() => document.documentElement.scrollWidth);
+  if (motionWidth > 1440) errors.push(`Motion preference: horizontal overflow (${motionWidth}px).`);
   await motionContext.close();
 
   if (errors.length) throw Error(`Responsive audit failed:\n- ${errors.join("\n- ")}`);
-  console.log(`Responsive audit passed: ${viewports.length} Spanish viewports + English 320/3840px, keyboard focus and both motion modes. Screenshots: ${output}/`);
+  console.log(`Responsive audit passed: ${viewports.length} Spanish viewports + English 320/3840px, browser language, keyboard focus and both motion modes. Screenshots: ${output}/`);
 } finally {
   await browser?.close();
   preview?.kill();

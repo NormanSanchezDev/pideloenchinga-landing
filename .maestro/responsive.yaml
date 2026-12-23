@@ -2,7 +2,15 @@ url: ${BASE_URL}
 name: Navigation and language
 ---
 - launchApp
-- assertVisible: "Descubre más"
+- openLink: "${BASE_URL}/en/#order"
+- scrollUntilVisible:
+    element:
+      text: "Español"
+    direction: DOWN
+- tapOn: "Español"
+- openLink: "${BASE_URL}/#home"
+- assertVisible:
+    id: hero-title
 - tapOn:
     id: mobile-menu-toggle
     waitToSettleTimeoutMs: 400
@@ -12,49 +20,38 @@ name: Navigation and language
     text: "Qué puedes pedir"
     waitToSettleTimeoutMs: 400
     retryTapIfNoChange: false
-- assertVisible: "Más que comida"
-- assertNotVisible:
-    id: mobile-menu-toggle
+- assertVisible: "Lo que necesites.*"
 - tapOn:
     id: site-home
     waitToSettleTimeoutMs: 400
     retryTapIfNoChange: false
 - assertVisible:
     id: mobile-menu-toggle
+- openLink: "${BASE_URL}/#order"
+- scrollUntilVisible:
+    element:
+      text: "English"
+    direction: DOWN
+- tapOn: "English"
+- openLink: "${BASE_URL}/en/#home"
+- assertVisible:
+    id: hero-title
 - tapOn:
     id: mobile-menu-toggle
     waitToSettleTimeoutMs: 400
     retryTapIfNoChange: false
 - tapOn:
-    text: "English"
+    text: "What you can order"
     waitToSettleTimeoutMs: 400
     retryTapIfNoChange: false
-- assertVisible: "Discover more"
-- tapOn:
-    text: "Discover more"
-    waitToSettleTimeoutMs: 400
-    retryTapIfNoChange: false
-- assertVisible: "More than food"
+- assertVisible: "Whatever you need.*"
 - tapOn:
     id: site-home
     waitToSettleTimeoutMs: 400
     retryTapIfNoChange: false
 - tapOn:
-    id: header-order
+    text: "See how it works"
     waitToSettleTimeoutMs: 400
     retryTapIfNoChange: false
 - assertVisible:
     id: experience-title
-- tapOn:
-    id: site-home
-    waitToSettleTimeoutMs: 400
-    retryTapIfNoChange: false
-- tapOn:
-    id: mobile-menu-toggle
-    waitToSettleTimeoutMs: 400
-    retryTapIfNoChange: false
-- tapOn:
-    text: "Español"
-    waitToSettleTimeoutMs: 400
-    retryTapIfNoChange: false
-- assertVisible: "Descubre más"
