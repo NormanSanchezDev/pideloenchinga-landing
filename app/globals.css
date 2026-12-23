@@ -97,8 +97,6 @@
   --duration-base: 700ms;
   --duration-slow: 1100ms;
   --route-pending: color-mix(in srgb, var(--primary) 30%, transparent);
-  --street-line: color-mix(in srgb, var(--primary) 9%, transparent);
-  --street-block: 4.5rem;
 
   /* Utopia-inspired fluid scales: 320px base → 1440px cap. */
   --space-3xs: 0.25rem;

@@ -206,35 +206,7 @@
     opacity: 0.55;
   }
 
-  .hero::after, .street::after {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    inset: calc(-1 * var(--street-block));
-    pointer-events: none;
-    background:
-      repeating-linear-gradient(90deg, var(--street-line) 0 1px, transparent 1px var(--street-block)),
-      repeating-linear-gradient(0deg, var(--street-line) 0 1px, transparent 1px var(--street-block));
-    mask-image: radial-gradient(ellipse at 70% 50%, black, transparent 62%);
-  }
-
   .street { position: relative; isolation: isolate; overflow: clip; }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .hero::before { animation: hero-light-drift 16s ease-in-out infinite alternate; }
-    .hero::after, .street::after { animation: street-travel 24s linear infinite; }
-    [data-ambient][data-offscreen]::before, [data-ambient][data-offscreen]::after { animation-play-state: paused; }
-  }
-
-  @keyframes hero-light-drift {
-    from { transform: translate(-5%, 3%) scale(1); opacity: 0.45; }
-    to { transform: translate(5%, -3%) scale(1.14); opacity: 0.75; }
-  }
-
-  @keyframes street-travel {
-    from { translate: 0 0; }
-    to { translate: 0 var(--street-block); }
-  }
 
   .route-line { position: absolute; inset: 0 auto auto 0; z-index: -1; overflow: visible; pointer-events: none; fill: none; }
   .route-pending { stroke: var(--route-pending); stroke-width: 2px; stroke-dasharray: 2 10; stroke-linecap: round; }
@@ -245,8 +217,16 @@
   .route-line[data-motion] .route-lit { opacity: 0; }
   .route-line[data-ready] :is(.route-lit, .route-courier) { opacity: 1; }
 
-  [data-route-stop] .eyebrow { transition: text-shadow var(--duration-slow) var(--ease-arrive); }
-  [data-route-reached] .eyebrow { text-shadow: 0 0 0.75rem var(--highlight); }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-route-card][data-route-reached] {
+      z-index: 1;
+      animation: route-card-arrival calc(2 * var(--duration-quick)) var(--ease-arrive);
+    }
+  }
+
+  @keyframes route-card-arrival {
+    45% { scale: 1.035; }
+  }
 
   .hero-layout { container: hero-layout / inline-size; }
   .hero-grid { display: grid; align-items: center; row-gap: var(--space-4); }

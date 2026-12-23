@@ -12,7 +12,10 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 const focusLine = 0.65;
 const departureDelay = 1.4;
 
-export function RouteController({ svg, path }: { svg: RefObject<SVGSVGElement | null>; path: string }) {
+export function RouteController({ svg, stops }: {
+  svg: RefObject<SVGSVGElement | null>;
+  stops: { element: HTMLElement; y: number }[];
+}) {
   const head = useRef<number | null>(null);
 
   useGSAP(() => {
@@ -20,26 +23,25 @@ export function RouteController({ svg, path }: { svg: RefObject<SVGSVGElement | 
     const lit = root?.querySelector<SVGPathElement>("[data-route-lit]");
     const courier = root?.querySelector<SVGGElement>("[data-route-courier]");
     const main = root?.parentElement;
-    if (!root || !lit || !courier || !main || !path) return;
+    if (!root || !lit || !courier || !main) return;
 
     const total = lit.getTotalLength();
     const pointAt = (length: number) => lit.getPointAtLength(length);
-    const mainTop = main.getBoundingClientRect().top;
-    const stops = Array.from(main.querySelectorAll<HTMLElement>("[data-route-stop], [data-route-end]"), (element) => ({
-      element,
-      top: element.getBoundingClientRect().top - mainTop,
-    }));
     const firstTime = head.current === null;
     const position = { y: head.current ?? pointAt(0).y };
     lit.style.strokeDasharray = `${total}`;
 
     const draw = () => {
+      const previousY = head.current ?? position.y;
       head.current = position.y;
       const length = lengthAtY(pointAt, total, position.y);
       const point = pointAt(length);
       lit.style.strokeDashoffset = `${total - length}`;
       courier.setAttribute("transform", `translate(${point.x} ${point.y})`);
-      for (const { element, top } of stops) element.toggleAttribute("data-route-reached", point.y >= top);
+      for (const { element, y } of stops) {
+        if (position.y < y) element.removeAttribute("data-route-reached");
+        else if (previousY < y || !element.hasAttribute("data-route-card")) element.setAttribute("data-route-reached", "");
+      }
     };
     const target = () => {
       const scrolledOut = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
@@ -62,7 +64,7 @@ export function RouteController({ svg, path }: { svg: RefObject<SVGSVGElement | 
       root.removeAttribute("data-ready");
       for (const { element } of stops) element.removeAttribute("data-route-reached");
     };
-  }, { dependencies: [path], revertOnUpdate: true });
+  }, { scope: svg, dependencies: [stops], revertOnUpdate: true });
 
   return null;
 }

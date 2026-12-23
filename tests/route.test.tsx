@@ -43,7 +43,6 @@ vi.mock("gsap/ScrollTrigger", () => ({
 }));
 
 let resize: () => void;
-let intersect: (entries: Array<{ target: Element; isIntersecting: boolean }>) => void;
 let media: EventTarget & { matches: boolean };
 
 beforeEach(() => {
@@ -51,11 +50,6 @@ beforeEach(() => {
   vi.stubGlobal("matchMedia", () => media);
   vi.stubGlobal("ResizeObserver", class {
     constructor(callback: () => void) { resize = callback; }
-    observe() {}
-    disconnect() {}
-  });
-  vi.stubGlobal("IntersectionObserver", class {
-    constructor(callback: typeof intersect) { intersect = callback; }
     observe() {}
     disconnect() {}
   });
@@ -67,31 +61,34 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-it("measures the stops into a route and pauses off screen ambience", () => {
+it("routes through cards sharing a row in sequence and keeps the static path with reduced motion", () => {
   vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(function (this: Element) {
-    const top = Number((this as HTMLElement).dataset?.top ?? 0);
-    return new DOMRect(100, top, 800, 200);
+    const { left = "100", top = "0", width = "800" } = (this as HTMLElement).dataset ?? {};
+    return new DOMRect(Number(left), Number(top), Number(width), 200);
   });
+  vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockReturnValue(200);
   const { container, unmount } = render(<main>
     <RouteLine />
-    <section data-ambient><div data-route-origin data-top="100" /></section>
-    <section className="page-shell" data-route-stop="left" data-top="400" />
-    <section data-route-stop="right" data-top="700"><div className="page-shell" /></section>
+    <div data-route-origin data-top="100" />
+    <section data-route-cards>
+      <article data-route-card data-top="400" data-left="100" data-width="300" />
+      <article data-route-card data-top="400" data-left="500" data-width="300" />
+    </section>
     <div data-route-end data-top="1000" />
   </main>);
   act(() => resize());
   const path = container.querySelector("[data-route-lit]")?.getAttribute("d");
-  expect(path?.startsWith("M ")).toBe(true);
+  expect(path?.startsWith("M 480 300")).toBe(true);
+  expect(path).toContain(" 150 466.7 C ");
+  expect(path).toContain(" 550 533.3 C ");
   expect(path?.endsWith(" 400 1110")).toBe(true);
   expect(container.querySelector("svg")?.hasAttribute("data-motion")).toBe(true);
-  const section = container.querySelector("[data-ambient]")!;
-  intersect([{ target: section, isIntersecting: false }]);
-  expect(section.hasAttribute("data-offscreen")).toBe(true);
   act(() => {
     media.matches = true;
     media.dispatchEvent(new Event("change"));
   });
   expect(container.querySelector("svg")?.hasAttribute("data-motion")).toBe(false);
+  expect(container.querySelector("[data-route-lit]")?.getAttribute("d")).toBe(path);
   unmount();
 });
 
@@ -101,27 +98,35 @@ it("draws the route as the courier follows the reader and lights each stop", () 
       <path data-route-lit />
       <g data-route-courier />
     </svg>
-    <section data-route-stop="left" />
+    <article data-route-card />
+    <article data-route-card />
   </main>);
   const lit = container.querySelector("[data-route-lit]") as SVGPathElement;
   lit.getTotalLength = () => 2000;
   lit.getPointAtLength = (length) => ({ x: 0, y: length / 2 }) as DOMPoint;
   const svg = container.querySelector("svg")!;
-  const stop = container.querySelector("section")!;
-  const { unmount } = render(<RouteController svg={{ current: svg }} path="M 0 0" />);
+  const [first, second] = container.querySelectorAll("article");
+  const stops = [{ element: first, y: 200 }, { element: second, y: 300 }];
+  const { unmount } = render(<RouteController svg={{ current: svg }} stops={stops} />);
   expect(svg.hasAttribute("data-ready")).toBe(true);
   expect(lit.style.strokeDashoffset).toBe("2000");
   vi.spyOn(window, "innerHeight", "get").mockReturnValue(400);
   vi.spyOn(document.documentElement, "scrollHeight", "get").mockReturnValue(4000);
   mock.depart?.();
   expect(mock.follow).toHaveBeenLastCalledWith(260);
-  expect(stop.hasAttribute("data-route-reached")).toBe(true);
+  expect(first.hasAttribute("data-route-reached")).toBe(true);
+  expect(second.hasAttribute("data-route-reached")).toBe(false);
   vi.spyOn(document.documentElement, "scrollHeight", "get").mockReturnValue(400);
   mock.update?.();
   expect(mock.follow).toHaveBeenLastCalledWith(1000);
+  expect(second.hasAttribute("data-route-reached")).toBe(true);
+  vi.spyOn(document.documentElement, "scrollHeight", "get").mockReturnValue(4000);
+  mock.update?.();
+  expect(first.hasAttribute("data-route-reached")).toBe(true);
+  expect(second.hasAttribute("data-route-reached")).toBe(false);
   unmount();
   expect(svg.hasAttribute("data-ready")).toBe(false);
-  expect(stop.hasAttribute("data-route-reached")).toBe(false);
+  expect(first.hasAttribute("data-route-reached")).toBe(false);
 });
 
 it("reveals each side from its own direction and drifts the photos", () => {

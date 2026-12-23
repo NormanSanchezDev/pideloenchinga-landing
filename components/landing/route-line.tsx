@@ -9,71 +9,99 @@ const RouteController = dynamic(
   { ssr: false },
 );
 
-const wideLayout = 768;
-const laneGap = 40;
-const edge = 8;
+type RouteStop = { element: HTMLElement; y: number };
+type Route = { path: string; width: number; height: number; stops: RouteStop[] };
+const emptyRoute: Route = { path: "", width: 0, height: 0, stops: [] };
 
-type Route = { path: string; width: number; height: number };
-
-function laneX(section: HTMLElement, side: string, width: number) {
-  const shell = section.matches(".page-shell") ? section : section.querySelector<HTMLElement>(".page-shell");
-  const margin = shell?.getBoundingClientRect().left ?? 0;
-  const inset = Math.max(edge, margin > laneGap * 2 ? margin - laneGap : margin / 2);
-  return side === "right" && width >= wideLayout ? width - inset : inset;
+function measureCardRows(group: HTMLElement) {
+  const rows: { top: number; cards: { element: HTMLElement; x: number; height: number }[] }[] = [];
+  for (const element of group.querySelectorAll<HTMLElement>("[data-route-card]")) {
+    const rect = element.getBoundingClientRect();
+    // A pulse scales around the center. Recover the layout top from that stable center.
+    const height = element.offsetHeight;
+    const top = rect.top + (rect.height - height) / 2;
+    const card = { element, x: rect.left + rect.width / 2, height };
+    const row = rows.at(-1);
+    if (row && Math.abs(row.top - top) < 1) row.cards.push(card);
+    else rows.push({ top, cards: [card] });
+  }
+  return rows;
 }
 
 function measureRoute(main: HTMLElement): Route {
   const bounds = main.getBoundingClientRect();
   const points: Point[] = [];
+  const stops: RouteStop[] = [];
   const origin = main.querySelector("[data-route-origin]")?.getBoundingClientRect();
-  if (origin) points.push({ x: origin.left + origin.width / 2 - bounds.left, y: origin.bottom - bounds.top - edge });
+  if (origin) points.push({ x: origin.left + origin.width * 0.6 - bounds.left, y: origin.bottom - bounds.top });
 
-  for (const section of main.querySelectorAll<HTMLElement>("[data-route-stop]")) {
-    const x = laneX(section, section.dataset.routeStop ?? "left", bounds.width);
-    const inset = (parseFloat(getComputedStyle(section).paddingTop) || 0) * 0.6;
-    const { top, bottom } = section.getBoundingClientRect();
-    points.push({ x, y: top - bounds.top + inset }, { x, y: bottom - bounds.top - inset });
+  for (const group of main.querySelectorAll<HTMLElement>("[data-route-cards], [data-route-lane]")) {
+    if (group.hasAttribute("data-route-lane")) {
+      const shell = group.querySelector(".page-shell")?.getBoundingClientRect();
+      if (shell) {
+        const x = (shell.left - bounds.left) / 2;
+        points.push({ x, y: shell.top - bounds.top }, { x, y: shell.bottom - bounds.top });
+      }
+      continue;
+    }
+
+    const rows = measureCardRows(group);
+    const bypass = group.querySelector("[data-route-bypass]")?.getBoundingClientRect();
+    if (bypass && rows[0] && bypass.bottom <= rows[0].top) {
+      const x = (bypass.left - bounds.left) / 2;
+      points.push({ x, y: bypass.top - bounds.top }, { x, y: bypass.bottom - bounds.top });
+    }
+
+    for (const { top, cards } of rows) {
+      // Stagger the points down a shared row so each card has its own arrival.
+      cards.forEach(({ element, x, height }, index) => {
+        const y = top - bounds.top + height * (index + 1) / (cards.length + 1);
+        points.push({ x: x - bounds.left, y });
+        stops.push({ element, y });
+      });
+    }
   }
 
-  const end = main.querySelector("[data-route-end]")?.getBoundingClientRect();
+  const end = main.querySelector<HTMLElement>("[data-route-end]");
   if (end) {
-    const arrival = { x: end.left + end.width / 2 - bounds.left, y: end.top - bounds.top + end.height * 0.55 };
-    points.splice(0, points.length, ...points.filter((point) => point.y < arrival.y), arrival);
+    const rect = end.getBoundingClientRect();
+    const y = rect.top - bounds.top + rect.height * 0.55;
+    points.push({ x: rect.left + rect.width / 2 - bounds.left, y });
+    stops.push({ element: end, y });
   }
 
-  return { path: buildRoutePath(points), width: bounds.width, height: bounds.height };
+  return { path: buildRoutePath(points), width: bounds.width, height: bounds.height, stops };
 }
 
-/**
- * Decorative delivery route behind the landing content, from the hero phone to the mascot.
- * Also pauses the ambient background of sections that are off screen.
- */
+/** Decorative delivery route from the hero phone through the cards to the mascot. */
 export function RouteLine() {
   const svg = useRef<SVGSVGElement>(null);
-  const [route, setRoute] = useState<Route>({ path: "", width: 0, height: 0 });
+  const [route, setRoute] = useState(emptyRoute);
   const [animated, setAnimated] = useState(false);
 
   useEffect(() => {
     const main = svg.current?.parentElement;
-    if (!main || typeof ResizeObserver === "undefined" || typeof IntersectionObserver === "undefined") return;
+    if (!main || typeof ResizeObserver === "undefined") return;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     const preference = () => setAnimated(!reduced.matches);
     preference();
     reduced.addEventListener("change", preference);
 
-    const resize = new ResizeObserver(() => setRoute(measureRoute(main)));
-    resize.observe(main);
-
-    const ambient = new IntersectionObserver((entries) => {
-      for (const { target, isIntersecting } of entries) target.toggleAttribute("data-offscreen", !isIntersecting);
+    const resize = new ResizeObserver(() => {
+      const next = measureRoute(main);
+      setRoute((current) => (
+        current.path === next.path && current.width === next.width && current.height === next.height ? current : next
+      ));
     });
-    for (const section of main.querySelectorAll("[data-ambient]")) ambient.observe(section);
+    resize.observe(main);
+    for (const target of main.querySelectorAll("[data-route-origin], [data-route-cards], [data-route-lane], [data-route-end]")) {
+      resize.observe(target);
+    }
 
     return () => {
       reduced.removeEventListener("change", preference);
       resize.disconnect();
-      ambient.disconnect();
     };
   }, []);
 
@@ -99,7 +127,7 @@ export function RouteLine() {
         <circle className="route-courier-halo" r="14" />
         <circle className="route-courier-dot" r="5" />
       </g>
-      {animated && route.path && <RouteController svg={svg} path={route.path} />}
+      {animated && route.path && <RouteController svg={svg} stops={route.stops} />}
     </svg>
   );
 }

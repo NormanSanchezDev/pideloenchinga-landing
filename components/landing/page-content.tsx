@@ -47,7 +47,7 @@ function SiteHeader({ copy }: CopyProps) {
 
 function Hero({ copy }: CopyProps) {
   return (
-    <section id={sections.home} className="hero" aria-labelledby="hero-title" data-ambient>
+    <section id={sections.home} className="hero" aria-labelledby="hero-title">
       <div className="page-shell hero-layout">
         <div className="hero-grid">
           <div className="hero-copy">
@@ -83,7 +83,7 @@ function Hero({ copy }: CopyProps) {
 function BreakoutCard({ category, copy }: CopyProps & { category: (typeof categories)[number] }) {
   const item = copy.categories.items[category.id];
   return (
-    <article className="breakout-card" data-category={category.id}>
+    <article className="breakout-card" data-category={category.id} data-route-card>
       <div className="breakout-surface" aria-hidden="true" />
       <div className="breakout-product" aria-hidden="true">
         <div data-drift="12"><Product name={category.product} /></div>
@@ -98,8 +98,8 @@ function BreakoutCard({ category, copy }: CopyProps & { category: (typeof catego
 
 function Categories({ copy }: CopyProps) {
   return (
-    <section id={sections.categories} className="page-shell section-space" aria-labelledby="categories-title" data-route-stop="left">
-      <div className="section-heading category-heading">
+    <section id={sections.categories} className="page-shell section-space" aria-labelledby="categories-title" data-route-cards>
+      <div className="section-heading category-heading" data-route-bypass>
         <div>
           <p className="eyebrow">{copy.categories.eyebrow}</p>
           <h2 id="categories-title">{copy.categories.heading}<br /><span>{copy.categories.accent}</span></h2>
@@ -119,16 +119,18 @@ function Categories({ copy }: CopyProps) {
 
 function StreetCommerce({ copy }: CopyProps) {
   return (
-    <section id={sections.streetCommerce} className="street section-space" aria-labelledby="street-title" data-route-stop="right" data-ambient>
+    <section id={sections.streetCommerce} className="street section-space" aria-labelledby="street-title">
       <ScrollEffects scene="reveal">
-        <div className="page-shell street-grid">
-          <div className="street-copy" data-reveal>
-            <p className="eyebrow"><MapPin className="size-4" aria-hidden="true" /> {copy.nav.streetCommerce}</p>
-            <h2 id="street-title">{copy.street.headingStart}<br /> {copy.street.headingEnd}<span>{copy.street.accent}</span></h2>
-            <p>{copy.street.description}</p>
-            <p>{copy.street.closing}</p>
+        <div className="page-shell street-grid" data-route-cards>
+          <div data-route-bypass>
+            <div className="street-copy" data-reveal>
+              <p className="eyebrow"><MapPin className="size-4" aria-hidden="true" /> {copy.nav.streetCommerce}</p>
+              <h2 id="street-title">{copy.street.headingStart}<br /> {copy.street.headingEnd}<span>{copy.street.accent}</span></h2>
+              <p>{copy.street.description}</p>
+              <p>{copy.street.closing}</p>
+            </div>
           </div>
-          <div className="street-image editorial-image" data-parallax>
+          <div className="street-image editorial-image" data-parallax data-route-card>
             <Image src="/landing/barrio.webp" alt={copy.street.alt} fill sizes="(min-width: 1024px) 54vw, 92vw" />
           </div>
         </div>
@@ -139,7 +141,7 @@ function StreetCommerce({ copy }: CopyProps) {
 
 function Experience({ copy }: CopyProps) {
   return (
-    <section id={sections.howItWorks} className="experience section-space" aria-labelledby="experience-title" data-route-stop="left">
+    <section id={sections.howItWorks} className="experience section-space" aria-labelledby="experience-title" data-route-lane>
       <div className="page-shell story-container">
         <div className="section-heading">
           <p className="eyebrow">{copy.nav.howItWorks}</p>
@@ -180,8 +182,8 @@ const opportunities = [
 
 function Opportunities({ copy }: CopyProps) {
   return (
-    <section id={sections.join} className="page-shell section-space" aria-labelledby="opportunities-title" data-route-stop="right">
-      <div className="section-heading">
+    <section id={sections.join} className="page-shell section-space" aria-labelledby="opportunities-title" data-route-cards>
+      <div className="section-heading" data-route-bypass>
         <p className="eyebrow">{copy.join.eyebrow}</p>
         <h2 id="opportunities-title">{copy.join.heading}<br /> <span>{copy.join.accent}</span></h2>
       </div>
@@ -191,7 +193,7 @@ function Opportunities({ copy }: CopyProps) {
             const { title, description, alt, action } = copy.join.opportunities[id];
             const href = destinations[id];
             return (
-              <article className="opportunity editorial-image" key={title} data-reveal={id === "merchant" ? "left" : "right"} data-parallax>
+              <article className="opportunity editorial-image" key={title} data-parallax data-route-card>
                 <Image src={`/landing/${image}.webp`} alt={alt} fill sizes="(min-width: 768px) 46vw, 92vw" />
                 <div className="opportunity-copy">
                   <h3>{title}</h3>
