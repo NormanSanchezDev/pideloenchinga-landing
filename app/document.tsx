@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Sofia_Sans, Sofia_Sans_Condensed, Staatliches } from "next/font/google";
 import { siteUrl } from "@/lib/landing-content";
 import { alternateLocale, locales, type Locale } from "@/lib/localizable";
+import { themeScript } from "@/lib/theme";
 import "./globals.css";
 
 const display = Staatliches({ subsets: ["latin"], weight: "400", variable: "--type-display" });
@@ -37,7 +38,10 @@ export function landingMetadata(locale: Locale): Metadata {
 
 export function LandingDocument({ children, locale }: { children: ReactNode; locale: Locale }) {
   return (
-    <html lang={locale} className={`${display.variable} ${text.variable} ${numeral.variable}`}>
+    <html lang={locale} className={`${display.variable} ${text.variable} ${numeral.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>{children}</body>
     </html>
   );

@@ -1,8 +1,8 @@
 import * as THREE from "three/webgpu";
-import { color, float, fract, hash, instanceIndex, length, mix, sin, time, uv, vec2, vec3 } from "three/tsl";
+import { color, float, fract, hash, instanceIndex, length, mix, screenSize, sin, time, uv, vec2, vec3 } from "three/tsl";
 import { createStage } from "./stage";
 
-const particleCount = 70;
+const particleCount = 140;
 const primary = 0xe8773a;
 const warm = 0xffc48a;
 
@@ -16,12 +16,13 @@ function createGlow() {
 }
 
 function createEmbers() {
-  const material = new THREE.SpriteNodeMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
+  const material = new THREE.SpriteNodeMaterial({ transparent: true, depthWrite: false });
   const seed = (offset: number) => hash(instanceIndex.add(offset));
   const progress = fract(time.mul(seed(1).mul(0.04).add(0.02)).add(seed(2)));
   const sway = sin(time.mul(0.5).add(seed(3).mul(6.28))).mul(0.06);
   material.positionNode = vec3(seed(4).mul(2).sub(1).add(sway), progress.mul(2.2).sub(1.1), 0);
-  material.scaleNode = seed(5).mul(0.016).add(0.008);
+  const size = seed(5).mul(0.012).add(0.006);
+  material.scaleNode = vec2(size.mul(screenSize.y.div(screenSize.x)), size);
   material.colorNode = mix(color(primary), color(warm), seed(6));
   const disc = float(0.5).sub(length(uv().sub(0.5))).mul(2).max(0);
   const fade = sin(progress.mul(Math.PI));
@@ -32,7 +33,9 @@ function createEmbers() {
   return embers;
 }
 
-/** Warm glow with slow embers behind the hero phone. */
+/**
+ * Warm glow with slow embers across the whole hero section.
+ */
 export async function mountAmbient(host: HTMLElement) {
   const scene = new THREE.Scene();
   const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 10);

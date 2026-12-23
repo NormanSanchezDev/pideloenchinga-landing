@@ -14,22 +14,21 @@ export const enUS = {
     "menu": "Navigation menu",
     "mobileNav": "Mobile navigation",
     "footerNav": "Footer navigation",
-    "language": "Change language",
-    "otherLanguage": "Español",
-    "order": "I want to order"
+    "lightMode": "Switch to light mode",
+    "darkMode": "Switch to dark mode",
+    "order": "Learn more"
   },
   "nav": {
-    "categories": "What you can order",
-    "streetCommerce": "Street Commerce",
-    "howItWorks": "How it works",
-    "join": "Join us"
+    "categories": "Products",
+    "streetCommerce": "What we do",
+    "howItWorks": "Who we are",
+    "join": "Join the team"
   },
   "hero": {
     "eyebrow": "Street Commerce",
     "heading": "Craving it?",
     "accent": "PídeloEnChinga.",
-    "description": "Food, tools, and that thing you forgot. Order from the shops in your neighborhood and get it at your door.",
-    "how": "See how it works"
+    "description": "From that craving to the thing you are missing. Everything you need from your neighborhood, straight to your door."
   },
   "categories": {
     "eyebrow": "More than food",
@@ -64,6 +63,7 @@ export const enUS = {
     }
   },
   "street": {
+    "eyebrow": "Street Commerce",
     "heading": "Your neighborhood has it all.",
     "accent": "We bring it closer.",
     "description": "The corner shop, the restaurant, and the hardware store have a lot to offer. With PídeloEnChinga, shops in your community get their products to their neighbors with help from local couriers.",
@@ -71,6 +71,7 @@ export const enUS = {
     "alt": "A neighborhood shop’s lit storefront at dusk"
   },
   "experience": {
+    "eyebrow": "How it works",
     "heading": "From craving",
     "accent": "to your door.",
     "steps": {

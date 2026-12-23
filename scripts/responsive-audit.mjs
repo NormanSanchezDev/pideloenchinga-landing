@@ -51,6 +51,9 @@ try {
   if (await page.locator(".hero-phone").evaluate((element) => getComputedStyle(element).animationName) !== "none") {
     errors.push("Reduced motion: hero entrance animation is active.");
   }
+  if (await page.locator(".hero-letter, .hero-product, .hero-burst i").evaluateAll((elements) => elements.some((element) => getComputedStyle(element).animationName !== "none"))) {
+    errors.push("Reduced motion: headline or product animation is active.");
+  }
 
   for (const [width, height] of viewports) {
     const initialErrors = errors.length;
@@ -68,7 +71,7 @@ try {
       const phone = document.querySelector(".hero-phone .phone");
       const brand = rect(".site-home");
       const order = rect("#header-order");
-      const menu = rect(".mobile-menu summary");
+      const menu = rect("#mobile-menu-toggle");
       return {
         viewport: innerWidth,
         document: document.documentElement.scrollWidth,
@@ -77,6 +80,10 @@ try {
         stage: rect(".hero-art"),
         scene: rect(".hero-phone"),
         columns,
+        strayProducts: [...document.querySelectorAll(".hero-product")].filter((element) => {
+          const { left, right } = element.getBoundingClientRect();
+          return left < -1 || right > innerWidth + 1;
+        }).length,
         phoneRatio: phone ? phone.offsetWidth / phone.offsetHeight : null,
         navOverlap: Boolean(brand && order && menu && (order.width ? brand.right > order.x || order.right > menu.x : brand.right > menu.x)),
         overflowing: [...document.body.querySelectorAll("*")].flatMap((element) => {
@@ -87,6 +94,7 @@ try {
     });
 
     const label = `${width}x${height}`;
+    if (metrics.strayProducts) errors.push(`${label}: ${metrics.strayProducts} hero product(s) leave the viewport.`);
     if (metrics.document > width) errors.push(`${label}: horizontal overflow (${metrics.document}px).`);
     if (metrics.document > width) console.log(`${label} overflowing nodes: ${metrics.overflowing.join(", ")}`);
     if (!metrics.scene || !metrics.stage || metrics.scene.x < metrics.stage.x - 1 || metrics.scene.right > metrics.stage.right + 1) {
@@ -110,19 +118,21 @@ try {
     console.log(`${errors.length > initialErrors ? "FAIL" : "PASS"} ${label} · doc ${metrics.document}px · hero ${metrics.columns} col · phone ${metrics.phoneRatio?.toFixed(3)}`);
   }
 
-  await page.setViewportSize({ width: 320, height: 640 });
-  await page.goto(`${baseUrl}/en/`, { waitUntil: "networkidle" });
-  const english = await page.evaluate(() => ({
+  const englishContext = await browser.newContext({ locale: "en-US", reducedMotion: "reduce", viewport: { width: 320, height: 640 } });
+  const englishPage = await englishContext.newPage();
+  await englishPage.goto(`${baseUrl}/en/`, { waitUntil: "networkidle" });
+  const english = await englishPage.evaluate(() => ({
     document: document.documentElement.scrollWidth,
     title: document.querySelector("h1")?.textContent?.trim(),
   }));
   if (english.document > 320) errors.push(`English 320px: horizontal overflow (${english.document}px).`);
   if (!english.title) errors.push("English route is missing the hero heading.");
-  await page.screenshot({ path: `${output}/en-320x640.png` });
-  await page.setViewportSize({ width: 3840, height: 2160 });
-  const englishWide = await page.evaluate(() => document.documentElement.scrollWidth);
+  await englishPage.screenshot({ path: `${output}/en-320x640.png` });
+  await englishPage.setViewportSize({ width: 3840, height: 2160 });
+  const englishWide = await englishPage.evaluate(() => document.documentElement.scrollWidth);
   if (englishWide > 3840) errors.push(`English 3840px: horizontal overflow (${englishWide}px).`);
-  await page.screenshot({ path: `${output}/en-3840x2160.png` });
+  await englishPage.screenshot({ path: `${output}/en-3840x2160.png` });
+  await englishContext.close();
 
   await page.setViewportSize({ width: 375, height: 812 });
   await page.keyboard.press("Tab");
@@ -139,17 +149,16 @@ try {
   const localePage = await localeContext.newPage();
   await localePage.goto(`${baseUrl}/?source=audit#join`);
   await localePage.waitForURL(`${baseUrl}/en/?source=audit#join`);
-  const languageLink = localePage.locator("footer .locale-link");
   if (await localePage.locator("a").evaluateAll((links) => links.some((link) => getComputedStyle(link).textDecorationLine.includes("underline")))) {
     errors.push("A landing link is underlined.");
   }
-  await languageLink.focus();
-  await localePage.keyboard.press("Enter");
-  await localePage.waitForURL(`${baseUrl}/#join`);
+  const chosen = await localePage.locator("html").getAttribute("data-theme") === "light" ? "dark" : "light";
+  await localePage.locator("footer .theme-toggle").click();
   await localePage.reload({ waitUntil: "networkidle" });
-  if (new URL(localePage.url()).pathname !== "/" || await localePage.locator("html").getAttribute("lang") !== "es-MX") {
-    errors.push("The language selected in the footer was not kept after reloading.");
+  if (await localePage.locator("html").getAttribute("data-theme") !== chosen) {
+    errors.push("The theme selected in the footer was not kept after reloading.");
   }
+  await localePage.screenshot({ path: `${output}/en-theme.png` });
   await localeContext.close();
 
   const motionContext = await browser.newContext({ locale: "es-MX", viewport: { width: 1440, height: 900 }, reducedMotion: "no-preference" });

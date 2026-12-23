@@ -15,7 +15,7 @@ name: Closing section with fox
     id: final-fox
 - scrollUntilVisible:
     element:
-      text: "Quiero pedir|I want to order"
+      text: "Saber más|Learn more"
       below:
         id: final-title
     direction: DOWN
