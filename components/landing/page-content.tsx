@@ -190,7 +190,7 @@ function FinalCall({ copy }: CopyProps) {
           <Heading id="final-title" heading={copy.final.heading} accent={copy.final.accent} />
           <Action href={orderHref}>{copy.labels.order}</Action>
         </div>
-        <div className="final-fox">
+        <div id="final-fox" className="final-fox">
           <Image src="/brand/fox.svg" width={520} height={184} alt={copy.final.alt} />
           <SceneCanvas scene="fox" />
         </div>
