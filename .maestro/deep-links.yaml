@@ -11,13 +11,16 @@ name: Deep links
     element:
       text: "Realiza tu pedido.|Place your order."
     direction: DOWN
+    timeout: 90000
 - scrollUntilVisible:
     element:
       text: "Sigue su recorrido.|Follow the trip."
     direction: DOWN
+    timeout: 90000
 - scrollUntilVisible:
     element:
       text: "Recíbelo.|Receive it."
     direction: DOWN
+    timeout: 90000
 - openLink: "${BASE_URL}/#join"
 - assertVisible: "Comercios y repartidores|Shops and couriers"

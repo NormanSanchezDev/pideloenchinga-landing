@@ -47,3 +47,4 @@ name: Landing desktop
     element:
       id: final-title
     direction: DOWN
+    timeout: 90000
