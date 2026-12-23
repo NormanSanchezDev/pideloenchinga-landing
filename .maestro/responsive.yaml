@@ -1,13 +1,7 @@
 url: ${BASE_URL}
-name: Navigation and language
+name: Navigation and menu
 ---
 - launchApp
-- openLink: "${BASE_URL}/en/#order"
-- scrollUntilVisible:
-    element:
-      text: "Español"
-    direction: DOWN
-- tapOn: "Español"
 - openLink: "${BASE_URL}/#home"
 - assertVisible:
     id: hero-title
@@ -15,42 +9,24 @@ name: Navigation and language
     id: mobile-menu-toggle
     waitToSettleTimeoutMs: 400
     retryTapIfNoChange: false
-- assertVisible: "Qué puedes pedir"
+- assertVisible: "Productos|Products"
 - tapOn:
-    text: "Qué puedes pedir"
+    text: "Productos|Products"
     waitToSettleTimeoutMs: 400
     retryTapIfNoChange: false
-- assertVisible: "Lo que necesites.*"
+- assertVisible: "Lo que necesites.*|Whatever you need.*"
 - tapOn:
-    id: site-home
+    id: site-island
     waitToSettleTimeoutMs: 400
     retryTapIfNoChange: false
-- assertVisible:
-    id: mobile-menu-toggle
-- openLink: "${BASE_URL}/#order"
-- scrollUntilVisible:
-    element:
-      text: "English"
-    direction: DOWN
-- tapOn: "English"
-- openLink: "${BASE_URL}/en/#home"
+- tapOn:
+    id: menu-home
+    waitToSettleTimeoutMs: 400
+    retryTapIfNoChange: false
 - assertVisible:
     id: hero-title
 - tapOn:
-    id: mobile-menu-toggle
-    waitToSettleTimeoutMs: 400
-    retryTapIfNoChange: false
-- tapOn:
-    text: "What you can order"
-    waitToSettleTimeoutMs: 400
-    retryTapIfNoChange: false
-- assertVisible: "Whatever you need.*"
-- tapOn:
-    id: site-home
-    waitToSettleTimeoutMs: 400
-    retryTapIfNoChange: false
-- tapOn:
-    text: "See how it works"
+    text: "Saber más|Learn more"
     waitToSettleTimeoutMs: 400
     retryTapIfNoChange: false
 - assertVisible:

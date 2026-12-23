@@ -1,11 +1,22 @@
 import { preload } from "react-dom";
 import Image from "next/image";
-import { ArrowRight, Check, MapPin, Search } from "lucide-react";
+import { ArrowRight, Check, Search } from "lucide-react";
+import { FeatureVideo } from "@/components/landing/feature-video";
+import { RouteMap } from "@/components/landing/route-map";
 import type { LandingMessages } from "@/lib/localizable";
 import { steps } from "@/lib/landing-content";
 
 export function HorizontalLogo({ name }: { name: string }) {
   return <Image className="logo-horizontal" src="/brand/logo-horizontal.svg" alt={name} width={307} height={40} />;
+}
+
+export function BrandMark() {
+  return (
+    <span className="brand-mark">
+      <Image className="brand-face" src="/brand/isotype.svg" alt="" width={44} height={44} />
+      <Image className="brand-wordmark" src="/brand/wordmark.svg" alt="" width={164} height={22} />
+    </span>
+  );
 }
 
 export function Product({ name, eager = false, priority = false }: { name: string; eager?: boolean; priority?: boolean }) {
@@ -36,7 +47,7 @@ export function Product({ name, eager = false, priority = false }: { name: strin
 type Screen = (typeof steps)[number];
 type PhoneCopy = { copy: LandingMessages };
 
-export function PhoneScreen({ screen, copy }: PhoneCopy & { screen: Screen }) {
+export function PhoneScreen({ screen, copy, video = false }: PhoneCopy & { screen: Screen; video?: boolean }) {
   const { browse, order, tracking, delivered } = copy.phone;
   switch (screen) {
     case "explora":
@@ -50,7 +61,9 @@ export function PhoneScreen({ screen, copy }: PhoneCopy & { screen: Screen }) {
             <span>{copy.categories.items.bebidas.title}</span>
             <span>{browse.more}</span>
           </p>
-          <div className="mock-feature"><Product name="hamburguesa" /></div>
+          <div className="mock-feature">
+            {video ? <FeatureVideo source="/landing/hamburguesa.mp4" poster="/landing/hamburguesa-poster.jpg" /> : <Product name="hamburguesa" />}
+          </div>
           <p className="mock-strong">{browse.feature}</p>
         </>
       );
@@ -70,7 +83,7 @@ export function PhoneScreen({ screen, copy }: PhoneCopy & { screen: Screen }) {
         <>
           <p className="mock-location">{tracking.location}</p>
           <p className="mock-heading">{tracking.heading}</p>
-          <div className="mock-status" data-status="tracking"><MapPin aria-hidden="true" /></div>
+          <RouteMap />
           <p className="mock-strong">{tracking.destination}</p>
         </>
       );
@@ -86,11 +99,11 @@ export function PhoneScreen({ screen, copy }: PhoneCopy & { screen: Screen }) {
   }
 }
 
-export function Phone({ copy, screen = "explora" }: PhoneCopy & { screen?: Screen }) {
+export function Phone({ copy, screen = "explora", video }: PhoneCopy & { screen?: Screen; video?: boolean }) {
   return (
-    <div className="phone" role="img" aria-label={copy.phone.label}>
+    <div className="phone" role={screen === "recorrido" ? "group" : "img"} aria-label={copy.phone.label}>
       <Image className="phone-wordmark" src="/brand/wordmark.svg" alt="" width={164} height={22} />
-      <PhoneScreen copy={copy} screen={screen} />
+      <PhoneScreen copy={copy} screen={screen} video={video} />
       <p className="phone-caption">{copy.phone.caption}</p>
     </div>
   );

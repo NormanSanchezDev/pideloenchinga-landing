@@ -118,6 +118,25 @@
   --tracking-text: -0.02em;
 }
 
+/**
+ * Light mode. Primary is darkened to keep text contrast above 4.5:1.
+ */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --background: #faf8f5;
+  --foreground: #121a12;
+  --surface: #f0ebe4;
+  --primary: #a8480f;
+  --primary-foreground: #ffffff;
+  --primary-container: #ffe3d1;
+  --muted-foreground: #4a5f51;
+  --border: #d9d1c5;
+  --border-strong: #7d9284;
+  --secondary: #e5ddd1;
+  --secondary-foreground: #1f2b22;
+  --destructive: #b42318;
+}
+
 @layer base {
   * { @apply border-border; }
   html { @apply font-sans; scroll-padding-block-start: var(--nav-height); }
@@ -129,4 +148,22 @@
   h1, h2 { font-family: var(--type-display), sans-serif; font-weight: 400; }
   h3 { font-weight: 700; }
   :focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
+  .maplibregl-popup-content {
+    @apply bg-transparent! shadow-none! p-0! rounded-none!;
+  }
+  .maplibregl-popup-tip {
+    @apply hidden!;
+  }
+  .maplibregl-ctrl-attrib {
+    @apply bg-background! text-muted-foreground! border-border! rounded-md! border! shadow-sm!;
+  }
+  .maplibregl-ctrl-attrib a {
+    @apply text-muted-foreground!;
+  }
+  .maplibregl-ctrl-attrib a:hover {
+    @apply text-foreground!;
+  }
+  .maplibregl-ctrl-attrib-button {
+    @apply bg-transparent! dark:invert;
+  }
 }

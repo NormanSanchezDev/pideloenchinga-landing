@@ -12,22 +12,21 @@ export const esMX = {
     "menu": "Menú de navegación",
     "mobileNav": "Navegación móvil",
     "footerNav": "Navegación del pie de página",
-    "language": "Cambiar idioma",
-    "otherLanguage": "English",
-    "order": "Quiero pedir",
+    "lightMode": "Cambiar a modo claro",
+    "darkMode": "Cambiar a modo oscuro",
+    "order": "Saber más",
   },
   "nav": {
-    "categories": "Qué puedes pedir",
-    "streetCommerce": "Street Commerce",
-    "howItWorks": "Cómo funciona",
-    "join": "Súmate"
+    "categories": "Productos",
+    "streetCommerce": "¿Qué hacemos?",
+    "howItWorks": "¿Quiénes somos?",
+    "join": "Únete al equipo"
   },
   "hero": {
     "eyebrow": "Street Commerce",
     "heading": "¿Se te antojó?",
     "accent": "PídeloEnChinga.",
-    "description": "Comida, herramientas y eso que te faltó. Pídelo a los comercios de tu barrio y recíbelo en tu puerta.",
-    "how": "Conoce cómo funciona"
+    "description": "Desde ese antojo hasta lo que te hace falta. Todo lo que necesitas de tu barrio, directo a tu puerta."
   },
   "categories": {
     "eyebrow": "Más que comida",
@@ -62,6 +61,7 @@ export const esMX = {
     }
   },
   "street": {
+    "eyebrow": "Street Commerce",
     "heading": "Tu barrio tiene de todo.",
     "accent": "Nosotros te lo acercamos.",
     "description": "La tiendita, el restaurante y la ferretería de la esquina tienen mucho que ofrecer. Con PídeloEnChinga, los comercios de tu comunidad acercan sus productos a sus vecinos con ayuda de repartidores locales.",
@@ -69,6 +69,7 @@ export const esMX = {
     "alt": "Vitrina iluminada de una tienda de barrio al anochecer"
   },
   "experience": {
+    "eyebrow": "Cómo funciona",
     "heading": "Del antojo",
     "accent": "a tu puerta.",
     "steps": {

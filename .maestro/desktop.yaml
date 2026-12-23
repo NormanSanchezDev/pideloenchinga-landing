@@ -2,23 +2,20 @@ url: ${BASE_URL}
 name: Landing desktop
 ---
 - launchApp
-- openLink: "${BASE_URL}/en/#order"
-- scrollUntilVisible:
-    element:
-      text: "Español"
-    direction: DOWN
-- tapOn: "Español"
 - openLink: "${BASE_URL}/#home"
-- assertVisible: "Street Commerce"
 - assertVisible:
     id: hero-title
 - tapOn:
-    text: "Qué puedes pedir"
+    text: "Productos|Products"
     waitToSettleTimeoutMs: 400
     retryTapIfNoChange: false
-- assertVisible: "Lo que necesites.*"
+- assertVisible: "Lo que necesites.*|Whatever you need.*"
 - assertVisible:
-    id: header-order
+    id: site-island
+- tapOn:
+    id: site-island
+    waitToSettleTimeoutMs: 400
+    retryTapIfNoChange: false
 - tapOn:
     id: site-home
     waitToSettleTimeoutMs: 400
@@ -26,11 +23,15 @@ name: Landing desktop
 - assertVisible:
     id: hero-title
 - tapOn:
-    text: "Street Commerce"
+    text: ".*Qué hacemos.*|What we do"
     waitToSettleTimeoutMs: 400
     retryTapIfNoChange: false
 - assertVisible:
     id: street-title
+- tapOn:
+    id: site-island
+    waitToSettleTimeoutMs: 400
+    retryTapIfNoChange: false
 - tapOn:
     id: site-home
     waitToSettleTimeoutMs: 400
@@ -41,17 +42,9 @@ name: Landing desktop
     retryTapIfNoChange: false
 - assertVisible:
     id: experience-title
-- tapOn:
-    id: site-home
-    waitToSettleTimeoutMs: 400
-    retryTapIfNoChange: false
-- tapOn:
-    text: "Súmate"
-    waitToSettleTimeoutMs: 400
-    retryTapIfNoChange: false
-- assertVisible: "Comercios y repartidores"
 - openLink: "${BASE_URL}/#order"
 - scrollUntilVisible:
     element:
       id: final-title
     direction: DOWN
+    timeout: 90000

@@ -1,15 +1,16 @@
 import Image from "next/image";
 import { Action } from "@/components/landing/actions";
-import { BrowserLocaleRedirect, LocaleLink } from "@/components/landing/locale-link";
-import { MobileMenu } from "@/components/landing/mobile-menu";
+import { HeroTitle } from "@/components/landing/hero-title";
+import { BrowserLocaleRedirect } from "@/components/landing/locale-redirect";
+import { IslandHeader } from "@/components/landing/island-header";
 import { Reveal } from "@/components/landing/reveal";
+import { ThemeToggle } from "@/components/landing/theme-toggle";
 import { SceneCanvas } from "@/components/landing/scene-canvas";
-import { HorizontalLogo, Phone, Product } from "@/components/landing/visuals";
+import { BrandMark, HorizontalLogo, Phone, Product } from "@/components/landing/visuals";
 import { categories, destinations, getNavigation, orderHref, sections, steps } from "@/lib/landing-content";
 import { locales, type LandingMessages, type Locale } from "@/lib/localizable";
 
 type CopyProps = { copy: LandingMessages };
-type LocaleProps = CopyProps & { locale: Locale };
 
 const heroProducts = ["hamburguesa", "bebida", "herramientas"];
 
@@ -26,49 +27,54 @@ function Heading({ id, heading, accent }: { id: string; heading: string; accent:
   );
 }
 
-function SiteHeader({ copy, locale }: LocaleProps) {
+function SiteHeader({ copy }: CopyProps) {
   const navigation = getNavigation(copy.nav);
-  const languageLink = <LocaleLink locale={locale} label={copy.labels.otherLanguage} title={copy.labels.language} />;
+  const themeToggle = <ThemeToggle lightLabel={copy.labels.lightMode} darkLabel={copy.labels.darkMode} />;
   return (
-    <header className="site-header">
-      <div className="page-shell site-nav">
+    <IslandHeader
+      brand={
         <a id="site-home" href={`#${sections.home}`} className="site-home" aria-label={copy.labels.home}>
-          <HorizontalLogo name="" />
+          <BrandMark />
         </a>
-        <nav className="desktop-nav" aria-label={copy.labels.mainNav}>
-          {navigation.map(({ href, label }) => <a key={href} href={href}>{label}</a>)}
-          {languageLink}
-        </nav>
-        <div className="site-nav-actions">
-          <Action id="header-order" href={orderHref}>{copy.labels.order}</Action>
-          <MobileMenu links={navigation} menuLabel={copy.labels.menu} navLabel={copy.labels.mobileNav}>
-            {languageLink}
-            <Action href={orderHref}>{copy.labels.order}</Action>
-          </MobileMenu>
-        </div>
-      </div>
-    </header>
+      }
+      bar={
+        <>
+          <nav className="desktop-nav" aria-label={copy.labels.mainNav}>
+            {navigation.map(({ href, label }) => <a key={href} href={href}>{label}</a>)}
+            {themeToggle}
+          </nav>
+          <div className="site-nav-actions">
+            <Action id="header-order" href={orderHref}>{copy.labels.order}</Action>
+          </div>
+        </>
+      }
+      links={navigation}
+      homeHref={`#${sections.home}`}
+      homeLabel={copy.labels.home}
+      menuLabel={copy.labels.menu}
+      navLabel={copy.labels.mobileNav}
+    >
+      {themeToggle}
+      <Action href={orderHref}>{copy.labels.order}</Action>
+    </IslandHeader>
   );
 }
 
 function Hero({ copy }: CopyProps) {
   return (
     <section id={sections.home} className="hero" aria-labelledby="hero-title">
+      <SceneCanvas scene="ambient" />
       <div className="page-shell hero-grid">
         <div className="hero-copy">
           <p className="eyebrow">{copy.hero.eyebrow}</p>
-          <h1 id="hero-title" className="hero-title">
-            <span>{copy.hero.heading}</span> <span className="accent">{copy.hero.accent}</span>
-          </h1>
+          <HeroTitle heading={copy.hero.heading} accent={copy.hero.accent} />
           <p className="section-intro">{copy.hero.description}</p>
           <div className="hero-actions">
             <Action href={orderHref}>{copy.labels.order}</Action>
-            <Action href={`#${sections.howItWorks}`} secondary>{copy.hero.how}</Action>
           </div>
         </div>
         <div className="hero-art">
-          <SceneCanvas scene="ambient" />
-          <div className="hero-phone"><Phone copy={copy} /></div>
+          <div className="hero-phone"><Phone copy={copy} video /></div>
           <div className="hero-products" aria-hidden="true">
             {heroProducts.map((name) => (
               <div key={name} className="hero-product"><Product name={name} eager priority={name === "hamburguesa"} /></div>
@@ -114,7 +120,7 @@ function StreetCommerce({ copy }: CopyProps) {
       <Reveal>
         <div className="page-shell street-grid">
           <div className="section-stack" data-reveal>
-            <p className="eyebrow">{copy.nav.streetCommerce}</p>
+            <p className="eyebrow">{copy.street.eyebrow}</p>
             <Heading id="street-title" heading={copy.street.heading} accent={copy.street.accent} />
             <p className="section-intro">{copy.street.description}</p>
             <p className="street-closing">{copy.street.closing}</p>
@@ -132,7 +138,7 @@ function Experience({ copy }: CopyProps) {
   return (
     <section id={sections.howItWorks} className="band band-surface" aria-labelledby="experience-title">
       <div className="page-shell section-stack">
-        <p className="eyebrow">{copy.nav.howItWorks}</p>
+        <p className="eyebrow">{copy.experience.eyebrow}</p>
         <Heading id="experience-title" heading={copy.experience.heading} accent={copy.experience.accent} />
         <Reveal>
           <ol className="story-steps">
@@ -199,7 +205,7 @@ function FinalCall({ copy }: CopyProps) {
   );
 }
 
-function SiteFooter({ copy, locale }: LocaleProps) {
+function SiteFooter({ copy }: CopyProps) {
   const navigation = getNavigation(copy.nav);
 
   return (
@@ -208,7 +214,7 @@ function SiteFooter({ copy, locale }: LocaleProps) {
         <HorizontalLogo name={copy.brand} />
         <nav className="footer-nav" aria-label={copy.labels.footerNav}>
           {navigation.map(({ href, label }) => <a key={href} href={href}>{label}</a>)}
-          <LocaleLink locale={locale} label={copy.labels.otherLanguage} title={copy.labels.language} />
+          <ThemeToggle lightLabel={copy.labels.lightMode} darkLabel={copy.labels.darkMode} />
         </nav>
         <p className="footer-note">{copy.footer.note}</p>
       </div>
@@ -221,8 +227,8 @@ export function LandingPage({ locale }: { locale: Locale }) {
   return (
     <>
       <a className="skip-link" href={`#${sections.content}`}>{copy.labels.skip}</a>
-      {locale === "es-MX" && <BrowserLocaleRedirect />}
-      <SiteHeader copy={copy} locale={locale} />
+      <BrowserLocaleRedirect locale={locale} />
+      <SiteHeader copy={copy} />
       <main id={sections.content} className="landing-main" tabIndex={-1}>
         <Hero copy={copy} />
         <Categories copy={copy} />
@@ -231,7 +237,7 @@ export function LandingPage({ locale }: { locale: Locale }) {
         <Opportunities copy={copy} />
         <FinalCall copy={copy} />
       </main>
-      <SiteFooter copy={copy} locale={locale} />
+      <SiteFooter copy={copy} />
     </>
   );
 }

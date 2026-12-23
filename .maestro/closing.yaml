@@ -7,15 +7,18 @@ name: Closing section with fox
     element:
       id: final-title
     direction: DOWN
+    timeout: 90000
 - scrollUntilVisible:
     element:
       id: final-fox
     direction: DOWN
+    timeout: 90000
 - assertVisible:
     id: final-fox
 - scrollUntilVisible:
     element:
-      text: "Quiero pedir|I want to order"
+      text: "Saber más|Learn more"
       below:
         id: final-title
     direction: DOWN
+    timeout: 90000

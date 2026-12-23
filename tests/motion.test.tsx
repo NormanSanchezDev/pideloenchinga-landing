@@ -4,7 +4,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Scene, OrthographicCamera } from "three/webgpu";
 import { Reveal } from "@/components/landing/reveal";
 import { SceneCanvas } from "@/components/landing/scene-canvas";
-import { MenuOpenIcon } from "@/components/landing/menu-open-icon";
 import { mountAmbient } from "@/lib/scenes/ambient";
 import { createShards, mountFox } from "@/lib/scenes/fox";
 import { createStage } from "@/lib/scenes/stage";
@@ -181,7 +180,7 @@ describe("scene loader", () => {
   });
 });
 
-describe("reveal and menu icon", () => {
+describe("reveal", () => {
   it("animates only groups that start below the viewport", () => {
     const rect = vi.spyOn(Element.prototype, "getBoundingClientRect").mockReturnValue(new DOMRect(0, 0, 10, 10));
     render(<Reveal><p data-reveal>Visible</p></Reveal>);
@@ -194,9 +193,5 @@ describe("reveal and menu icon", () => {
     gpu.motion = false;
     render(<Reveal><p data-reveal>Still</p></Reveal>);
     expect(gpu.from).toHaveBeenCalledOnce();
-  });
-
-  it("draws the close icon with and without motion", () => {
-    expect(render(<MenuOpenIcon />).container.querySelector("svg")).toBeTruthy();
   });
 });
