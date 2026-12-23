@@ -2,7 +2,7 @@ export const esMX = {
   "brand": "PídeloEnChinga",
   "meta": {
     "title": "PídeloEnChinga | Entregas locales de tu barrio",
-    "description": "Pide comida, abarrotes, herramientas y más. PídeloEnChinga conecta comercios locales, repartidores y vecinos en México.",
+    "description": "Comida, abarrotes, herramientas y más. Pídelo a los comercios de tu barrio y recíbelo en tu puerta.",
     "image": "PídeloEnChinga. Entregas locales de tu barrio."
   },
   "labels": {
@@ -12,85 +12,81 @@ export const esMX = {
     "menu": "Menú de navegación",
     "mobileNav": "Navegación móvil",
     "footerNav": "Navegación del pie de página",
-    "officialNav": "Información y redes",
-    "back": "Volver al inicio",
     "language": "Cambiar idioma",
     "otherLanguage": "English",
-    "order": "Pedir",
+    "order": "Quiero pedir",
   },
   "nav": {
-    "categories": "¿Qué podemos llevarte?",
-    "streetCommerce": "De la calle a tu casa",
-    "howItWorks": "Te explicamos cómo funciona",
-    "join": "¿Quieres trabajar con nosotros?"
+    "categories": "Qué puedes pedir",
+    "streetCommerce": "Street Commerce",
+    "howItWorks": "Cómo funciona",
+    "join": "Súmate"
   },
   "hero": {
-    "eyebrow": "Comercio de barrio",
-    "headingStart": "¿Ocupas",
-    "headingEnd": "algo?",
-    "description": "Te lo llevamos hasta la puerta de tu casa. Siempre y cuando el repartidor lo pueda cargar.",
-    "how": "¿TE GUSTA EL CHISME?",
-    "discover": "Descubre más"
+    "eyebrow": "Street Commerce",
+    "heading": "¿Se te antojó?",
+    "accent": "PídeloEnChinga.",
+    "description": "Comida, herramientas y eso que te faltó. Pídelo a los comercios de tu barrio y recíbelo en tu puerta.",
+    "how": "Conoce cómo funciona"
   },
   "categories": {
-    "eyebrow": "Convertimos tu urgencia en un alivio",
-    "heading": "¿Te urge tanto, pero...",
-    "accent": "que hueva salir de tu casa?",
-    "intro": "Si se te olvidó la cartulina, la leche o la llave de tu casa, no te preocupes. Con PídeloEnChinga, te lleva lo que necesites, cuando lo necesites en donde lo necesites.",
+    "eyebrow": "Más que comida",
+    "heading": "Lo que necesites.",
+    "accent": "Cuando lo necesites.",
+    "intro": "Del antojo al pendiente. Pide lo que se pueda transportar de forma segura en la caja de un repartidor.",
     "items": {
       "comida": {
         "title": "Comida",
-        "description": "De doña Mary a tu mesa."
+        "description": "De la cocina del barrio a tu mesa."
       },
       "bebidas": {
         "title": "Bebidas",
-        "description": "Del Otso a tu vaso."
+        "description": "Algo frío para el camino."
       },
       "abarrotes": {
         "title": "Abarrotes",
-        "description": "Del Gualmar a tu alacena."
+        "description": "Lo que faltó en la despensa."
       },
       "herramientas": {
         "title": "Herramientas",
-        "description": "De la tlapalería a resolver tu bronca."
+        "description": "Para arreglar eso de una vez."
       },
       "mascotas": {
         "title": "Mascotas",
-        "description": "No te olvides de tu lomito, gatito o periquito."
+        "description": "También hay para tu compañero."
       },
       "cotidiano": {
         "title": "Uso cotidiano",
-        "description": "Y pa' dejar la casa bonita, también."
+        "description": "Esos básicos que siempre hacen falta."
       }
     }
   },
   "street": {
-    "headingStart": "El barrio tiene mucho",
-    "headingEnd": "que ofrecer.",
-    "accent": "Imagina, pide, espera y soluciona como onvre",
-    "description": "¿Porqué salir de casa, cuando nos tienes a nosotros?",
+    "heading": "Tu barrio tiene de todo.",
+    "accent": "Nosotros te lo acercamos.",
+    "description": "La tiendita, el restaurante y la ferretería de la esquina tienen mucho que ofrecer. Con PídeloEnChinga, los comercios de tu comunidad acercan sus productos a sus vecinos con ayuda de repartidores locales.",
     "closing": "Así, cada pedido mueve al barrio.",
     "alt": "Vitrina iluminada de una tienda de barrio al anochecer"
   },
   "experience": {
-    "heading": "¿Mucha hambre? ¿Y no he hombre?",
-    "accent": "Nosotros tenemos la solución.",
+    "heading": "Del antojo",
+    "accent": "a tu puerta.",
     "steps": {
       "explora": {
-        "title": "Hoy quiero comer... como niño de hospicio...",
-        "description": "Entonces, abres tu app, buscas: comida para entretener el hambre."
+        "title": "Encuentra lo que necesitas.",
+        "description": "Explora los productos de comercios cercanos. Desde algo de comer hasta lo que te falta para terminar un arreglo."
       },
       "pedido": {
-        "title": "¿Me da dos para llevar y uno para ir comiendo?",
-        "description": "Le dices a Jaime, que te lo lleve..."
+        "title": "Realiza tu pedido.",
+        "description": "Agrega lo que necesitas, revisa tu pedido y confirma dónde quieres recibirlo."
       },
       "recorrido": {
-        "title": "Lo vigilas como novia en celo.",
-        "description": "Si no, lo vigilas, no llega. Y si no llega, no hay comida."
+        "title": "Sigue su recorrido.",
+        "description": "Consulta el estado del pedido y sigue el trayecto del repartidor hacia tu dirección."
       },
       "entrega": {
-        "title": "Dátelo.",
-        "description": "Disfruta..."
+        "title": "Recíbelo.",
+        "description": "Recibe tu pedido en la puerta, directo de un comercio de tu comunidad."
       }
     }
   },
@@ -114,9 +110,9 @@ export const esMX = {
     }
   },
   "final": {
-    "heading": "Esto es en breve es...",
-    "accent": "EnChinga",
-    "alt": "Mascota de PídeloEnChinga"
+    "heading": "Menos vueltas.",
+    "accent": "Más PídeloEnChinga.",
+    "alt": "Cacomixtle, mascota de PídeloEnChinga"
   },
   "footer": {
     "note": "PídeloEnChinga · Entregas locales en México"
@@ -126,12 +122,10 @@ export const esMX = {
     "caption": "Vista ilustrativa",
     "browse": {
       "location": "Entregas cerca de ti",
-      "headingStart": "¿Qué se te",
-      "headingEnd": "antoja hoy?",
+      "heading": "¿Qué se te antoja hoy?",
       "search": "Busca un producto",
       "more": "Más",
-      "featureStart": "Del barrio",
-      "featureEnd": "a tu puerta."
+      "feature": "Del barrio a tu puerta."
     },
     "order": {
       "location": "Tu pedido",

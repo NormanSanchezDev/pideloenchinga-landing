@@ -1,17 +1,11 @@
-import type { ReactNode } from "react";
 import { preload } from "react-dom";
 import Image from "next/image";
-import {
-  Check, Home, MapPin, PackageCheck, Search, ShoppingBag, Store, Truck,
-} from "lucide-react";
-import { cn } from "@/lib/utils";
+import { ArrowRight, Check, MapPin, Search } from "lucide-react";
 import type { LandingMessages } from "@/lib/localizable";
 import { steps } from "@/lib/landing-content";
 
-export function Brand({ name, className }: { name: string; className?: string }) {
-  return (
-    <Image className={cn("brand", className)} src="/brand/logotype.svg" alt={name} width={965} height={522} />
-  );
+export function HorizontalLogo({ name }: { name: string }) {
+  return <Image className="logo-horizontal" src="/brand/logo-horizontal.svg" alt={name} width={307} height={40} />;
 }
 
 export function Product({ name, eager = false, priority = false }: { name: string; eager?: boolean; priority?: boolean }) {
@@ -48,63 +42,56 @@ export function PhoneScreen({ screen, copy }: PhoneCopy & { screen: Screen }) {
     case "explora":
       return (
         <>
-          <p className="mock-location"><MapPin size={13} /> {browse.location}</p>
-          <p className="mock-heading">{browse.headingStart}<br />{browse.headingEnd}</p>
-          <div className="mock-search"><Search size={14} /> {browse.search}</div>
-          <div className="mock-category-row"><span>{copy.categories.items.comida.title}</span><span>{copy.categories.items.bebidas.title}</span><span>{browse.more}</span></div>
-          <div className="mock-feature">
-            <p>{browse.featureStart}<br />{browse.featureEnd}</p>
-            <Product name="hamburguesa" />
-          </div>
+          <p className="mock-location">{browse.location}</p>
+          <p className="mock-heading">{browse.heading}</p>
+          <p className="mock-search"><Search aria-hidden="true" /> {browse.search}</p>
+          <p className="mock-chips">
+            <span>{copy.categories.items.comida.title}</span>
+            <span>{copy.categories.items.bebidas.title}</span>
+            <span>{browse.more}</span>
+          </p>
+          <div className="mock-feature"><Product name="hamburguesa" /></div>
+          <p className="mock-strong">{browse.feature}</p>
         </>
       );
     case "pedido":
       return (
         <>
-          <p className="mock-location"><ShoppingBag size={13} /> {order.location}</p>
+          <p className="mock-location">{order.location}</p>
           <p className="mock-heading">{order.heading}</p>
-          <div className="mock-line"><Product name="hamburguesa" /><span>{order.burger}</span><Check size={14} /></div>
-          <div className="mock-line"><Product name="bebida" /><span>{order.drink}</span><Check size={14} /></div>
-          <div className="mock-line"><MapPin size={16} /><span>{order.address}</span></div>
-          <span className="mock-button">{order.confirm}</span>
+          <p className="mock-line"><Product name="hamburguesa" /><span>{order.burger}</span></p>
+          <p className="mock-line"><Product name="bebida" /><span>{order.drink}</span></p>
+          <p className="mock-location">{order.address}</p>
+          <p className="mock-button">{order.confirm} <ArrowRight aria-hidden="true" /></p>
         </>
       );
     case "recorrido":
       return (
         <>
-          <p className="mock-location"><Truck size={13} /> {tracking.location}</p>
+          <p className="mock-location">{tracking.location}</p>
           <p className="mock-heading">{tracking.heading}</p>
-          <div className="mock-map">
-            <svg viewBox="0 0 180 120" aria-hidden="true">
-              <path className="mock-streets" d="M5 19H175M5 47H175M5 77H175M5 105H175M27 0V120M67 0V120M111 0V120M153 0V120" />
-              <path className="mock-route" pathLength={1} d="M27 105V77H67V47H111V19H153" />
-              <circle cx="153" cy="19" r="6" />
-            </svg>
-          </div>
-          <div className="mock-line"><MapPin size={16} /><span>{tracking.destination}</span></div>
+          <div className="mock-status" data-status="tracking"><MapPin aria-hidden="true" /></div>
+          <p className="mock-strong">{tracking.destination}</p>
         </>
       );
     case "entrega":
       return (
         <>
-          <p className="mock-location"><PackageCheck size={13} /> {delivered.location}</p>
-          <div className="mock-delivered"><PackageCheck size={42} /></div>
+          <p className="mock-location">{delivered.location}</p>
           <p className="mock-heading">{delivered.heading}</p>
-          <p className="mock-location">{delivered.description}</p>
+          <div className="mock-status" data-status="delivered"><Check aria-hidden="true" /></div>
+          <p className="mock-strong">{delivered.description}</p>
         </>
       );
   }
 }
 
-export function Phone({ copy, screen = "explora", children }: PhoneCopy & { screen?: Screen; children?: ReactNode }) {
+export function Phone({ copy, screen = "explora" }: PhoneCopy & { screen?: Screen }) {
   return (
     <div className="phone" role="img" aria-label={copy.phone.label}>
-      <div className="phone-top"><span>{copy.brand}.</span><span className="phone-camera" /></div>
-      <div className="phone-screen">{children ?? <PhoneScreen copy={copy} screen={screen} />}</div>
-      <div className="phone-bottom">
-        <Home size={14} /><Search size={14} /><Store size={14} /><ShoppingBag size={14} />
-      </div>
-      <span className="phone-caption">{copy.phone.caption}</span>
+      <Image className="phone-wordmark" src="/brand/wordmark.svg" alt="" width={164} height={22} />
+      <PhoneScreen copy={copy} screen={screen} />
+      <p className="phone-caption">{copy.phone.caption}</p>
     </div>
   );
 }

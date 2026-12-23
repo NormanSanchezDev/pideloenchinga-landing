@@ -15,14 +15,12 @@ name: Navigation and language
     id: mobile-menu-toggle
     waitToSettleTimeoutMs: 400
     retryTapIfNoChange: false
-- assertVisible: "¿Qué podemos llevarte?"
+- assertVisible: "Qué puedes pedir"
 - tapOn:
-    text: "¿Qué podemos llevarte?"
+    text: "Qué puedes pedir"
     waitToSettleTimeoutMs: 400
     retryTapIfNoChange: false
-- assertVisible: "Convertimos tu urgencia en un alivio"
-- assertNotVisible:
-    id: mobile-menu-toggle
+- assertVisible: "Lo que necesites.*"
 - tapOn:
     id: site-home
     waitToSettleTimeoutMs: 400
@@ -43,16 +41,16 @@ name: Navigation and language
     waitToSettleTimeoutMs: 400
     retryTapIfNoChange: false
 - tapOn:
-    text: "What can we bring you?"
+    text: "What you can order"
     waitToSettleTimeoutMs: 400
     retryTapIfNoChange: false
-- assertVisible: "We take the stress out of last-minute errands"
+- assertVisible: "Whatever you need.*"
 - tapOn:
     id: site-home
     waitToSettleTimeoutMs: 400
     retryTapIfNoChange: false
 - tapOn:
-    id: header-order
+    text: "See how it works"
     waitToSettleTimeoutMs: 400
     retryTapIfNoChange: false
 - assertVisible:

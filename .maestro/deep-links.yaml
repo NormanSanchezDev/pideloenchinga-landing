@@ -3,21 +3,21 @@ name: Bilingual deep links
 ---
 - launchApp
 - openLink: "${BASE_URL}/en/#categories"
-- assertVisible: "We take the stress out of last-minute errands"
+- assertVisible: "Whatever you need.*"
 - openLink: "${BASE_URL}/en/#how-it-works"
 - assertVisible:
     id: experience-title
 - scrollUntilVisible:
     element:
-      text: "Can I get two to go and one for the road?"
+      text: "Place your order."
     direction: DOWN
 - scrollUntilVisible:
     element:
-      text: "Keep tabs on it like a jealous girlfriend."
+      text: "Follow the trip."
     direction: DOWN
 - scrollUntilVisible:
     element:
-      text: "Dig in."
+      text: "Receive it."
     direction: DOWN
 - openLink: "${BASE_URL}/en/#join"
 - assertVisible: "Shops and couriers"
@@ -28,7 +28,7 @@ name: Bilingual deep links
 - tapOn: "Español"
 - assertVisible: "Comercios y repartidores"
 - openLink: "${BASE_URL}/#categories"
-- assertVisible: "Convertimos tu urgencia en un alivio"
+- assertVisible: "Lo que necesites.*"
 - openLink: "${BASE_URL}/#join"
 - assertVisible: "Comercios y repartidores"
 - scrollUntilVisible:
