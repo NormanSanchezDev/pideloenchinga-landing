@@ -2,12 +2,15 @@ import Image from "next/image";
 import { Bike, Mail, MessageCircle, Store } from "lucide-react";
 import { Action } from "@/components/landing/actions";
 import { ContactDialog } from "@/components/landing/contact-dialog";
+import { LegalDialog } from "@/components/landing/legal-dialog";
+import { privacySections, termsSections } from "@/lib/localizable/legal";
 import { HeroTitle } from "@/components/landing/hero-title";
 import { BrowserLocaleRedirect } from "@/components/landing/locale-redirect";
 import { IslandHeader } from "@/components/landing/island-header";
 import { Reveal } from "@/components/landing/reveal";
 import { ThemeToggle } from "@/components/landing/theme-toggle";
 import { ScreenStack } from "@/components/landing/screen-stack";
+import { MapBackdrop } from "@/components/landing/map-backdrop";
 import { SceneCanvas } from "@/components/landing/scene-canvas";
 import { BrandMark, Phone, Product, StepVisual } from "@/components/landing/visuals";
 import { contact } from "@/lib/contact";
@@ -89,6 +92,7 @@ function Hero({ copy }: CopyProps) {
 function Categories({ copy }: CopyProps) {
   return (
     <section id={sections.categories} className="categories band-surface" aria-labelledby="categories-title">
+      <SceneCanvas scene="products" />
       <div className="page-shell section-stack">
         <p className="eyebrow">{copy.categories.eyebrow}</p>
         <Heading id="categories-title" heading={copy.categories.heading} accent={copy.categories.accent} />
@@ -117,6 +121,7 @@ function Categories({ copy }: CopyProps) {
 function StreetCommerce({ copy }: CopyProps) {
   return (
     <section id={sections.streetCommerce} className="band" aria-labelledby="street-title">
+      <SceneCanvas scene="city" />
       <Reveal>
         <div className="page-shell street-grid">
           <div className="section-stack" data-reveal>
@@ -137,6 +142,7 @@ function StreetCommerce({ copy }: CopyProps) {
 function Experience({ copy }: CopyProps) {
   return (
     <section id={sections.howItWorks} className="band band-surface" aria-labelledby="experience-title">
+      <MapBackdrop />
       <div className="page-shell section-stack">
         <p className="eyebrow">{copy.experience.eyebrow}</p>
         <Heading id="experience-title" heading={copy.experience.heading} accent={copy.experience.accent} />
@@ -160,6 +166,7 @@ function Experience({ copy }: CopyProps) {
 function Opportunities({ copy }: CopyProps) {
   return (
     <section id={sections.join} className="band" aria-labelledby="opportunities-title">
+      <SceneCanvas scene="network" />
       <div className="page-shell section-stack">
         <p className="eyebrow">{copy.join.eyebrow}</p>
         <Heading id="opportunities-title" heading={copy.join.heading} accent={copy.join.accent} />
@@ -180,6 +187,7 @@ function Opportunities({ copy }: CopyProps) {
 function FinalCall({ copy }: CopyProps) {
   return (
     <section id={sections.order} className="band final-call" aria-labelledby="final-title">
+      <SceneCanvas scene="speed" />
       <div className="page-shell final-grid">
         <div className="final-copy">
           <Heading id="final-title" heading={copy.final.heading} accent={copy.final.accent} />
@@ -195,8 +203,6 @@ function FinalCall({ copy }: CopyProps) {
 }
 
 function SiteFooter({ copy }: CopyProps) {
-  const navigation = getNavigation(copy.nav);
-
   return (
     <footer className="site-footer">
       <div className="page-shell footer-row">
@@ -205,7 +211,8 @@ function SiteFooter({ copy }: CopyProps) {
           <p className="footer-note">© {new Date().getFullYear()} {copy.footer.note}</p>
         </div>
         <nav className="footer-nav" aria-label={copy.labels.footerNav}>
-          {navigation.map(({ href, label }) => <a key={href} href={href}>{label}</a>)}
+          <LegalDialog title={copy.footer.terms} sections={termsSections} close={copy.join.form.close} />
+          <LegalDialog title={copy.footer.privacy} sections={privacySections} close={copy.join.form.close} />
         </nav>
         <div className="footer-contact">
           <a className="island-button" href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noreferrer" aria-label={`WhatsApp ${contact.phoneLabel}`}>

@@ -49,7 +49,7 @@ export function RouteMapScene({ moving }: { moving: boolean }) {
   const destination = deliveryRoute[deliveryRoute.length - 1];
 
   return (
-    <Map styles={basemapStyles} center={[-99.1664, 19.4162]} zoom={13.6} pitch={55} bearing={-18} interactive={false}>
+    <Map styles={basemapStyles} center={[-98.8033, 19.2045]} zoom={15} pitch={55} bearing={-18} interactive={false}>
       <MapRoute coordinates={deliveryRoute} progress={progress} color="#587362" width={4} opacity={1} interactive={false}>
         <RouteProgress color="#e8773a" width={5} />
         <RouteMarker at="progress">

@@ -13,12 +13,30 @@ import type { LandingMessages } from "@/lib/localizable";
 const autoComplete: Partial<Record<FieldName, string>> = {
   name: "given-name",
   paternal: "family-name",
-  maternal: "additional-name",
+  maternal: "off",
   phone: "tel-national",
   email: "email",
   business: "organization",
   area: "address-level3",
 };
+
+const sendTimeout = 15_000;
+
+/**
+ * Reformats the phone while keeping the caret after the same digit.
+ */
+function formatPhoneInput(input: HTMLInputElement) {
+  const caret = input.selectionStart ?? input.value.length;
+  const atEnd = caret >= input.value.length;
+  const digitsBefore = input.value.slice(0, caret).replace(/\D/g, "").length;
+  input.value = formatPhone(input.value);
+  if (atEnd) return;
+  let position = 0;
+  for (let digits = 0; position < input.value.length && digits < digitsBefore; position += 1) {
+    if (/\d/.test(input.value[position])) digits += 1;
+  }
+  input.setSelectionRange(position, position);
+}
 
 /**
  * Fits a textarea to its text, including browsers without `field-sizing`.
@@ -49,9 +67,7 @@ function Field({ kind, field, form }: { kind: ContactKind; field: FieldName; for
         type="tel"
         inputMode="numeric"
         pattern={phonePattern}
-        onInput={(event) => {
-          event.currentTarget.value = formatPhone(event.currentTarget.value);
-        }}
+        onInput={(event) => formatPhoneInput(event.currentTarget)}
       />
     );
   }
@@ -89,6 +105,7 @@ function ContactForm({ kind, form, onSent }: { kind: ContactKind; form: LandingM
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ kind, values, website }),
+        signal: AbortSignal.timeout(sendTimeout),
       });
       if (response.ok) {
         notifySent(form);

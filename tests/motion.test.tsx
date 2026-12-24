@@ -5,6 +5,7 @@ import { Scene, OrthographicCamera } from "three/webgpu";
 import { Reveal } from "@/components/landing/reveal";
 import { SceneCanvas } from "@/components/landing/scene-canvas";
 import { mountAmbient } from "@/lib/scenes/ambient";
+import { mountBackdrop } from "@/lib/scenes/backdrop";
 import { createShards, mountFox } from "@/lib/scenes/fox";
 import { createStage } from "@/lib/scenes/stage";
 
@@ -114,6 +115,22 @@ describe("GPU scenes", () => {
     expect(host.querySelector("canvas")).toBeTruthy();
     dispose();
     expect(host.querySelector("canvas")).toBeNull();
+  });
+
+  it.each(["products", "city", "network", "speed"] as const)("animates and releases the %s backdrop", async (variant) => {
+    const host = document.createElement("div");
+    const remove = vi.spyOn(window, "removeEventListener");
+    const dispose = await mountBackdrop(host, variant);
+    intersect(0);
+    window.dispatchEvent(new MouseEvent("pointermove", { clientX: 10, clientY: 10 }));
+    const render = gpu.loop.mock.calls[0][0] as (time: number) => void;
+    render(0);
+    render(40);
+    expect(gpu.render).toHaveBeenCalledTimes(2);
+    dispose();
+    expect(remove).toHaveBeenCalledWith("pointermove", expect.any(Function));
+    expect(host.querySelector("canvas")).toBeNull();
+    expect(host.hasAttribute("data-active")).toBe(false);
   });
 
   it("breaks the mascot into colored shards", () => {

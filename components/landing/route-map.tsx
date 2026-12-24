@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { Component, useEffect, useRef, useState, type ReactNode } from "react";
 import { MapPin } from "lucide-react";
 import { useReducedMotion } from "motion/react";
+import { watchOnScreen } from "@/lib/on-screen";
 
 const RouteMapScene = dynamic(
   () => import("./route-map-scene").then((module) => module.RouteMapScene),
@@ -46,12 +47,11 @@ export function RouteMap() {
       setNear(true);
       loader.disconnect();
     }, { rootMargin: "300px" });
-    const watcher = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
     loader.observe(element);
-    watcher.observe(element);
+    const unwatch = watchOnScreen(element, setVisible);
     return () => {
       loader.disconnect();
-      watcher.disconnect();
+      unwatch();
     };
   }, []);
 

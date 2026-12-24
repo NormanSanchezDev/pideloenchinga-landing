@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { ArrowRight, Check, MapPin, MousePointer2, Search } from "lucide-react";
 import { Product } from "@/components/landing/visuals";
+import { watchOnScreen } from "@/lib/on-screen";
 import type { LandingMessages } from "@/lib/localizable";
 
 const tickMs = 120;
@@ -25,16 +26,15 @@ function useDemoTick(element: RefObject<HTMLElement | null>) {
     if (!target || typeof IntersectionObserver === "undefined" || window.matchMedia(reducedMotionQuery).matches) return;
     let timer: number | undefined;
     const update = () => setTick(Math.floor(performance.now() / tickMs) % loopTicks);
-    const observer = new IntersectionObserver(([entry]) => {
+    const unwatch = watchOnScreen(target, (visible) => {
       window.clearInterval(timer);
-      if (!entry?.isIntersecting) return setTick(null);
+      if (!visible) return setTick(null);
       update();
       timer = window.setInterval(update, tickMs);
     });
-    observer.observe(target);
     return () => {
       window.clearInterval(timer);
-      observer.disconnect();
+      unwatch();
     };
   }, [element]);
 

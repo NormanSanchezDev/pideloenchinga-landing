@@ -174,7 +174,9 @@ export const enUS = {
     "alt": "Cacomistle, the PídeloEnChinga mascot"
   },
   "footer": {
-    "note": "PídeloEnChinga"
+    "note": "PídeloEnChinga",
+    "terms": "Terms and conditions",
+    "privacy": "Privacy notice"
   },
   "phone": {
     "label": "Illustration of the PídeloEnChinga app",

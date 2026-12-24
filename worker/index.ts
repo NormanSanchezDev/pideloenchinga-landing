@@ -23,6 +23,8 @@ async function handleContact(request: Request, env: Env) {
   const limited = await env.CONTACT_LIMIT?.limit({ key: request.headers.get("cf-connecting-ip") ?? "unknown" });
   if (limited && !limited.success) return reply(429);
 
+  if (Number(request.headers.get("content-length")) > bodyLimit) return reply(413);
+
   const body = await request.text();
   if (body.length > bodyLimit) return reply(413);
 

@@ -64,6 +64,33 @@ describe("screen stack", () => {
     expect(container.querySelector<HTMLElement>("#one")!.style.getPropertyValue("--stack-top")).toBe("-200px");
   });
 
+  it("marks covered screens and brings them back on focus or hash change", () => {
+    stub(false, window.innerHeight);
+    window.history.replaceState(null, "", "#one");
+    const box = (top: number) => ({ top, bottom: top + window.innerHeight, height: window.innerHeight }) as DOMRect;
+    const rects = vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(function (this: Element) {
+      return box(this.id === "one" ? -window.innerHeight : 0);
+    });
+    const { container } = render(page);
+    const [first, second] = Array.from(container.querySelectorAll("section"));
+    expect(first.hasAttribute("data-covered")).toBe(true);
+    expect(second.hasAttribute("data-covered")).toBe(false);
+    fireEvent.focusIn(first);
+    fireEvent(window, new HashChangeEvent("hashchange"));
+    expect(window.scrollTo).toHaveBeenCalledTimes(2);
+    rects.mockImplementation(() => box(window.innerHeight));
+    fireEvent.scroll(window);
+    expect(first.hasAttribute("data-covered")).toBe(false);
+  });
+
+  it("does not turn the page behind an open dialog", () => {
+    stub(false, window.innerHeight);
+    vi.spyOn(document.documentElement, "scrollHeight", "get").mockReturnValue(window.innerHeight * 3);
+    render(<>{page}<div role="dialog" /></>);
+    fireEvent.wheel(window, { deltaY: 40 });
+    expect(window.scrollTo).not.toHaveBeenCalled();
+  });
+
   it("leaves scrolling alone with reduced motion", () => {
     stub(true, 100);
     render(page);

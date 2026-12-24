@@ -2,6 +2,8 @@ import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { FeatureVideo } from "@/components/landing/feature-video";
 import { IslandHeader } from "@/components/landing/island-header";
+import { MapBackdrop } from "@/components/landing/map-backdrop";
+import { MapBackdropScene } from "@/components/landing/map-backdrop-scene";
 import { RouteMap } from "@/components/landing/route-map";
 import { RouteMapScene } from "@/components/landing/route-map-scene";
 import { ThemeToggle } from "@/components/landing/theme-toggle";
@@ -23,7 +25,7 @@ vi.mock("next/dynamic", () => ({
     void load();
     return function Scene({ moving }: { moving: boolean }) {
       if (state.mapFails) throw new Error("no WebGL");
-      return <div data-testid="scene" data-moving={moving}>{options.loading()}</div>;
+      return <div data-testid="scene" data-moving={moving}>{options.loading?.()}</div>;
     };
   },
 }));
@@ -120,6 +122,30 @@ describe("route map", () => {
     for (const now of [100, 110, 200]) act(() => frames.at(-1)!(now));
     expect(state.progress.at(-1)).toBeGreaterThan(0);
     expect(state.progress.at(-1)).toBeLessThan(0.1);
+    unmount();
+    expect(cancelAnimationFrame).toHaveBeenCalled();
+  });
+});
+
+describe("map backdrop", () => {
+  it("loads near the viewport and moves only while visible", () => {
+    render(<MapBackdrop />);
+    expect(screen.queryByTestId("scene")).toBeNull();
+    intersect(0, false);
+    intersect(0, true);
+    intersect(1, true);
+    expect(screen.getByTestId("scene").dataset.moving).toBe("true");
+    intersect(1, false);
+    expect(screen.getByTestId("scene").dataset.moving).toBe("false");
+  });
+
+  it("advances the courier while moving", () => {
+    const frames: FrameRequestCallback[] = [];
+    vi.stubGlobal("requestAnimationFrame", (frame: FrameRequestCallback) => frames.push(frame));
+    vi.stubGlobal("cancelAnimationFrame", vi.fn());
+    const { unmount } = render(<MapBackdropScene moving />);
+    for (const now of [100, 110, 200]) act(() => frames.at(-1)!(now));
+    expect(state.progress.at(-1)).toBeGreaterThan(0);
     unmount();
     expect(cancelAnimationFrame).toHaveBeenCalled();
   });

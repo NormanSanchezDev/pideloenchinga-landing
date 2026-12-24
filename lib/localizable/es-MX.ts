@@ -172,7 +172,9 @@ export const esMX = {
     "alt": "Cacomixtle, mascota de PídeloEnChinga"
   },
   "footer": {
-    "note": "PídeloEnChinga"
+    "note": "PídeloEnChinga",
+    "terms": "Términos y condiciones",
+    "privacy": "Aviso de privacidad"
   },
   "phone": {
     "label": "Vista ilustrativa de PídeloEnChinga",

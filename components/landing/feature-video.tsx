@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { watchOnScreen } from "@/lib/on-screen";
 
 const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
 
@@ -16,12 +17,10 @@ export function FeatureVideo({ source, poster }: { source: string; poster: strin
     const video = element.current;
     if (!video || window.matchMedia(reducedMotionQuery).matches) return;
     video.muted = true;
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry?.isIntersecting) void video.play().catch(() => {});
+    return watchOnScreen(video, (visible) => {
+      if (visible) void video.play().catch(() => {});
       else video.pause();
     });
-    observer.observe(video);
-    return () => observer.disconnect();
   }, []);
 
   return (
