@@ -3,8 +3,8 @@ import { color, float, fract, hash, instanceIndex, length, mix, screenSize, sin,
 import { createStage } from "./stage";
 
 const particleCount = 140;
-const primary = 0xe8773a;
-const warm = 0xffc48a;
+const primary = 0x3f8f5f;
+const warm = 0xa8d5b0;
 
 function createGlow() {
   const material = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false });

@@ -167,10 +167,11 @@ try {
     errors.push("A landing link is underlined.");
   }
   const chosen = await localePage.locator("html").getAttribute("data-theme") === "light" ? "dark" : "light";
-  await localePage.locator("footer .theme-toggle").click();
+  await localePage.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  await localePage.locator(".site-nav-actions .theme-toggle").click();
   await localePage.reload({ waitUntil: "networkidle" });
   if (await localePage.locator("html").getAttribute("data-theme") !== chosen) {
-    errors.push("The theme selected in the footer was not kept after reloading.");
+    errors.push("The selected theme was not kept after reloading.");
   }
   await localePage.screenshot({ path: `${output}/en-theme.png` });
   await localeContext.close();
@@ -190,6 +191,27 @@ try {
   await motionPage.locator("#home").scrollIntoViewIfNeeded();
   await motionPage.waitForTimeout(1500);
   await motionPage.screenshot({ path: `${output}/es-1440x900-hero.png` });
+  await motionPage.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  await motionPage.waitForTimeout(500);
+  const coveredAtTop =await motionPage.locator("main > section[data-covered]").count();
+  if (coveredAtTop) errors.push(`Screen stack: ${coveredAtTop} section(s) marked covered at the top of the page.`);
+  await motionPage.locator(".desktop-nav a[href='#join']").click();
+  await motionPage.waitForTimeout(1500);
+  const covered = await motionPage.evaluate(() => ({
+    hero: document.querySelector("#home").hasAttribute("data-covered"),
+    join: document.querySelector("#join").hasAttribute("data-covered"),
+    heroVideoPlaying: !document.querySelector("#home video").paused,
+  }));
+  if (!covered.hero || covered.join) errors.push(`Screen stack: wrong covered sections (${JSON.stringify(covered)}).`);
+  if (covered.heroVideoPlaying) errors.push("Screen stack: the hero video keeps playing behind a later screen.");
+  const beforeDialog = await motionPage.evaluate(() => scrollY);
+  await motionPage.locator("#join .opportunity").first().click();
+  await motionPage.mouse.move(20, 450);
+  await motionPage.mouse.wheel(0, 600);
+  await motionPage.waitForTimeout(800);
+  const afterDialog = await motionPage.evaluate(() => scrollY);
+  if (Math.abs(afterDialog - beforeDialog) > 1) errors.push(`Contact dialog: the page scrolls behind it (${beforeDialog} to ${afterDialog}).`);
+  await motionPage.keyboard.press("Escape");
   const motionWidth = await motionPage.evaluate(() => document.documentElement.scrollWidth);
   if (motionWidth > 1440) errors.push(`Motion preference: horizontal overflow (${motionWidth}px).`);
   await motionContext.close();

@@ -1,15 +1,22 @@
 // @vitest-environment jsdom
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { sileo } from "sileo";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ContactDialog } from "@/components/landing/contact-dialog";
 import { contact, parseContactRequest } from "@/lib/contact";
 import { locales } from "@/lib/localizable";
 import worker from "@/worker";
 
+vi.mock("sileo", () => ({ sileo: { success: vi.fn(), error: vi.fn(), warning: vi.fn() } }));
+
 const form = locales["es-MX"].messages.join.form;
 const courier = {
   kind: "courier",
-  values: { name: "Ana", phone: "55 1234 5678", email: "ana@example.com", area: "Roma", vehicle: "Moto", message: "" },
+  values: {
+    name: "Ana", paternal: "López", maternal: "", email: "ana@example.com", phone: "55 1234 5678",
+    postalCode: "56700", state: "México", municipality: "Tlalmanalco", neighborhood: "Magisterial",
+    street: "Juárez", exterior: "12", interior: "", message: "Quiero repartir",
+  },
 };
 
 const post = (body: unknown, headers: Record<string, string> = {}) =>
@@ -21,6 +28,7 @@ const post = (body: unknown, headers: Record<string, string> = {}) =>
 
 afterEach(() => {
   cleanup();
+  vi.clearAllMocks();
   vi.unstubAllGlobals();
 });
 
@@ -29,7 +37,7 @@ describe("contact request", () => {
     expect(parseContactRequest(courier)?.values.name).toBe("Ana");
     expect(parseContactRequest(null)).toBeNull();
     expect(parseContactRequest({ kind: "other", values: {} })).toBeNull();
-    for (const patch of [{ name: " " }, { name: "a\nb" }, { email: "nope" }, { phone: "abc" }, { message: "x".repeat(1001) }]) {
+    for (const patch of [{ name: " " }, { name: "a\nb" }, { paternal: "" }, { email: "nope" }, { email: "a@b.c" }, { phone: "55 1234 567" }, { phone: "55 1234 56789" }, { postalCode: "5670" }, { message: "" }, { message: "x".repeat(1001) }]) {
       expect(parseContactRequest({ kind: "courier", values: { ...courier.values, ...patch } })).toBeNull();
     }
   });
@@ -73,16 +81,54 @@ describe("contact dialog", () => {
     fireEvent.click(screen.getByRole("button", { name: /Open/ }));
   };
 
-  it("asks for every courier field and confirms the delivery", async () => {
-    const fetcher = vi.fn().mockResolvedValue({ ok: true });
+  const type = (field: keyof typeof form.fields, value: string) =>
+    fireEvent.change(screen.getByLabelText(form.fields[field]), { target: { value } });
+  const stubCatalogue = () => {
+    const fetcher = vi.fn(async (url: string) => ({
+      ok: true,
+      json: async () => (url === "/cp/56.json" ? { "56700": ["México", "Tlalmanalco", ["Magisterial"]] } : {}),
+    }));
     vi.stubGlobal("fetch", fetcher);
+    return fetcher;
+  };
+
+  it("fills the address from the postal code and sends the application", async () => {
+    const fetcher = stubCatalogue();
     open("courier");
-    for (const field of ["name", "phone", "email", "area", "vehicle"] as const) {
-      expect((screen.getByLabelText(form.fields[field]) as HTMLInputElement).required).toBe(true);
+    expect(screen.queryByLabelText("Vehículo")).toBeNull();
+    expect((screen.getByLabelText(`${form.fields.maternal} ${form.optional}`) as HTMLInputElement).required).toBe(false);
+    expect((screen.getByLabelText(form.fields.message) as HTMLTextAreaElement).required).toBe(true);
+    const phone = screen.getByLabelText(form.fields.phone) as HTMLInputElement;
+    fireEvent.input(phone, { target: { value: "+52 56 6151 8473" } });
+    expect(phone.value).toBe("56 6151 8473");
+    fireEvent.input(phone, { target: { value: "56615184739999999" } });
+    expect(phone.value).toBe("56 6151 8473");
+    type("postalCode", "56700abc");
+    expect(((await screen.findByLabelText(form.fields.state)) as HTMLInputElement).value).toBe("México");
+    expect((screen.getByLabelText(form.fields.municipality) as HTMLInputElement).value).toBe("Tlalmanalco");
+    expect(screen.queryByLabelText(form.fields.street)).toBeNull();
+    for (const field of ["state", "municipality"] as const) {
+      expect(screen.getByLabelText(form.fields[field]).hasAttribute("inert")).toBe(true);
     }
+    expect(phone.placeholder).toBe(form.placeholders.phone);
+    type("neighborhood", "Magisterial");
+    expect(screen.getByLabelText(form.fields.street)).toBeTruthy();
     fireEvent.submit(screen.getByRole("button", { name: form.submit }).closest("form")!);
-    expect((await screen.findByRole("status")).textContent).toBe(form.sent);
+    await vi.waitFor(() => expect(sileo.success).toHaveBeenCalledWith({ title: form.sentTitle, description: form.sent }));
+    expect(screen.queryByRole("dialog")).toBeNull();
     expect(fetcher).toHaveBeenCalledWith(contact.endpoint, expect.objectContaining({ method: "POST" }));
+  });
+
+  it("lets the address be typed when the code or the neighborhood is not listed", async () => {
+    stubCatalogue();
+    open("courier");
+    type("postalCode", "56700");
+    await screen.findByLabelText(form.fields.state);
+    type("neighborhood", "__other");
+    expect(screen.getByLabelText(form.fields.neighborhood).tagName).toBe("INPUT");
+    type("postalCode", "99999");
+    await vi.waitFor(() => expect(sileo.warning).toHaveBeenCalledWith({ title: form.notFoundTitle, description: form.notFound }));
+    expect((screen.getByLabelText(form.fields.state) as HTMLInputElement).readOnly).toBe(false);
   });
 
   it("offers email and WhatsApp when sending fails", async () => {
@@ -90,7 +136,9 @@ describe("contact dialog", () => {
     open("merchant");
     fireEvent.change(screen.getByLabelText(form.fields.business), { target: { value: "Tienda" } });
     fireEvent.submit(screen.getByRole("button", { name: form.submit }).closest("form")!);
-    const alert = await screen.findByRole("alert");
+    await vi.waitFor(() => expect(sileo.error).toHaveBeenCalled());
+    expect(screen.getByRole("dialog")).toBeTruthy();
+    const { container: alert } = render(<>{vi.mocked(sileo.error).mock.calls[0][0].description}</>);
     const links = [...alert.querySelectorAll("a")].map((link) => link.href);
     expect(links[0]).toContain(`mailto:${contact.email}`);
     expect(links[1]).toContain(`wa.me/${contact.whatsapp}`);

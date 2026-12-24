@@ -1,4 +1,5 @@
 import * as THREE from "three/webgpu";
+import { watchOnScreen } from "../on-screen";
 
 export type Stage = {
   /** Starts the render loop, which only runs while the host is on screen. */
@@ -20,7 +21,7 @@ export async function createStage(host: HTMLElement, scene: THREE.Scene, camera:
   resize();
   const resizeObserver = new ResizeObserver(resize);
   resizeObserver.observe(host);
-  let visibility: IntersectionObserver | undefined;
+  let unwatch: (() => void) | undefined;
 
   return {
     start(frame) {
@@ -32,14 +33,13 @@ export async function createStage(host: HTMLElement, scene: THREE.Scene, camera:
         frame?.(elapsed);
         renderer.render(scene, camera);
       };
-      visibility = new IntersectionObserver(([entry]) => {
+      unwatch = watchOnScreen(host, (visible) => {
         previous = undefined;
-        void renderer.setAnimationLoop(entry.isIntersecting ? render : null);
+        void renderer.setAnimationLoop(visible ? render : null);
       });
-      visibility.observe(host);
     },
     dispose() {
-      visibility?.disconnect();
+      unwatch?.();
       resizeObserver.disconnect();
       void renderer.setAnimationLoop(null);
       renderer.domElement.remove();

@@ -1,0 +1,1 @@
+Postal code data: GeoNames (https://www.geonames.org/), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Regrouped by postal code prefix.
