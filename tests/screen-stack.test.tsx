@@ -58,6 +58,23 @@ describe("screen stack", () => {
     expect(window.scrollTo).toHaveBeenCalledTimes(1);
   });
 
+  it("turns again on a new swipe while the previous momentum is still arriving", () => {
+    stub(false, window.innerHeight);
+    const clock = vi.spyOn(performance, "now");
+    vi.spyOn(document.documentElement, "scrollHeight", "get").mockReturnValue(window.innerHeight * 3);
+    render(page);
+    const swipe = (time: number, deltaY: number) => {
+      clock.mockReturnValue(time);
+      fireEvent.wheel(window, { deltaY });
+    };
+    swipe(1000, 60);
+    for (let step = 1; step <= 60; step += 1) swipe(1000 + step * 16, Math.max(2, 60 - step));
+    expect(window.scrollTo).toHaveBeenCalledTimes(1);
+    swipe(1976, 6);
+    swipe(1992, 30);
+    expect(window.scrollTo).toHaveBeenCalledTimes(2);
+  });
+
   it("lets tall screens scroll through before they stick", () => {
     stub(false, window.innerHeight + 200);
     const { container } = render(page);

@@ -16,6 +16,19 @@ versión, así que las entradas se agrupan por fecha.
 
 ### Cambiado
 
+- Los títulos de sección son más grandes y usan la misma fuente en todos los tamaños.
+- Todas las secciones comparten ancho y márgenes, con un espaciado interno más compacto.
+- El hero cabe en pantallas de teléfono; en pantallas bajas oculta detalles de la tarjeta.
+- El pie de página ya no queda tapado por el zorro en el cierre.
+- El mapa de «Cómo funciona» es más tenue y los títulos se leen mejor sobre los fondos.
+- Al navegar por el menú ya no se dibuja un contorno alrededor de la sección.
+- Un segundo gesto de scroll ya cambia de pantalla aunque siga llegando la inercia del anterior.
+- En escritorio, el hero deja más margen lateral y muestra más grandes el teléfono y los productos.
+- El contenido de la tarjeta del teléfono está centrado y con más espacio.
+- La barra superior es más grande, está más separada del borde y no tiene fondo; el fondo del hero
+  llega hasta arriba.
+- Las tarjetas de categorías y sus imágenes son más grandes, y el fondo 3D de esa sección se ve
+  desenfocado.
 - El banner del README usa la marca actual: zorro, logotipo y paleta de la landing.
 - El pie de página muestra «Términos y condiciones» y «Aviso de privacidad», cada uno en un diálogo
   con el texto legal completo (versión 1.0.0), en lugar de los enlaces a secciones.
