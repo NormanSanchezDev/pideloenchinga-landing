@@ -25,7 +25,7 @@ export const enUS = {
     "join": "Join the team"
   },
   "hero": {
-    "eyebrow": "Street Commerce",
+    "eyebrow": "From Tlalmanalco de Velázquez to the world",
     "heading": "Craving it?",
     "accent": "PídeloEnChinga.",
     "description": "From that craving to the thing you are missing. Everything you need from your neighborhood, straight to your door."
@@ -63,7 +63,7 @@ export const enUS = {
     }
   },
   "street": {
-    "eyebrow": "Street Commerce",
+    "eyebrow": "From Tlalmanalco de Velázquez to the world",
     "heading": "Your neighborhood has it all.",
     "accent": "We bring it closer.",
     "description": "The corner shop, the restaurant, and the hardware store have a lot to offer. With PídeloEnChinga, shops in your community get their products to their neighbors with help from local couriers.",
@@ -97,17 +97,40 @@ export const enUS = {
     "eyebrow": "Shops and couriers",
     "heading": "There’s work",
     "accent": "for everyone.",
+    "form": {
+      "close": "Close",
+      "choose": "Pick one",
+      "submit": "Send request",
+      "sending": "Sending…",
+      "sent": "Got it! We will contact you soon.",
+      "failed": "We could not send your request. Send it by email or WhatsApp:",
+      "privacy": "We will only use this data to contact you about your request.",
+      "fields": {
+        "business": "Business name",
+        "category": "Type of business",
+        "name": "Your name",
+        "phone": "Phone or WhatsApp",
+        "email": "Email",
+        "area": "Neighborhood or area",
+        "vehicle": "Vehicle",
+        "message": "Message (optional)"
+      },
+      "vehicles": {
+        "motorcycle": "Motorcycle",
+        "bicycle": "Bicycle",
+        "car": "Car",
+        "walking": "On foot"
+      }
+    },
     "opportunities": {
       "merchant": {
         "title": "Own a business?",
         "description": "Reach more people in your community.",
-        "alt": "A shopkeeper preparing a bag of products at the counter",
         "action": "Add my business"
       },
       "courier": {
         "title": "Want to deliver?",
         "description": "Join the PídeloEnChinga courier network.",
-        "alt": "A courier wearing a helmet beside a motorcycle and delivery box",
         "action": "I want to deliver"
       }
     }
@@ -118,11 +141,14 @@ export const enUS = {
     "alt": "Cacomistle, the PídeloEnChinga mascot"
   },
   "footer": {
+      "tagline": "Your neighborhood, straight to your door.",
+      "explore": "Explore",
+      "join": "Work with us",
+      "backToTop": "Back to top",
     "note": "PídeloEnChinga · Local delivery in Mexico"
   },
   "phone": {
     "label": "Illustration of the PídeloEnChinga app",
-    "caption": "Illustrative view",
     "browse": {
       "location": "Delivery near you",
       "heading": "What are you craving today?",
@@ -131,20 +157,17 @@ export const enUS = {
       "feature": "From the block to your door."
     },
     "order": {
-      "location": "Your order",
-      "heading": "All set.",
+      "sampleAddress": "45 Juárez Ave, Downtown",
+      "confirmed": "Order confirmed!",
       "burger": "Burger",
       "drink": "Cold drink",
       "address": "Delivery address",
       "confirm": "Confirm order"
     },
     "tracking": {
-      "location": "Track your order",
-      "heading": "On the way.",
       "destination": "Heading to your door"
     },
     "delivered": {
-      "location": "Order status",
       "heading": "It’s here.",
       "description": "Your order was delivered."
     }

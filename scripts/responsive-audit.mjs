@@ -70,7 +70,7 @@ try {
       const columns = grid ? getComputedStyle(grid).gridTemplateColumns.split(" ").length : 0;
       const phone = document.querySelector(".hero-phone .phone");
       const brand = rect(".site-home");
-      const order = rect("#header-order");
+      const order = rect(".site-nav-actions .theme-toggle");
       const menu = rect("#mobile-menu-toggle");
       return {
         viewport: innerWidth,
@@ -85,6 +85,16 @@ try {
           return left < -1 || right > innerWidth + 1;
         }).length,
         phoneRatio: phone ? phone.offsetWidth / phone.offsetHeight : null,
+        screenHeight: innerHeight - document.querySelector(".site-header").offsetHeight,
+        cards: (() => {
+          const section = document.querySelector("#categories");
+          const top = section.getBoundingClientRect().top;
+          const items = [...section.querySelectorAll(".category-card")];
+          return {
+            bottom: Math.max(...items.map((card) => card.getBoundingClientRect().bottom - top)),
+            clipped: items.filter((card) => card.scrollHeight > card.clientHeight + 1 || card.scrollWidth > card.clientWidth + 1).length,
+          };
+        })(),
         navOverlap: Boolean(brand && order && menu && (order.width ? brand.right > order.x || order.right > menu.x : brand.right > menu.x)),
         overflowing: [...document.body.querySelectorAll("*")].flatMap((element) => {
           const { right, width: elementWidth } = element.getBoundingClientRect();
@@ -108,6 +118,10 @@ try {
     if (!metrics.phoneRatio || metrics.phoneRatio < 0.4 || metrics.phoneRatio > 0.75) {
       errors.push(`${label}: phone proportion drift (${metrics.phoneRatio}).`);
     }
+
+    if (metrics.hero.height < metrics.screenHeight - 1) errors.push(`${label}: hero is shorter than the screen (${Math.round(metrics.hero.height)}px).`);
+    if (height >= 568 && metrics.cards.bottom > metrics.screenHeight + 1) errors.push(`${label}: category cards do not fit on one screen (${Math.round(metrics.cards.bottom)}px).`);
+    if (metrics.cards.clipped) errors.push(`${label}: ${metrics.cards.clipped} category card(s) clip their content.`);
 
     const suffix = `${width}x${height}`;
     await page.screenshot({ path: `${output}/es-${suffix}.png` });

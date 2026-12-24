@@ -4,14 +4,14 @@ import { LandingPage } from "@/components/landing/page-content";
 import { BrowserLocaleRedirect } from "@/components/landing/locale-redirect";
 import { ThemeToggle } from "@/components/landing/theme-toggle";
 import { Action } from "@/components/landing/actions";
-import { PhoneScreen, Product } from "@/components/landing/visuals";
+import { Phone, Product, StepVisual } from "@/components/landing/visuals";
 import { landingMetadata } from "@/app/document";
 import SpanishLayout from "@/app/(es)/layout";
 import SpanishPage from "@/app/(es)/page";
 import EnglishLayout from "@/app/(en)/layout";
 import EnglishPage from "@/app/(en)/en/page";
 import { alternateLocale, localeHref, locales } from "@/lib/localizable";
-import { destinations, steps } from "@/lib/landing-content";
+import { steps } from "@/lib/landing-content";
 
 vi.mock("next/font/google", () => {
   const font = () => ({ variable: "test-font" });
@@ -38,8 +38,6 @@ afterEach(() => {
   vi.unstubAllGlobals();
   window.localStorage.clear();
   window.history.replaceState(null, "", "/");
-  delete destinations.merchant;
-  delete destinations.courier;
 });
 
 describe("localized landing", () => {
@@ -50,16 +48,16 @@ describe("localized landing", () => {
     const title = screen.getByRole("heading", { level: 1 });
     expect(title.getAttribute("aria-label")).toBe(`${messages.hero.heading} ${messages.hero.accent}`);
     expect(title.textContent).toContain(messages.hero.accent);
-    expect(screen.getAllByRole("link", { name: messages.labels.order })).toHaveLength(3);
+    expect(screen.getAllByRole("link", { name: messages.labels.order })).toHaveLength(2);
     expect(screen.getByAltText(messages.street.alt)).toBeTruthy();
     const home = screen.getByRole("link", { name: messages.labels.home });
-    expect(Array.from(home.querySelectorAll("img"), (image) => image.getAttribute("src"))).toEqual(["/brand/isotype.svg", "/brand/wordmark.svg"]);
+    expect(Array.from(home.querySelectorAll("img"), (image) => image.getAttribute("src"))).toEqual(["/brand/face-dark.png", "/brand/face-light.png", "/brand/wordmark.svg"]);
     expect(screen.getByAltText(messages.final.alt).getAttribute("src")).toBe("/brand/fox.svg");
     for (const area of ["header", "footer"]) {
       expect(container.querySelector(`${area} .theme-toggle`)).toBeTruthy();
     }
     expect(container.querySelectorAll("main section")).toHaveLength(6);
-    expect(container.querySelectorAll(".story-step .phone")).toHaveLength(steps.length);
+    expect(container.querySelectorAll(".story-step .step-visual")).toHaveLength(steps.length);
     expect(landingMetadata(locale).alternates).toMatchObject({
       canonical: path,
       languages: { "es-MX": "/", "en-US": "/en/", "x-default": "/" },
@@ -103,12 +101,6 @@ describe("localized landing", () => {
     fireEvent.click(await screen.findByRole("button", { name: "dark" }));
     expect(document.documentElement.dataset.theme).toBe("dark");
   });
-
-  it("renders configured opportunity actions in the current language", () => {
-    destinations.merchant = "https://example.com/business";
-    render(<LandingPage locale="en-US" />);
-    expect(screen.getByRole("link", { name: "Add my business" }).getAttribute("href")).toBe(destinations.merchant);
-  });
 });
 
 describe("landing components", () => {
@@ -130,7 +122,8 @@ describe("landing components", () => {
       <Product name="pizza" eager />
       <Product name="bebida" priority />
       <Product name="pizza" />
-      {steps.map((step) => <PhoneScreen key={step} copy={copy} screen={step} />)}
+      <Phone copy={copy} />
+      {steps.map((step) => <StepVisual key={step} copy={copy} step={step} />)}
     </>);
     expect(screen.getByRole("link").querySelector("svg")).toBeNull();
     expect(container.querySelector("source")?.getAttribute("srcset")).toBe("/landing/pizza-sm.webp");

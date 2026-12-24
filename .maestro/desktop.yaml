@@ -36,10 +36,7 @@ name: Landing desktop
     id: site-home
     waitToSettleTimeoutMs: 400
     retryTapIfNoChange: false
-- tapOn:
-    id: header-order
-    waitToSettleTimeoutMs: 400
-    retryTapIfNoChange: false
+- openLink: "${BASE_URL}/#how-it-works"
 - assertVisible:
     id: experience-title
 - openLink: "${BASE_URL}/#order"
