@@ -94,7 +94,7 @@ export function ScreenStack() {
 
     const follow = () => {
       const target = screenFor(window.location.hash);
-      if (target) scrollToScreen(target, "smooth");
+      if (target) scrollToScreen(target, "instant");
     };
 
     const reveal = (event: FocusEvent) => {
