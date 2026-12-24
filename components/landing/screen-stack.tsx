@@ -108,6 +108,7 @@ export function ScreenStack() {
       sizes.observe(screen);
     }
     measure();
+    follow();
     window.addEventListener("resize", measure);
     window.addEventListener("scroll", cover, { passive: true });
     window.addEventListener("wheel", turn, { passive: false });
