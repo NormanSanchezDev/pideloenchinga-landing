@@ -1,10 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { Menu, X } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Dialog } from "radix-ui";
+import { BrandFace } from "@/components/landing/brand-face";
 
 const collapseAt = 96;
 const expandAt = 32;
@@ -91,7 +91,7 @@ function MenuDialog({ open, onOpenChange, returnFocus, links, homeHref, homeLabe
                 <Dialog.Title className="sr-only">{menuLabel}</Dialog.Title>
                 <div className="menu-dialog-head">
                   <a id="menu-home" href={homeHref} className="site-home" aria-label={homeLabel}>
-                    <Image src="/brand/isotype.svg" alt="" width={44} height={44} />
+                    <BrandFace />
                   </a>
                   <Dialog.Close className="island-button" aria-label={menuLabel}>
                     <X className="size-5" aria-hidden="true" />
@@ -154,9 +154,10 @@ export function IslandHeader({ brand, bar, links, homeHref, homeLabel, menuLabel
     setOpen(true);
   };
 
-  const foldedBar = reduceMotion ? { opacity: 0 } : { opacity: 0, rotateX: 90, y: -24, scaleX: 0.2 };
+  const foldedBar = reduceMotion ? { opacity: 0 } : { opacity: 0, clipPath: "inset(0% 46% 0% 46% round 999px)" };
   const foldedIsland = reduceMotion ? { opacity: 0 } : { opacity: 0, rotateX: -100, y: -32, scale: 0.4 };
-  const unfolded = { opacity: 1, rotateX: 0, y: 0, scale: 1, scaleX: 1 };
+  const unfolded = { opacity: 1, rotateX: 0, y: 0, scale: 1 };
+  const openBar = reduceMotion ? { opacity: 1 } : { opacity: 1, clipPath: "inset(0% 0% 0% 0% round 999px)" };
 
   return (
     <header className="site-header" data-collapsed={collapsed}>
@@ -165,11 +166,10 @@ export function IslandHeader({ brand, bar, links, homeHref, homeLabel, menuLabel
         className="site-bar"
         inert={collapsed}
         initial={false}
-        animate={collapsed ? foldedBar : unfolded}
+        animate={collapsed ? foldedBar : openBar}
         transition={spring}
-        style={{ transformPerspective: 900 }}
       >
-        <div className="page-shell site-nav">
+        <div className="site-nav">
           {brand}
           {bar}
           <button
@@ -206,7 +206,7 @@ export function IslandHeader({ brand, bar, links, homeHref, homeLabel, menuLabel
           pin();
         }}
       >
-        <Image src="/brand/isotype.svg" alt="" width={44} height={44} />
+        <BrandFace className="brand-face-island" />
       </motion.button>
       <MenuDialog
         open={open}

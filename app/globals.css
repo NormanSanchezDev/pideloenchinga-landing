@@ -94,7 +94,8 @@
   --radius-panel: 1.5rem;
   --radius-pill: 62.4375rem;
   --tap-target: 2.75rem;
-  --nav-height: 4.5rem;
+  --nav-height: 5.25rem;
+  --screen-height: calc(100svh - var(--nav-height));
   --content-width: 75rem;
   --gutter: clamp(1.25rem, 4vw, 3rem);
   --section-space: clamp(3.5rem, 7vw, 6rem);

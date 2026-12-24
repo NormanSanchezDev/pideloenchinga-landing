@@ -23,7 +23,7 @@ export const esMX = {
     "join": "Únete al equipo"
   },
   "hero": {
-    "eyebrow": "Street Commerce",
+    "eyebrow": "Desde Tlalmanalco de Velázquez, para el mundo",
     "heading": "¿Se te antojó?",
     "accent": "PídeloEnChinga.",
     "description": "Desde ese antojo hasta lo que te hace falta. Todo lo que necesitas de tu barrio, directo a tu puerta."
@@ -61,7 +61,7 @@ export const esMX = {
     }
   },
   "street": {
-    "eyebrow": "Street Commerce",
+    "eyebrow": "Desde Tlalmanalco de Velázquez, para el mundo",
     "heading": "Tu barrio tiene de todo.",
     "accent": "Nosotros te lo acercamos.",
     "description": "La tiendita, el restaurante y la ferretería de la esquina tienen mucho que ofrecer. Con PídeloEnChinga, los comercios de tu comunidad acercan sus productos a sus vecinos con ayuda de repartidores locales.",
@@ -95,17 +95,40 @@ export const esMX = {
     "eyebrow": "Comercios y repartidores",
     "heading": "Aquí hay chamba",
     "accent": "para todos.",
+    "form": {
+      "close": "Cerrar",
+      "choose": "Elige una opción",
+      "submit": "Enviar solicitud",
+      "sending": "Enviando…",
+      "sent": "¡Recibido! Te contactaremos pronto.",
+      "failed": "No pudimos enviar tu solicitud. Mándala por correo o WhatsApp:",
+      "privacy": "Usaremos estos datos solo para contactarte sobre tu solicitud.",
+      "fields": {
+        "business": "Nombre del negocio",
+        "category": "Giro del negocio",
+        "name": "Tu nombre",
+        "phone": "Teléfono o WhatsApp",
+        "email": "Correo",
+        "area": "Colonia o zona",
+        "vehicle": "Vehículo",
+        "message": "Mensaje (opcional)"
+      },
+      "vehicles": {
+        "motorcycle": "Moto",
+        "bicycle": "Bicicleta",
+        "car": "Auto",
+        "walking": "A pie"
+      }
+    },
     "opportunities": {
       "merchant": {
         "title": "¿Tienes un negocio?",
         "description": "Acerca tus productos a más personas de tu comunidad.",
-        "alt": "Comerciante preparando una bolsa de productos en su mostrador",
         "action": "Sumar mi negocio"
       },
       "courier": {
         "title": "¿Quieres repartir?",
         "description": "Forma parte de la red de repartidores de PídeloEnChinga.",
-        "alt": "Repartidor con casco junto a su motocicleta y caja de entregas",
         "action": "Quiero repartir"
       }
     }
@@ -116,11 +139,14 @@ export const esMX = {
     "alt": "Cacomixtle, mascota de PídeloEnChinga"
   },
   "footer": {
+      "tagline": "Lo de tu barrio, directo a tu puerta.",
+      "explore": "Explora",
+      "join": "Trabaja con nosotros",
+      "backToTop": "Volver arriba",
     "note": "PídeloEnChinga · Entregas locales en México"
   },
   "phone": {
     "label": "Vista ilustrativa de PídeloEnChinga",
-    "caption": "Vista ilustrativa",
     "browse": {
       "location": "Entregas cerca de ti",
       "heading": "¿Qué se te antoja hoy?",
@@ -129,20 +155,17 @@ export const esMX = {
       "feature": "Del barrio a tu puerta."
     },
     "order": {
-      "location": "Tu pedido",
-      "heading": "Todo listo.",
+      "sampleAddress": "Av. Juárez 45, Centro",
+      "confirmed": "¡Pedido confirmado!",
       "burger": "Hamburguesa",
       "drink": "Bebida fría",
       "address": "Dirección de entrega",
       "confirm": "Confirmar pedido"
     },
     "tracking": {
-      "location": "Sigue tu pedido",
-      "heading": "Va en camino.",
       "destination": "Rumbo a tu puerta"
     },
     "delivered": {
-      "location": "Estado del pedido",
       "heading": "Ya llegó.",
       "description": "Tu pedido fue entregado."
     }

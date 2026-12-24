@@ -2,8 +2,6 @@ import type { LandingMessages } from "./localizable/es-MX";
 
 type SiteDestinations = {
   order?: string;
-  merchant?: string;
-  courier?: string;
 };
 
 export const siteUrl = "https://pideloenchinga.com";

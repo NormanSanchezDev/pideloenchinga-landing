@@ -13,7 +13,9 @@ const gpu = vi.hoisted(() => ({
   render: vi.fn(),
   loop: vi.fn(),
   dispose: vi.fn(),
-  from: vi.fn(),
+  set: vi.fn(),
+  to: vi.fn(),
+  batch: vi.fn(),
   motion: true,
 }));
 
@@ -37,14 +39,15 @@ vi.mock("@gsap/react", async () => {
 vi.mock("gsap", () => ({
   default: {
     registerPlugin: vi.fn(),
-    from: gpu.from,
+    set: gpu.set,
+    to: gpu.to,
     matchMedia: () => ({
       add: (_query: string, run: () => void) => { if (gpu.motion) run(); },
       revert: vi.fn(),
     }),
   },
 }));
-vi.mock("gsap/ScrollTrigger", () => ({ ScrollTrigger: {} }));
+vi.mock("gsap/ScrollTrigger", () => ({ ScrollTrigger: { batch: gpu.batch } }));
 
 const fox = readFileSync("public/brand/fox.svg", "utf8");
 type Intersect = (entries: Array<{ isIntersecting: boolean }>) => void;
@@ -63,7 +66,9 @@ beforeEach(() => {
   gpu.render.mockReset();
   gpu.loop.mockReset();
   gpu.dispose.mockReset();
-  gpu.from.mockReset();
+  gpu.set.mockReset();
+  gpu.to.mockReset();
+  gpu.batch.mockReset();
   vi.stubGlobal("matchMedia", () => media);
   vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: true, text: async () => fox }));
   vi.stubGlobal("ResizeObserver", class {
@@ -181,17 +186,20 @@ describe("scene loader", () => {
 });
 
 describe("reveal", () => {
-  it("animates only groups that start below the viewport", () => {
+  it("animates only elements that start below the viewport", () => {
     const rect = vi.spyOn(Element.prototype, "getBoundingClientRect").mockReturnValue(new DOMRect(0, 0, 10, 10));
     render(<Reveal><p data-reveal>Visible</p></Reveal>);
-    expect(gpu.from).not.toHaveBeenCalled();
+    expect(gpu.batch).not.toHaveBeenCalled();
     cleanup();
     rect.mockReturnValue(new DOMRect(0, 5000, 10, 10));
     render(<Reveal><p data-reveal>Below</p></Reveal>);
-    expect(gpu.from).toHaveBeenCalledOnce();
+    expect(gpu.set).toHaveBeenCalledOnce();
+    const [elements, options] = gpu.batch.mock.calls[0];
+    options.onEnter(elements);
+    expect(gpu.to).toHaveBeenCalledWith(elements, expect.objectContaining({ opacity: 1, y: 0 }));
     cleanup();
     gpu.motion = false;
     render(<Reveal><p data-reveal>Still</p></Reveal>);
-    expect(gpu.from).toHaveBeenCalledOnce();
+    expect(gpu.batch).toHaveBeenCalledOnce();
   });
 });
