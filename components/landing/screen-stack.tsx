@@ -6,7 +6,6 @@ const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
 /** Time a page turn takes, and the silence that ends a trackpad's momentum. */
 const turnMs = 700;
 const quietMs = 180;
-const clamp = (value: number) => Math.min(1, Math.max(0, value));
 
 /**
  * Turns the landing sections into full screens that slide over each other.
@@ -22,19 +21,6 @@ export function ScreenStack() {
     const root = document.documentElement;
     const screens = Array.from(document.querySelectorAll<HTMLElement>("main > section"));
     if (typeof ResizeObserver === "undefined" || window.matchMedia(reducedMotionQuery).matches || !screens.length) return;
-    let frame = 0;
-
-    const cover = () => {
-      frame = 0;
-      screens.forEach((screen, index) => {
-        const next = screens[index + 1];
-        const covered = next ? clamp(1 - next.getBoundingClientRect().top / window.innerHeight) : 0;
-        screen.style.setProperty("--covered", covered.toFixed(3));
-      });
-    };
-    const schedule = () => {
-      frame ||= window.requestAnimationFrame(cover);
-    };
     const measure = () => {
       let fits = true;
       for (const screen of screens) {
@@ -43,7 +29,6 @@ export function ScreenStack() {
         screen.style.setProperty("--stack-top", `${Math.min(0, -overflow)}px`);
       }
       root.dataset.stack = fits ? "mandatory" : "proximity";
-      schedule();
     };
 
     let turnedAt = -turnMs;
@@ -88,14 +73,11 @@ export function ScreenStack() {
     }
     measure();
     window.addEventListener("resize", measure);
-    window.addEventListener("scroll", schedule, { passive: true });
     document.addEventListener("click", jump);
     window.addEventListener("wheel", turn, { passive: false });
     return () => {
-      window.cancelAnimationFrame(frame);
       sizes.disconnect();
       window.removeEventListener("resize", measure);
-      window.removeEventListener("scroll", schedule);
       document.removeEventListener("click", jump);
       window.removeEventListener("wheel", turn);
       delete root.dataset.stack;

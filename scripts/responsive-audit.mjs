@@ -167,10 +167,11 @@ try {
     errors.push("A landing link is underlined.");
   }
   const chosen = await localePage.locator("html").getAttribute("data-theme") === "light" ? "dark" : "light";
-  await localePage.locator("footer .theme-toggle").click();
+  await localePage.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  await localePage.locator(".site-nav-actions .theme-toggle").click();
   await localePage.reload({ waitUntil: "networkidle" });
   if (await localePage.locator("html").getAttribute("data-theme") !== chosen) {
-    errors.push("The theme selected in the footer was not kept after reloading.");
+    errors.push("The selected theme was not kept after reloading.");
   }
   await localePage.screenshot({ path: `${output}/en-theme.png` });
   await localeContext.close();

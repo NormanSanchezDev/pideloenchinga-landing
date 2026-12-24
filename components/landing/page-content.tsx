@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowUp, Bike, Mail, MessageCircle, Store } from "lucide-react";
+import { Bike, Mail, MessageCircle, Store } from "lucide-react";
 import { Action } from "@/components/landing/actions";
 import { ContactDialog } from "@/components/landing/contact-dialog";
 import { HeroTitle } from "@/components/landing/hero-title";
@@ -196,43 +196,25 @@ function FinalCall({ copy }: CopyProps) {
 
 function SiteFooter({ copy }: CopyProps) {
   const navigation = getNavigation(copy.nav);
-  const { footer, join } = copy;
 
   return (
     <footer className="site-footer">
-      <div className="page-shell footer-grid">
-        <div className="footer-brand">
+      <div className="page-shell footer-row">
+        <div className="footer-sign">
           <BrandMark />
-          <p>{footer.tagline}</p>
-          <div className="footer-contact">
-            <a href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noreferrer">
-              <MessageCircle aria-hidden="true" /> {contact.phoneLabel}
-            </a>
-            <a href={`mailto:${contact.email}`}>
-              <Mail aria-hidden="true" /> {contact.email}
-            </a>
-          </div>
+          <p className="footer-note">© {new Date().getFullYear()} {copy.footer.note}</p>
         </div>
-        <nav className="footer-column" aria-label={copy.labels.footerNav}>
-          <p className="footer-heading">{footer.explore}</p>
+        <nav className="footer-nav" aria-label={copy.labels.footerNav}>
           {navigation.map(({ href, label }) => <a key={href} href={href}>{label}</a>)}
         </nav>
-        <div className="footer-column">
-          <p className="footer-heading">{footer.join}</p>
-          {opportunities.map(({ id }) => <a key={id} href={`#${sections.join}`}>{join.opportunities[id].action}</a>)}
-        </div>
-      </div>
-      <div className="page-shell footer-bottom">
-        <p>© {new Date().getFullYear()} {footer.note}</p>
-        <div className="footer-actions">
-          <ThemeToggle lightLabel={copy.labels.lightMode} darkLabel={copy.labels.darkMode} />
-          <a className="island-button" href={`#${sections.home}`} aria-label={footer.backToTop}>
-            <ArrowUp className="size-5" aria-hidden="true" />
+        <div className="footer-contact">
+          <a className="island-button" href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noreferrer" aria-label={`WhatsApp ${contact.phoneLabel}`}>
+            <MessageCircle className="size-5" aria-hidden="true" />
+          </a>
+          <a className="island-button" href={`mailto:${contact.email}`} aria-label={contact.email}>
+            <Mail className="size-5" aria-hidden="true" />
           </a>
         </div>
-      </div>
-      <div className="footer-wordmark" aria-hidden="true">
-        <Image src="/brand/wordmark.svg" alt="" width={164} height={22} />
       </div>
     </footer>
   );

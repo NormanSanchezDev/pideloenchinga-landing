@@ -53,7 +53,7 @@ describe("localized landing", () => {
     const home = screen.getByRole("link", { name: messages.labels.home });
     expect(Array.from(home.querySelectorAll("img"), (image) => image.getAttribute("src"))).toEqual(["/brand/face-dark.png", "/brand/face-light.png", "/brand/wordmark.svg"]);
     expect(screen.getByAltText(messages.final.alt).getAttribute("src")).toBe("/brand/fox.svg");
-    for (const area of ["header", "footer"]) {
+    for (const area of ["header"]) {
       expect(container.querySelector(`${area} .theme-toggle`)).toBeTruthy();
     }
     expect(container.querySelectorAll("main section")).toHaveLength(6);

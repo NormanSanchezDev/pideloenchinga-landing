@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { act, cleanup, fireEvent, render } from "@testing-library/react";
+import { cleanup, fireEvent, render } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ScreenStack } from "@/components/landing/screen-stack";
 
@@ -15,7 +15,6 @@ function stub(reducedMotion: boolean, height: number) {
     observe() {}
     disconnect() {}
   });
-  vi.stubGlobal("requestAnimationFrame", (run: () => void) => { run(); return 0; });
   vi.stubGlobal("scrollTo", vi.fn());
   vi.spyOn(HTMLElement.prototype, "offsetHeight", "get").mockReturnValue(height);
 }
@@ -36,8 +35,6 @@ describe("screen stack", () => {
     stub(false, window.innerHeight);
     const { container, unmount } = render(page);
     expect(document.documentElement.dataset.stack).toBe("mandatory");
-    act(() => { fireEvent.scroll(window); });
-    expect(container.querySelector<HTMLElement>("#one")!.style.getPropertyValue("--covered")).toBe("1.000");
     fireEvent.click(container.querySelector("a")!);
     expect(window.scrollTo).toHaveBeenCalled();
     expect(window.location.hash).toBe("#two");
