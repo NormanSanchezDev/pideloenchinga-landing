@@ -7,6 +7,7 @@ afterEach(() => {
   cleanup();
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
+  window.history.replaceState(null, "", window.location.pathname);
 });
 
 function stub(reducedMotion: boolean, height: number) {
@@ -66,13 +67,13 @@ describe("screen stack", () => {
 
   it("marks covered screens and brings them back on focus or hash change", () => {
     stub(false, window.innerHeight);
-    window.history.replaceState(null, "", "#one");
     const box = (top: number) => ({ top, bottom: top + window.innerHeight, height: window.innerHeight }) as DOMRect;
     const rects = vi.spyOn(Element.prototype, "getBoundingClientRect").mockImplementation(function (this: Element) {
       return box(this.id === "one" ? -window.innerHeight : 0);
     });
     const { container } = render(page);
     const [first, second] = Array.from(container.querySelectorAll("section"));
+    window.history.replaceState(null, "", "#one");
     expect(first.hasAttribute("data-covered")).toBe(true);
     expect(second.hasAttribute("data-covered")).toBe(false);
     fireEvent.focusIn(first);
@@ -89,6 +90,13 @@ describe("screen stack", () => {
     render(<>{page}<div role="dialog" /></>);
     fireEvent.wheel(window, { deltaY: 40 });
     expect(window.scrollTo).not.toHaveBeenCalled();
+  });
+
+  it("lands on the linked screen when the page loads with a hash", () => {
+    stub(false, window.innerHeight);
+    window.history.replaceState(null, "", "#two");
+    render(page);
+    expect(window.scrollTo).toHaveBeenCalledWith(expect.objectContaining({ behavior: "instant" }));
   });
 
   it("leaves scrolling alone with reduced motion", () => {
