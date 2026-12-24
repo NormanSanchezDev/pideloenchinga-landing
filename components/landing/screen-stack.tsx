@@ -7,13 +7,17 @@ const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
 /** Time a page turn takes, and the silence that ends a trackpad's momentum. */
 const turnMs = 700;
 const quietMs = 180;
+/** Smallest step that can start a new swipe, and the step of one mouse wheel notch. */
+const swipeDelta = 12;
+const notchDelta = 100;
 
 /**
  * Turns the landing sections into full screens that slide over each other.
  *
  * Each section sticks once its bottom reaches the viewport, so tall ones can still be read in full.
  * Snapping is mandatory only while every section fits on screen, and then one wheel gesture turns
- * exactly one screen, because native snapping bounces short wheel steps back. Sticky sections cannot be reached
+ * exactly one screen, because native snapping bounces short wheel steps back. Momentum only decays,
+ * so a step that grows again, or a full wheel notch, counts as a new gesture without waiting for silence. Sticky sections cannot be reached
  * with native anchors, so in-page links and hash changes jump to the marker that precedes each one.
  * A section fully hidden by a later one is marked `data-covered`, which pauses its motion, and
  * moving focus into it scrolls it back. Nothing changes with reduced motion.
@@ -60,13 +64,17 @@ export function ScreenStack() {
     let turnedAt = -turnMs;
     let wheeledAt = -quietMs;
     let turning = false;
+    let wheeled = 0;
     const turn = (event: WheelEvent) => {
       if (root.dataset.stack !== "mandatory" || event.ctrlKey || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
       if ((event.target as Element).closest?.('[role="dialog"], .route-map') || document.querySelector('[role="dialog"]')) return;
       event.preventDefault();
       const now = performance.now();
-      turning &&= now - turnedAt < turnMs || now - wheeledAt < quietMs;
+      const size = Math.abs(event.deltaY);
+      const again = (size >= swipeDelta && size > wheeled * 1.5) || (size >= notchDelta && size >= wheeled);
+      turning &&= now - turnedAt < turnMs || (now - wheeledAt < quietMs && !again);
       wheeledAt = now;
+      wheeled = size;
       if (turning) return;
       const stops = screens.map((screen) => (screen.previousElementSibling ?? screen).getBoundingClientRect().top + window.scrollY);
       stops.push(root.scrollHeight - window.innerHeight);
