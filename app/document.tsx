@@ -4,6 +4,7 @@ import { Sofia_Sans, Sofia_Sans_Condensed, Staatliches } from "next/font/google"
 import { siteUrl } from "@/lib/landing-content";
 import { alternateLocale, locales, type Locale } from "@/lib/localizable";
 import { themeScript } from "@/lib/theme";
+import { LandingToaster } from "@/components/landing/toaster";
 import "./globals.css";
 
 const display = Staatliches({ subsets: ["latin"], weight: "400", variable: "--type-display" });
@@ -42,7 +43,10 @@ export function LandingDocument({ children, locale }: { children: ReactNode; loc
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <LandingToaster />
+      </body>
     </html>
   );
 }

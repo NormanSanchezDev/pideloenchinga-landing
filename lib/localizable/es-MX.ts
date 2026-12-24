@@ -100,24 +100,57 @@ export const esMX = {
       "choose": "Elige una opción",
       "submit": "Enviar solicitud",
       "sending": "Enviando…",
-      "sent": "¡Recibido! Te contactaremos pronto.",
+      "sentTitle": "¡Recibido!",
+      "sent": "Te contactaremos pronto.",
+      "failedTitle": "No se pudo enviar",
       "failed": "No pudimos enviar tu solicitud. Mándala por correo o WhatsApp:",
       "privacy": "Usaremos estos datos solo para contactarte sobre tu solicitud.",
+      "optional": "(opcional)",
+      "other": "Otra colonia",
+      "searching": "Buscando…",
+      "notFoundTitle": "Código no encontrado",
+      "notFound": "No encontramos ese código postal. Escribe tu dirección.",
+      "placeholders": {
+        "business": "Tienda La Esquina",
+        "category": "Abarrotes",
+        "name": "Ana",
+        "paternal": "López",
+        "maternal": "García",
+        "email": "ana@correo.com",
+        "phone": "56 1234 5678",
+        "area": "Centro, Tlalmanalco",
+        "postalCode": "56700",
+        "state": "México",
+        "municipality": "Tlalmanalco",
+        "neighborhood": "Centro",
+        "street": "Avenida Juárez",
+        "exterior": "12",
+        "interior": "3B",
+        "message": "Tengo moto y quiero repartir por las tardes.",
+        "merchantMessage": "Abrimos de 9 a 8 y vendemos abarrotes."
+      },
+      "groups": {
+        "identity": "Tus datos",
+        "contact": "Contacto",
+        "address": "Dirección"
+      },
       "fields": {
         "business": "Nombre del negocio",
         "category": "Giro del negocio",
-        "name": "Tu nombre",
+        "name": "Nombre",
+        "paternal": "Apellido paterno",
+        "maternal": "Apellido materno",
+        "email": "Correo electrónico",
         "phone": "Teléfono o WhatsApp",
-        "email": "Correo",
         "area": "Colonia o zona",
-        "vehicle": "Vehículo",
-        "message": "Mensaje (opcional)"
-      },
-      "vehicles": {
-        "motorcycle": "Moto",
-        "bicycle": "Bicicleta",
-        "car": "Auto",
-        "walking": "A pie"
+        "postalCode": "Código postal",
+        "state": "Estado",
+        "municipality": "Municipio",
+        "neighborhood": "Colonia",
+        "street": "Calle",
+        "exterior": "Número exterior",
+        "interior": "Número interior",
+        "message": "Mensaje"
       }
     },
     "opportunities": {
@@ -139,11 +172,7 @@ export const esMX = {
     "alt": "Cacomixtle, mascota de PídeloEnChinga"
   },
   "footer": {
-      "tagline": "Lo de tu barrio, directo a tu puerta.",
-      "explore": "Explora",
-      "join": "Trabaja con nosotros",
-      "backToTop": "Volver arriba",
-    "note": "PídeloEnChinga · Entregas locales en México"
+    "note": "PídeloEnChinga"
   },
   "phone": {
     "label": "Vista ilustrativa de PídeloEnChinga",

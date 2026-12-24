@@ -102,24 +102,57 @@ export const enUS = {
       "choose": "Pick one",
       "submit": "Send request",
       "sending": "Sending…",
-      "sent": "Got it! We will contact you soon.",
+      "sentTitle": "Got it!",
+      "sent": "We will contact you soon.",
+      "failedTitle": "Not sent",
       "failed": "We could not send your request. Send it by email or WhatsApp:",
       "privacy": "We will only use this data to contact you about your request.",
+      "optional": "(optional)",
+      "other": "Another neighborhood",
+      "searching": "Searching…",
+      "notFoundTitle": "Code not found",
+      "notFound": "We couldn't find that postal code. Type your address.",
+      "placeholders": {
+        "business": "Corner Store",
+        "category": "Groceries",
+        "name": "Ana",
+        "paternal": "López",
+        "maternal": "García",
+        "email": "ana@mail.com",
+        "phone": "56 1234 5678",
+        "area": "Downtown, Tlalmanalco",
+        "postalCode": "56700",
+        "state": "México",
+        "municipality": "Tlalmanalco",
+        "neighborhood": "Centro",
+        "street": "Juárez Avenue",
+        "exterior": "12",
+        "interior": "3B",
+        "message": "I have a motorcycle and want to deliver in the afternoons.",
+        "merchantMessage": "We open 9 to 8 and sell groceries."
+      },
+      "groups": {
+        "identity": "About you",
+        "contact": "Contact",
+        "address": "Address"
+      },
       "fields": {
         "business": "Business name",
         "category": "Type of business",
-        "name": "Your name",
-        "phone": "Phone or WhatsApp",
+        "name": "First name",
+        "paternal": "Paternal surname",
+        "maternal": "Maternal surname",
         "email": "Email",
+        "phone": "Phone or WhatsApp",
         "area": "Neighborhood or area",
-        "vehicle": "Vehicle",
-        "message": "Message (optional)"
-      },
-      "vehicles": {
-        "motorcycle": "Motorcycle",
-        "bicycle": "Bicycle",
-        "car": "Car",
-        "walking": "On foot"
+        "postalCode": "Postal code",
+        "state": "State",
+        "municipality": "Municipality",
+        "neighborhood": "Neighborhood",
+        "street": "Street",
+        "exterior": "Exterior number",
+        "interior": "Interior number",
+        "message": "Message"
       }
     },
     "opportunities": {
@@ -141,11 +174,7 @@ export const enUS = {
     "alt": "Cacomistle, the PídeloEnChinga mascot"
   },
   "footer": {
-      "tagline": "Your neighborhood, straight to your door.",
-      "explore": "Explore",
-      "join": "Work with us",
-      "backToTop": "Back to top",
-    "note": "PídeloEnChinga · Local delivery in Mexico"
+    "note": "PídeloEnChinga"
   },
   "phone": {
     "label": "Illustration of the PídeloEnChinga app",

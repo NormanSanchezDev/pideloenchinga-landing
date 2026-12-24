@@ -23,10 +23,17 @@ function savedTheme() {
 }
 
 /**
+ * Theme currently applied to the document.
+ */
+export function useTheme() {
+  return useSyncExternalStore(subscribe, readTheme, () => "dark" as const);
+}
+
+/**
  * Switches between light and dark mode and follows the system until the visitor chooses one.
  */
 export function ThemeToggle({ lightLabel, darkLabel }: { lightLabel: string; darkLabel: string }) {
-  const theme = useSyncExternalStore(subscribe, readTheme, () => "dark" as const);
+  const theme = useTheme();
   const label = theme === "dark" ? lightLabel : darkLabel;
 
   useEffect(() => {
