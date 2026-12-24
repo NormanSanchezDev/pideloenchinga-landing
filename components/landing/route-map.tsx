@@ -1,9 +1,10 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { Component, useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
 import { MapPin } from "lucide-react";
 import { useReducedMotion } from "motion/react";
+import { MapBoundary } from "@/components/landing/map-boundary";
 import { watchOnScreen } from "@/lib/on-screen";
 
 const RouteMapScene = dynamic(
@@ -13,21 +14,6 @@ const RouteMapScene = dynamic(
 
 function Placeholder() {
   return <MapPin className="route-map-pin" aria-hidden="true" />;
-}
-
-/**
- * Keeps the static pin when the map cannot start, for example without WebGL 2.
- */
-class MapBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
-  state = { failed: false };
-
-  static getDerivedStateFromError() {
-    return { failed: true };
-  }
-
-  render() {
-    return this.state.failed ? <Placeholder /> : this.props.children;
-  }
 }
 
 /**
@@ -57,7 +43,7 @@ export function RouteMap() {
 
   return (
     <div ref={host} className="mock-status route-map" data-status="tracking">
-      {near ? <MapBoundary><RouteMapScene moving={visible && !reduceMotion} /></MapBoundary> : <Placeholder />}
+      {near ? <MapBoundary fallback={<Placeholder />}><RouteMapScene moving={visible && !reduceMotion} /></MapBoundary> : <Placeholder />}
     </div>
   );
 }

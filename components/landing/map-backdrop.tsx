@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "motion/react";
+import { MapBoundary } from "@/components/landing/map-boundary";
 import { watchOnScreen } from "@/lib/on-screen";
 
 const MapBackdropScene = dynamic(
@@ -38,7 +39,7 @@ export function MapBackdrop() {
 
   return (
     <div ref={host} className="map-backdrop">
-      {near ? <MapBackdropScene moving={visible && !reduceMotion} /> : null}
+      {near ? <MapBoundary><MapBackdropScene moving={visible && !reduceMotion} /></MapBoundary> : null}
     </div>
   );
 }

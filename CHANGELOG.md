@@ -21,6 +21,7 @@ versión, así que las entradas se agrupan por fecha.
   con el texto legal completo (versión 1.0.0), en lugar de los enlaces a secciones.
 - Los mapas y la ruta de ejemplo están en Tlalmanalco.
 - Las barras de desplazamiento no se muestran.
+- La página ya no falla en navegadores sin WebGL 2: el mapa de fondo simplemente no se muestra.
 - El mapa de fondo ya no muestra el recuadro de atribución.
 
 ### Rendimiento

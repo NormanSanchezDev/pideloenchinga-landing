@@ -2,6 +2,7 @@ import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { FeatureVideo } from "@/components/landing/feature-video";
 import { IslandHeader } from "@/components/landing/island-header";
+import { MapBoundary } from "@/components/landing/map-boundary";
 import { MapBackdrop } from "@/components/landing/map-backdrop";
 import { MapBackdropScene } from "@/components/landing/map-backdrop-scene";
 import { RouteMap } from "@/components/landing/route-map";
@@ -148,6 +149,18 @@ describe("map backdrop", () => {
     expect(state.progress.at(-1)).toBeGreaterThan(0);
     unmount();
     expect(cancelAnimationFrame).toHaveBeenCalled();
+  });
+});
+
+describe("map boundary", () => {
+  it("keeps the page alive when a map cannot start", () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    function Broken(): never {
+      throw new Error("WebGL2 is required to display this map.");
+    }
+    render(<><MapBoundary fallback="fallback"><Broken /></MapBoundary><p>rest of the page</p></>);
+    expect(screen.getByText("fallback")).toBeTruthy();
+    expect(screen.getByText("rest of the page")).toBeTruthy();
   });
 });
 
